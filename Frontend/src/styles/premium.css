@@ -719,39 +719,6 @@ body {
   border-color: rgba(23, 78, 54, 0.42);
 }
 
-.site-footer {
-  position: relative;
-  z-index: 2;
-  background: #071F17;
-}
-
-.site-footer__inner {
-  width: min(1220px, calc(100% - 112px));
-  min-height: 104px;
-}
-
-.site-footer .wordmark__name {
-  font-size: 19px;
-}
-
-.site-footer .wordmark__descriptor {
-  color: rgba(194, 216, 181, 0.55);
-}
-
-.site-footer__inner > a:not(.wordmark) {
-  min-height: 40px;
-  padding-inline: 13px;
-  border: 1px solid rgba(194, 216, 181, 0.23);
-  border-radius: 999px;
-  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
-}
-
-.site-footer__inner > a:not(.wordmark):hover {
-  border-color: rgba(194, 216, 181, 0.55);
-  color: var(--sage);
-  background: rgba(194, 216, 181, 0.06);
-}
-
 @media (max-width: 1180px) {
   .site-header {
     top: 8px;
@@ -1052,10 +1019,6 @@ body {
 
   .page-intro h1 {
     font-size: clamp(51px, 12vw, 70px);
-  }
-
-  .site-footer__inner {
-    width: calc(100% - 40px);
   }
 }
 

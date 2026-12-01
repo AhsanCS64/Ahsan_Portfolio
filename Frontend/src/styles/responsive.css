@@ -523,29 +523,6 @@
   .cv-aside {
     margin-top: 58px;
   }
-
-  .site-footer__inner {
-    width: calc(100% - 40px);
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 40px 0 32px;
-  }
-
-  .site-footer__column {
-    align-items: flex-start;
-  }
-
-  .site-footer__column::before {
-    display: none;
-  }
-
-  .site-footer__column-heading {
-    margin-bottom: 16px;
-  }
-
-  .site-footer__brand-statement {
-    max-width: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

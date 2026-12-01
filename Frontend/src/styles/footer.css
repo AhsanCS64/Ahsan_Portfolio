@@ -1,45 +1,100 @@
 /* Footer */
 .site-footer {
+  position: relative;
   color: var(--chalk);
   background: var(--forest);
+}
+
+.site-footer::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(194, 216, 181, 0.45), transparent);
+  content: "";
 }
 
 .site-footer__inner {
   display: grid;
   width: min(1190px, calc(100% - 96px));
-  min-height: 88px;
+  min-height: 110px;
   align-items: center;
-  grid-template-columns: auto 1fr auto auto;
-  gap: 30px;
+  grid-template-columns: auto 1fr auto;
+  gap: 30px 50px;
   margin-inline: auto;
-  border-top: 1px solid rgba(194, 216, 181, 0.19);
+  padding-block: 26px;
+  border-top: 1px solid rgba(194, 216, 181, 0.14);
 }
 
 .site-footer .wordmark {
-  font-size: 25px;
+  font-size: 22px;
+  letter-spacing: -1px;
 }
 
-.site-footer p,
-.site-footer__inner > a:not(.wordmark),
-.site-footer__inner > span {
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.site-footer__tagline {
   margin: 0;
   color: #C1D0C1;
-  font-size: 9px;
+  font-size: 10px;
+  line-height: 1.5;
 }
 
-.site-footer__inner > a:not(.wordmark) {
+.site-footer__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.site-footer__connect {
+  display: flex;
+  gap: 18px;
+}
+
+.site-footer__connect a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  color: #C1D0C1;
+  font-size: 9px;
+  font-family: var(--mono);
+  letter-spacing: 0.08em;
+  padding-block: 4px;
+  border-bottom: 1px solid transparent;
+  transition: color 180ms ease, border-color 180ms ease;
 }
 
-.site-footer__inner .arrow-icon {
-  width: 13px;
+.site-footer__connect a:hover {
+  color: var(--sage);
+  border-bottom-color: rgba(194, 216, 181, 0.45);
 }
 
-.site-footer__inner > span {
+.site-footer__connect .arrow-icon {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  transition: transform 180ms ease;
+}
+
+.site-footer__connect a:hover .arrow-icon {
+  transform: translateX(3px);
+}
+
+.site-footer__fine {
+  margin: 0;
+  color: #8FA38F;
   font-family: var(--mono);
   font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: right;
+  line-height: 1.6;
 }
 
 .not-found-page .page-intro {

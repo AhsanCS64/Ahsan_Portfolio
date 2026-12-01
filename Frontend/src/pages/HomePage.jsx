@@ -122,7 +122,7 @@ export default function HomePage() {
         <Reveal className="home-note__copy" delay={0.16}>
           <p>
             I’m a computer science undergraduate at NITER, University of Dhaka,
-            learning through practical software, machine-learning experiments,
+            learning through Deep practical software, machine-learning experiments,
             and research-minded questions.
           </p>
           <Link className="inline-link" to="/about">More about my approach <ArrowIcon diagonal /></Link>

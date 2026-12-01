@@ -152,11 +152,11 @@ export default function SiteLayout({ children }) {
       <footer className="site-footer">
         <motion.div
           className="site-footer__inner"
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="footer__brand">
+          <div className="site-footer__column">
             <Link className="wordmark" to="/" aria-label="Ahsan, overview">
               <span className="wordmark__mark" aria-hidden="true">
                 <svg viewBox="0 0 32 32" fill="none">
@@ -169,11 +169,25 @@ export default function SiteLayout({ children }) {
                 <span className="wordmark__descriptor">Software · AI · Research</span>
               </span>
             </Link>
-            <p className="footer__tagline">Thoughtfully made, one iteration at a time.</p>
+            <p className="site-footer__brand-statement">
+              Building thoughtful software, intelligent systems, and research
+              from Dhaka.
+            </p>
           </div>
 
-          <div className="footer__meta">
-            <div className="footer__connect">
+          <div className="site-footer__column site-footer__divider">
+            <p className="site-footer__column-heading">Quick links</p>
+            <div className="site-footer__links">
+              <Link to="/">Overview</Link>
+              <Link to="/work">Projects</Link>
+              <Link to="/research">Research</Link>
+              <Link to="/contact">Contact</Link>
+            </div>
+          </div>
+
+          <div className="site-footer__column site-footer__divider">
+            <p className="site-footer__column-heading">Connect</p>
+            <div className="site-footer__connect">
               <a href="mailto:kushalahsan@gmail.com">Email <ArrowIcon /></a>
               <a
                 href="https://www.linkedin.com/in/ahsanhabibkushal/"
@@ -186,8 +200,13 @@ export default function SiteLayout({ children }) {
                 GitHub <ArrowIcon />
               </a>
             </div>
-            <p className="footer__fine">
+          </div>
+
+          <div className="site-footer__column site-footer__divider">
+            <p className="site-footer__fine">
               © {new Date().getFullYear()} H M AHSAN HABIB KUSHAL
+              <br />
+              Crafted with care · Dhaka, Bangladesh
             </p>
           </div>
         </motion.div>

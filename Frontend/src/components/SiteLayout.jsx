@@ -150,23 +150,47 @@ export default function SiteLayout({ children }) {
       </main>
 
       <footer className="site-footer">
-        <div className="site-footer__inner">
-          <Link className="wordmark" to="/" aria-label="Ahsan, overview">
-            <span className="wordmark__mark" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M16 25V10m0 7c-5.8 0-9-3.1-9-8.5 5.7 0 9 2.8 9 8.5Zm0-3c0-5.7 3.2-9 9-9 0 5.8-3.2 9-9 9Z" />
-                <circle cx="16" cy="25" r="2" />
-              </svg>
-            </span>
-            <span className="wordmark__copy">
-              <span className="wordmark__name">Ahsan.</span>
-              <span className="wordmark__descriptor">SOFTWARE · AI · RESEARCH</span>
-            </span>
-          </Link>
-          <p>Thoughtfully made, one iteration at a time.</p>
-          <Link to="/contact">Contact <ArrowIcon diagonal /></Link>
-          <span>© {new Date().getFullYear()} H M AHSAN HABIB KUSHAL</span>
-        </div>
+        <motion.div
+          className="site-footer__inner"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="footer__brand">
+            <Link className="wordmark" to="/" aria-label="Ahsan, overview">
+              <span className="wordmark__mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M16 25V10m0 7c-5.8 0-9-3.1-9-8.5 5.7 0 9 2.8 9 8.5Zm0-3c0-5.7 3.2-9 9-9 0 5.8-3.2 9-9 9Z" />
+                  <circle cx="16" cy="25" r="2" />
+                </svg>
+              </span>
+              <span className="wordmark__copy">
+                <span className="wordmark__name">Ahsan.</span>
+                <span className="wordmark__descriptor">Software · AI · Research</span>
+              </span>
+            </Link>
+            <p className="footer__tagline">Thoughtfully made, one iteration at a time.</p>
+          </div>
+
+          <div className="footer__meta">
+            <div className="footer__connect">
+              <a href="mailto:kushalahsan@gmail.com">Email <ArrowIcon /></a>
+              <a
+                href="https://www.linkedin.com/in/ahsanhabibkushal/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn <ArrowIcon />
+              </a>
+              <a href="https://github.com/AhsanCS64" target="_blank" rel="noreferrer">
+                GitHub <ArrowIcon />
+              </a>
+            </div>
+            <p className="footer__fine">
+              © {new Date().getFullYear()} H M AHSAN HABIB KUSHAL
+            </p>
+          </div>
+        </motion.div>
       </footer>
     </div>
   );

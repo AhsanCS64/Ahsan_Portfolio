@@ -526,19 +526,29 @@
 
   .site-footer__inner {
     width: calc(100% - 40px);
-    min-height: 125px;
-    grid-template-columns: auto 1fr;
-    gap: 9px 17px;
-    padding-block: 17px;
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 22px 18px;
   }
 
-  .site-footer p {
-    text-align: right;
+  .footer__brand,
+  .footer__meta {
+    align-items: flex-start;
   }
 
-  .site-footer__inner > a:not(.wordmark),
-  .site-footer__inner > span {
-    text-align: right;
+  .footer__meta {
+    margin-top: 16px;
+  }
+
+  .site-footer__connect {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .site-footer__tagline,
+  .site-footer__fine {
+    text-align: left;
   }
 }
 

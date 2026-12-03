@@ -64,6 +64,8 @@ import scarletDishTargetCuisinesImage from "../../Photo/Projects/Scarlet Dish/05
 import scarletDishAdaptImage from "../../Photo/Projects/Scarlet Dish/06-Adapt-a-Dish.jpg";
 import scarletDishKoreanShakshukaImage from "../../Photo/Projects/Scarlet Dish/07-Korean-Inspired-Shakshuka.jpg";
 import scarletDishAdaptedMethodImage from "../../Photo/Projects/Scarlet Dish/08-Adapted-Ingredients-and-Method.jpg";
+import mathMageWorkspaceImage from "../../Photo/Projects/Math Mage/1.png";
+import mathMageTraceImage from "../../Photo/Projects/Math Mage/2.png";
 
 export const projects = [
   {
@@ -464,6 +466,40 @@ export const projects = [
     linkLabel: "Live demo",
     repo: "https://github.com/AhsanCS64/Scarlet-Dish",
     kind: "recipe",
+  },
+  {
+    number: "09",
+    type: "AI application / LangChain math assistant",
+    name: "Math Mage",
+    summary:
+      "A conversational math workspace that turns natural-language questions into verified calculations through LangChain tool calls, with a visible execution trace for each step.",
+    details: [
+      "Six native math tools for powers, division, square roots, addition, subtraction, and multiplication",
+      "Chains multiple calculations to solve multi-step questions",
+      "Shows each tool input and result in a live execution trace",
+      "Built with LangChain and Gemini 3.5 Flash-Lite",
+    ],
+    gallery: [
+      {
+        image: mathMageWorkspaceImage,
+        alt: "Math Mage workspace with example math prompts and a multi-step question",
+        title: "A conversational math workspace",
+        explanation:
+          "Users can start from a sample prompt or ask a math question in natural language, while Math Mage routes the work through its math toolset.",
+      },
+      {
+        image: mathMageTraceImage,
+        alt: "Math Mage showing multiplication, addition, and square-root tool calls with their inputs and results",
+        title: "Transparent tool execution",
+        explanation:
+          "The execution trace shows how the agent solved a multi-step problem by multiplying, adding, and then taking a square root.",
+      },
+    ],
+    stack: ["Python", "Streamlit", "LangChain", "Gemini 3.5 Flash-Lite"],
+    href: "https://mathmage.streamlit.app/",
+    linkLabel: "Live demo",
+    repo: "https://github.com/AhsanCS64/mathmage",
+    kind: "research",
   },
 ];
 

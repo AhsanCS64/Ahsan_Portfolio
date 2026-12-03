@@ -30,6 +30,8 @@ const devicons = {
 };
 
 const marks = {
+  LangChain: <g fill="none" stroke="#34775a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 7a4 4 0 0 1 5.7 0l2.1 2.1a4 4 0 0 1 0 5.7l-1.4 1.4" /><path d="M17 17a4 4 0 0 1-5.7 0l-2.1-2.1a4 4 0 0 1 0-5.7l1.4-1.4" /><path d="m9 15 6-6m-8 1 2 2m7 4-2-2" /></g>,
+  "Gemini 3.5 Flash-Lite": <g fill="#4c78d0"><path d="M12 1.8 14.7 9.3 22.2 12l-7.5 2.7L12 22.2l-2.7-7.5L1.8 12l7.5-2.7L12 1.8Z" /><circle cx="19.5" cy="4.5" r="1.5" fill="#8c68d8" /></g>,
   Render: <path fill="#6c46cc" d="M3 21V11a8 8 0 0 1 8-8h10v5h-9a4 4 0 0 0-4 4v9zm7-10h11l-7 7h-4z" />,
   Neon: <path fill="none" stroke="#00a881" strokeWidth="3" strokeLinejoin="round" d="M3 20V5q0-2 2-2h14q2 0 2 2v14q0 2-2 1l-7-6v6H3Z" />,
   BanglaBERT: <><rect x="1" y="1" width="22" height="22" rx="5" fill="#087a52" /><text x="12" y="18" fill="white" fontSize="18" fontFamily="sans-serif" textAnchor="middle">ব</text></>,

@@ -29,9 +29,14 @@ const devicons = {
   pytest: "pytest",
 };
 
+const geminiMark = <g fill="#4c78d0"><path d="M12 1.8 14.7 9.3 22.2 12l-7.5 2.7L12 22.2l-2.7-7.5L1.8 12l7.5-2.7L12 1.8Z" /><circle cx="19.5" cy="4.5" r="1.5" fill="#8c68d8" /></g>;
+
 const marks = {
   LangChain: <g fill="none" stroke="#34775a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 7a4 4 0 0 1 5.7 0l2.1 2.1a4 4 0 0 1 0 5.7l-1.4 1.4" /><path d="M17 17a4 4 0 0 1-5.7 0l-2.1-2.1a4 4 0 0 1 0-5.7l1.4-1.4" /><path d="m9 15 6-6m-8 1 2 2m7 4-2-2" /></g>,
-  "Gemini 3.5 Flash-Lite": <g fill="#4c78d0"><path d="M12 1.8 14.7 9.3 22.2 12l-7.5 2.7L12 22.2l-2.7-7.5L1.8 12l7.5-2.7L12 1.8Z" /><circle cx="19.5" cy="4.5" r="1.5" fill="#8c68d8" /></g>,
+  LangGraph: <g fill="none" stroke="#1c8b68" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m7 7 5 5m0 0 5-5m-5 5v6" /><circle cx="7" cy="6" r="2.5" fill="#d9f4e9" /><circle cx="17" cy="6" r="2.5" fill="#d9f4e9" /><circle cx="12" cy="12" r="2.5" fill="#d9f4e9" /><circle cx="12" cy="19" r="2.5" fill="#d9f4e9" /></g>,
+  Gemini: geminiMark,
+  "Gemini 3.5 Flash-Lite": geminiMark,
+  BM25: <g fill="none" stroke="#6875c5" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h2m3 0h11M4 11h2m3 0h8M4 17h2m3 0h5" /><circle cx="7.5" cy="5" r="1.5" fill="#dfe4ff" /><circle cx="7.5" cy="11" r="1.5" fill="#dfe4ff" /><circle cx="7.5" cy="17" r="1.5" fill="#dfe4ff" /><path d="m17 16 3 3m-1.5-4.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></g>,
   Render: <path fill="#6c46cc" d="M3 21V11a8 8 0 0 1 8-8h10v5h-9a4 4 0 0 0-4 4v9zm7-10h11l-7 7h-4z" />,
   Neon: <path fill="none" stroke="#00a881" strokeWidth="3" strokeLinejoin="round" d="M3 20V5q0-2 2-2h14q2 0 2 2v14q0 2-2 1l-7-6v6H3Z" />,
   BanglaBERT: <><rect x="1" y="1" width="22" height="22" rx="5" fill="#087a52" /><text x="12" y="18" fill="white" fontSize="18" fontFamily="sans-serif" textAnchor="middle">ব</text></>,

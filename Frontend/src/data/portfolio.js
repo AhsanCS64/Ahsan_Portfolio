@@ -68,6 +68,7 @@ import mathMageWorkspaceImage from "../../Photo/Projects/Math Mage/1.png";
 import mathMageTraceImage from "../../Photo/Projects/Math Mage/2.png";
 import docChatWorkspaceImage from "../../Photo/Projects/DocChat/1.png";
 import docChatSourcesImage from "../../Photo/Projects/DocChat/2.png";
+import docChatLogo from "../../Photo/Projects/DocChat/logo.png";
 
 export const projects = [
   {
@@ -507,6 +508,7 @@ export const projects = [
     number: "10",
     type: "AI application · Document Q&A",
     name: "DocChat",
+    logo: docChatLogo,
     summary:
       "A document Q&A app that retrieves relevant passages with BM25, then uses a LangGraph workflow and Gemini to check, draft, and verify cited answers. When the evidence is incomplete, it presents a partial answer or withholds an unverified draft.",
     details: [

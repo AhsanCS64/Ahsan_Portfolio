@@ -66,6 +66,8 @@ import scarletDishKoreanShakshukaImage from "../../Photo/Projects/Scarlet Dish/0
 import scarletDishAdaptedMethodImage from "../../Photo/Projects/Scarlet Dish/08-Adapted-Ingredients-and-Method.jpg";
 import mathMageWorkspaceImage from "../../Photo/Projects/Math Mage/1.png";
 import mathMageTraceImage from "../../Photo/Projects/Math Mage/2.png";
+import docChatWorkspaceImage from "../../Photo/Projects/DocChat/1.png";
+import docChatSourcesImage from "../../Photo/Projects/DocChat/2.png";
 
 export const projects = [
   {
@@ -500,6 +502,39 @@ export const projects = [
     linkLabel: "Live demo",
     repo: "https://github.com/AhsanCS64/mathmage",
     kind: "research",
+  },
+  {
+    number: "10",
+    type: "AI application · Document Q&A",
+    name: "DocChat",
+    summary:
+      "A document Q&A app that retrieves relevant passages with BM25, then uses a LangGraph workflow and Gemini to check, draft, and verify cited answers. When the evidence is incomplete, it presents a partial answer or withholds an unverified draft.",
+    details: [
+      "Upload PDFs, Word documents, text files, Markdown, and images",
+      "Clickable citations open source excerpts with filenames and PDF page numbers",
+      "Checks evidence before drafting and verifies claims before returning an answer",
+      "Optional Gemini-powered transcription for scanned PDFs and images",
+    ],
+    gallery: [
+      {
+        image: docChatWorkspaceImage,
+        alt: "DocChat workspace with an uploaded PDF and a cited answer grounded in its contents",
+        title: "Document Q&A, grounded in sources",
+        explanation:
+          "Upload supported documents, ask a question, and review an answer with citations linked to its source material.",
+      },
+      {
+        image: docChatSourcesImage,
+        alt: "DocChat answer with a source excerpt, PDF page number, and verification details",
+        title: "Answers checked against excerpts",
+        explanation:
+          "Source excerpts include document filenames and PDF page numbers, while verification details show how the answer was checked.",
+      },
+    ],
+    stack: ["Python", "Streamlit", "LangGraph", "Gemini", "BM25"],
+    href: "https://docchat-kushal.streamlit.app/",
+    linkLabel: "Live demo",
+    kind: "document-ai",
   },
 ];
 

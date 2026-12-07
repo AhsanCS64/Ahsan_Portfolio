@@ -536,6 +536,7 @@ export const projects = [
     stack: ["Python", "Streamlit", "LangGraph", "Gemini", "BM25"],
     href: "https://docchat-kushal.streamlit.app/",
     linkLabel: "Live demo",
+    repo: "https://github.com/AhsanCS64/docchat",
     kind: "document-ai",
   },
 ];

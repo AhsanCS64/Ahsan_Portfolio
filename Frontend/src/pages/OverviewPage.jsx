@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { portraitUrl, projects } from "../data/portfolio.js";
+import flagCoverUrl from "../../Photo/kushal2.jpg";
+import { projects } from "../data/portfolio.js";
 import { ArrowIcon } from "../components/shared.jsx";
 import ContactIcon from "../components/ContactIcon.jsx";
 import ProjectTile from "../components/ProjectTile.jsx";
@@ -15,6 +16,9 @@ const profiles = [
 export default function OverviewPage() {
   return <>
     <section className="folio-hero" aria-labelledby="folio-name">
+      <img className="hero-cover" src={flagCoverUrl} width="1156" height="867"
+        alt="Ahsan draped in the Bangladesh flag, facing the National Martyrs’ Memorial."
+        fetchPriority="high" />
       <div className="folio-wrap hero-layout">
         <div className="hero-type">
           <p className="folio-label hero-label">Developer &amp; machine learning researcher</p>
@@ -24,11 +28,6 @@ export default function OverviewPage() {
             <Link className="folio-button light" to="/work">Explore projects <ArrowIcon /></Link>
             <Link className="folio-button glass" to="/cv"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3.5 3.8v11.2H5zM12 3v4h3M8 10h5m-5 3h5" stroke="currentColor" strokeWidth="1.3"/></svg>View CV</Link>
           </div>
-        </div>
-        <div className="hero-portrait">
-          <figure className="portrait-print"><img src={portraitUrl} alt="H. M. Ahsan Habib Kushal in Dhaka" fetchPriority="high" width="1224" height="1228" />
-            <figcaption><span>H. M. Ahsan Habib Kushal</span><span aria-hidden="true">✳</span></figcaption>
-          </figure>
         </div>
       </div>
       <div className="folio-wrap hero-base">

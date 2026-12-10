@@ -54,6 +54,18 @@ const contactMethods = [
     detail: "Algorithm practice and problem-solving progress",
     icon: "beecrowd",
   },
+  {
+    label: "YouTube",
+    value: "Visit my channel",
+    href: "https://www.youtube.com/@kushalahsan1931",
+    icon: "youtube",
+  },
+  {
+    label: "Facebook",
+    value: "View my profile",
+    href: "https://www.facebook.com/kushol.ahsanhabib.7",
+    icon: "facebook",
+  },
 ];
 
 const conversationTopics = [

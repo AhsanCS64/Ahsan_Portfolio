@@ -19,17 +19,17 @@ export default function OverviewPage() {
         <div className="hero-type">
           <p className="folio-label hero-label">Developer &amp; machine learning researcher</p>
           <h1 id="folio-name">Ahsan Habib<br /><em>Kushal<span>.</span></em></h1>
-          <p className="hero-lead">I build software and explore how machines learn from images, language, and data. Based in Dhaka, Bangladesh.</p>
+          <p className="hero-lead">I’m a computer science student at NITER. I build full-stack applications and study how machines learn from images and language.</p>
           <div className="hero-actions">
             <Link className="folio-button light" to="/work">Explore projects <ArrowIcon /></Link>
             <Link className="folio-button glass" to="/cv"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3.5 3.8v11.2H5zM12 3v4h3M8 10h5m-5 3h5" stroke="currentColor" strokeWidth="1.3"/></svg>View CV</Link>
           </div>
         </div>
-        <figure className="hero-portrait">
-          <div className="portrait-print"><img src={portraitUrl} alt="H. M. Ahsan Habib Kushal in Dhaka" fetchPriority="high" width="1224" height="1228" />
+        <div className="hero-portrait">
+          <figure className="portrait-print"><img src={portraitUrl} alt="H. M. Ahsan Habib Kushal in Dhaka" fetchPriority="high" width="1224" height="1228" />
             <figcaption><span>H. M. Ahsan Habib Kushal</span><span aria-hidden="true">✳</span></figcaption>
-          </div>
-        </figure>
+          </figure>
+        </div>
       </div>
       <div className="folio-wrap hero-base">
         <span className="hero-location"><i aria-hidden="true"/>Dhaka, Bangladesh</span>

@@ -73,7 +73,7 @@ export default function SiteLayout({ children }) {
             <MenuLinks items={secondary} close={close} />
           </div>}
         </nav>
-        <NavLink className="folio-contact" to="/contact" onClick={close}>Get in touch <ArrowIcon diagonal /></NavLink>
+        <NavLink className="folio-contact" to="/contact" onClick={close}><span className="desktop-contact">Get in touch</span><span className="mobile-contact-label">Contact</span> <ArrowIcon diagonal /></NavLink>
       </div>
     </header>
     <main id="main-content" tabIndex="-1">{children}</main>

@@ -1,37 +1,41 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
-import HomePage from "./pages/HomePage.jsx";
 import WorkPage, { ProjectPage } from "./pages/WorkPage.jsx";
-import AboutPage from "./pages/AboutPage.jsx";
-import LearningPage from "./pages/LearningPage.jsx";
 import ResearchPage from "./pages/ResearchPage.jsx";
-import CvPage from "./pages/CvPage.jsx";
-import AchievementsPage from "./pages/AchievementsPage.jsx";
-import EcaPage from "./pages/EcaPage.jsx";
-import EducationPage from "./pages/EducationPage.jsx";
-import ContactPage from "./pages/ContactPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+
+const HomePage = lazy(() => import("./pages/HomePage.jsx"));
+const AboutPage = lazy(() => import("./pages/AboutPage.jsx"));
+const LearningPage = lazy(() => import("./pages/LearningPage.jsx"));
+const AchievementsPage = lazy(() => import("./pages/AchievementsPage.jsx"));
+const EcaPage = lazy(() => import("./pages/EcaPage.jsx"));
+const EducationPage = lazy(() => import("./pages/EducationPage.jsx"));
+const ContactPage = lazy(() => import("./pages/ContactPage.jsx"));
+const CvPage = lazy(() => import("./pages/CvPage.jsx"));
 
 export default function App() {
   return (
     <SiteLayout>
-      <Routes>
-        <Route path="/" element={<OverviewPage />} />
-        <Route path="/overview" element={<Navigate to="/" replace />} />
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/work" element={<WorkPage />} />
-        <Route path="/work/:slug" element={<ProjectPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/education" element={<EducationPage />} />
-        <Route path="/learning" element={<LearningPage />} />
-        <Route path="/research" element={<ResearchPage />} />
-        <Route path="/cv" element={<CvPage />} />
-        <Route path="/achievements" element={<AchievementsPage />} />
-        <Route path="/eca" element={<EcaPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      <Suspense fallback={<p className="folio-wrap route-loading" role="status">Loading page…</p>}>
+        <Routes>
+          <Route path="/" element={<OverviewPage />} />
+          <Route path="/overview" element={<Navigate to="/" replace />} />
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/work" element={<WorkPage />} />
+          <Route path="/work/:slug" element={<ProjectPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/education" element={<EducationPage />} />
+          <Route path="/learning" element={<LearningPage />} />
+          <Route path="/research" element={<ResearchPage />} />
+          <Route path="/cv" element={<CvPage />} />
+          <Route path="/achievements" element={<AchievementsPage />} />
+          <Route path="/eca" element={<EcaPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
     </SiteLayout>
   );
 }

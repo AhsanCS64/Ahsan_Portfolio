@@ -75,6 +75,8 @@ export const projects = [
     number: "01",
     type: "Full-stack · Web application",
     name: "CTRx",
+    category: "Software engineering",
+    teaser: "Verified tenant records and rental management for Bangladesh.",
     logo: ctrxLogo,
     summary:
       "Central Tenant Records is a rental management platform for Bangladesh. It connects tenants, landlords, and government authorities through verified household identities and documented tenancy records.",
@@ -145,6 +147,8 @@ export const projects = [
     number: "02",
     type: "Full-stack · Web application",
     name: "Khamar Bari",
+    category: "Full-stack development",
+    teaser: "A farm management workspace for livestock, production, and daily operations.",
     logo: khamarbariLogo,
     summary:
       "A farm-management platform bringing everyday operations into one clear, interactive workspace.",
@@ -189,6 +193,8 @@ export const projects = [
     number: "03",
     type: "Database systems · Academic project",
     name: "CMR .x",
+    category: "Database systems",
+    teaser: "Centralized medical records, prescriptions, and disease tracking.",
     logo: cmrxLogo,
     summary:
       "A central medical-records and disease-tracking system built around structured healthcare information.",
@@ -229,6 +235,8 @@ export const projects = [
     number: "04",
     type: "Machine learning · Bangla NLP",
     name: "HeadlineGuard BD",
+    category: "Bangla NLP",
+    teaser: "Comparing language models for clickbait detection in Bangla news.",
     logo: headlineguardLogo,
     summary:
       "A deployed Bangla clickbait-detection demo that analyzes a headline alone or with an optional article opening, combining SVM and fine-tuned BanglaBERT scores.",
@@ -268,6 +276,8 @@ export const projects = [
     number: "05",
     type: "Deep learning · Computer vision",
     name: "Detective Rice!",
+    category: "Computer vision",
+    teaser: "Identifying rice varieties from photographs with deep learning.",
     logo: detectiveRiceLogo,
     summary:
       "A computer vision app that identifies Bangladeshi rice varieties from a close-up photo of a single uncooked grain.",
@@ -294,6 +304,8 @@ export const projects = [
     number: "06",
     type: "Machine learning · Explainable AI",
     name: "MindScope",
+    category: "Explainable AI",
+    teaser: "Exploring student survey data and the features behind a model’s predictions.",
     logo: mindscopeLogo,
     summary:
       "An interactive research and education app for exploring student mental health survey data. An ensemble of five XGBoost models predicts the depression label recorded in the OpenML Student Depression dataset.",
@@ -357,6 +369,8 @@ export const projects = [
     number: "07",
     type: "Machine learning · Recommender system",
     name: "GameSense",
+    category: "Recommender systems",
+    teaser: "Discovering games through the ones a player already enjoys.",
     summary:
       "A personalized Steam game recommendation app that learns your taste from the games you list and provides explainable suggestions.",
     details: [
@@ -399,6 +413,8 @@ export const projects = [
     number: "08",
     type: "Machine learning · Recipe recommender",
     name: "Scarlet Dish",
+    category: "Recommender systems",
+    teaser: "Finding South Asian recipes that fit the season and the ingredients at hand.",
     logo: scarletDishLogo,
     summary:
       "A recipe discovery app that recommends dishes from nearly 10,000 South Asian recipes using the ingredients you have on hand and Bangladesh's seasons. It also surfaces similar recipes and builds cross-cuisine adaptation plans that preserve a dish's defining elements.",
@@ -474,6 +490,8 @@ export const projects = [
     number: "09",
     type: "AI application / LangChain math assistant",
     name: "Math Mage",
+    category: "AI applications",
+    teaser: "A conversational math assistant with a visible record of its calculations.",
     summary:
       "A conversational math workspace that turns natural-language questions into verified calculations through LangChain tool calls, with a visible execution trace for each step.",
     details: [
@@ -508,6 +526,8 @@ export const projects = [
     number: "10",
     type: "AI application · Document Q&A",
     name: "DocChat",
+    category: "Document AI",
+    teaser: "Asking questions about documents and tracing answers back to their sources.",
     logo: docChatLogo,
     summary:
       "A document Q&A app that retrieves relevant passages with BM25, then uses a LangGraph workflow and Gemini to check, draft, and verify cited answers. When the evidence is incomplete, it presents a partial answer or withholds an unverified draft.",
@@ -778,21 +798,5 @@ export const navItems = [
   { to: "/eca", label: "Activities" },
   { to: "/contact", label: "Contact" },
 ];
-
-export const pageVariants = {
-  initial: { opacity: 0, y: 22, filter: "blur(5px)" },
-  animate: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.62, ease: [0.22, 1, 0.36, 1] },
-  },
-  exit: {
-    opacity: 0,
-    y: -12,
-    filter: "blur(3px)",
-    transition: { duration: 0.28, ease: [0.4, 0, 1, 1] },
-  },
-};
 
 export { mlCvUrl, academicCvUrl, onePageCvUrl, portraitUrl };

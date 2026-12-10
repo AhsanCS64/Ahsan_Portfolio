@@ -1,9 +1,5 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Link } from "react-router-dom";
-import ProjectTechIcon from "./ProjectTechIcon.jsx";
-import ProjectGallery from "./ProjectGallery.jsx";
-import { projects } from "../data/portfolio.js";
 
 const fieldTopics = [
   { id: "science", index: "01", label: "Science", title: "Ask. Observe. Test.", copy: "Good research begins with a better question." },
@@ -222,59 +218,5 @@ function IntelligenceMark() {
       <circle cx="19" cy="15.5" r="1" />
       <circle cx="12" cy="20" r="1" />
     </svg>
-  );
-}
-
-export function ProjectCard({ project, index }) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <motion.article
-      className={`project-card project-card--${project.kind}`}
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={reduceMotion ? undefined : { y: -6 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: 0.58, delay: reduceMotion ? 0 : (index % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="project-card__topline">
-        <span>{project.number} / {project.type}</span>
-        <span className="project-card__decor" aria-hidden="true">↗</span>
-      </div>
-      <div className="project-card__showcase">
-        <ProjectGallery project={project} />
-        <div className="project-card__body">
-          <div className="project-card__intro">
-            {project.logo && (
-              <img className="project-card__logo" src={project.logo} alt="" loading="lazy" />
-            )}
-            <h2>{project.name}</h2>
-            <p>{project.summary}</p>
-            <div className="project-card__links">
-              {project.href && (
-                <a href={project.href} target="_blank" rel="noreferrer">
-                  {project.linkLabel || "Visit live project"} <ArrowIcon diagonal />
-                </a>
-              )}
-              {project.repo && (
-                <a href={project.repo} target="_blank" rel="noreferrer">
-                  Source code <ArrowIcon diagonal />
-                </a>
-              )}
-            </div>
-          </div>
-          <div className="project-card__details">
-            <ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-            <div className="tag-list">
-              {project.stack.map((item) => (
-                <span className="tag" key={item}>
-                  <ProjectTechIcon name={item} />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.article>
   );
 }

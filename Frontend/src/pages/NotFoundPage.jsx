@@ -6,12 +6,11 @@ export default function NotFoundPage() {
     <div className="inner-page not-found-page">
       <div className="page-wrap">
         <PageIntro
-          number="404"
-          eyebrow="This path wandered off"
-          title={<>Let’s find<br /><em>another way.</em></>}
+          eyebrow="Error 404"
+          title={<>Page <em>not found.</em></>}
           copy="That page doesn’t exist. Head back to the beginning and keep exploring."
         />
-        <Link className="button button--outline" to="/home">Return home <ArrowIcon /></Link>
+        <Link className="button button--outline" to="/">Return home <ArrowIcon /></Link>
       </div>
     </div>
   );

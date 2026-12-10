@@ -12,6 +12,7 @@
 }
 body { background: var(--folio-paper); }
 .folio-shell { color: var(--folio-ink); min-height: 100vh; }
+.route-loading { min-height: 60vh; padding-block: 40px; }
 .folio-shell main:focus { outline: none; }
 .folio-wrap, .folio-shell .page-wrap { width: min(1232px, 87.5%); margin-inline: auto; }
 .folio-header { position: sticky; z-index: 40; top: 0; background: var(--folio-paper); border-bottom: 1px solid var(--folio-rule); }
@@ -31,7 +32,7 @@ body { background: var(--folio-paper); }
 .folio-index { position: absolute; top: calc(100% + 12px); right: -10px; padding: 8px; width: 205px; background: var(--folio-paper); border: 1px solid var(--folio-rule); box-shadow: 0 8px 24px #0024181c; max-height: 72dvh; overflow: auto; }
 .folio-index a { display: block; padding: 10px 14px; }
 .folio-index a:hover, .folio-index a.active { background: #e6ecdf; }
-.mobile-menu-label, .mobile-menu-links { display: none; }
+.mobile-menu-label, .mobile-menu-links, .mobile-contact-label { display: none; }
 .folio-contact, .folio-button { display: inline-flex; justify-content: center; align-items: center; gap: 11px; border-radius: 4px; transition: background .18s, color .18s; }
 .folio-contact, .folio-button.green { color: white; background: var(--folio-ink); }
 .folio-contact { padding: 11px 17px; }
@@ -57,7 +58,7 @@ body { background: var(--folio-paper); }
 .hero-actions, .case-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .hero-portrait { position: relative; justify-self: center; width: clamp(247px, 22.1vw, 328px); margin: 0; transform: rotate(3deg); }
 .hero-portrait::before { content: ""; position: absolute; inset: 7px -7px -6px 6px; background: #bfc7ae; border: 1px solid #7e997f; transform: rotate(-7deg); box-shadow: 0 12px 27px #00201842; }
-.portrait-print { position: relative; padding: 10px 10px 0; background: #f0efe3; box-shadow: 0 4px 10px #00241840; }
+.portrait-print { margin: 0; position: relative; padding: 10px 10px 0; background: #f0efe3; box-shadow: 0 4px 10px #00241840; }
 .portrait-print img { display: block; width: 100%; height: auto; aspect-ratio: 1.02; object-fit: cover; filter: grayscale(1) sepia(.15) contrast(1.04); }
 .portrait-print figcaption { display: flex; align-items: center; justify-content: space-between; color: #445346; padding: 10px 4px 12px; font: italic 16px/1.2 var(--folio-serif); }
 .portrait-print figcaption span:last-child { font: 20px/1 var(--folio-serif); color: #68866b; }
@@ -137,7 +138,8 @@ body { background: var(--folio-paper); }
 .folio-shell .research-section h2 { font-family: var(--folio-serif); }
 .folio-shell .about-feature { border-top: 0; }
 .lab-page .home-hero { min-height: auto; }
-.lab-page .home-hero__frame { min-height: auto; padding-block: 100px 45px; }
+.lab-page .home-hero__frame { min-height: auto; padding-block: 30px 45px; }
+.lab-page .mood-selector { position: static; grid-column: 1 / -1; justify-self: end; margin: 0; transform: none; }
 .lab-intro { align-self: center; }
 .lab-intro h1 { color: #f8f7ed; }
 .lab-intro h1 em { color: #bfd8b6; }
@@ -153,7 +155,8 @@ body { background: var(--folio-paper); }
   .tile-info h3 { font-size: 26px; }
 }
 @media (max-width: 700px) {
-  .wide-links, .desktop-menu-label { display: none; }
+  .wide-links, .desktop-menu-label, .desktop-contact { display: none; }
+  .mobile-contact-label { display: inline; }
   .mobile-menu-label, .mobile-menu-links { display: block; }
   .mobile-menu-links { border-bottom: 1px solid var(--folio-rule); margin-bottom: 4px; padding-bottom: 4px; }
   .header-row { height: 63px; gap: 18px; }
@@ -172,7 +175,8 @@ body { background: var(--folio-paper); }
   .notebook-grid, .case-notes { grid-template-columns: 1fr; gap: 27px; }
   .footer-links { align-items: flex-start; flex-direction: column; }
   .footer-links nav { justify-content: flex-start; }
-  .lab-page .home-hero__frame { padding-block: 115px 35px; }
+  .lab-page .home-hero__frame { padding-block: 23px 35px; gap: 22px; }
+  .lab-page .mood-selector { justify-self: start; }
 }
 @media (max-width: 520px) {
   .header-row { gap: 13px; }

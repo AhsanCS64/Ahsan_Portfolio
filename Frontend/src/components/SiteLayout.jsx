@@ -6,11 +6,12 @@ import { ArrowIcon } from "./shared.jsx";
 const primaryPaths = ["/", "/work", "/research", "/about"];
 const primary = primaryPaths.map((path) => navItems.find((item) => item.to === path));
 const secondary = navItems.filter((item) => !primaryPaths.includes(item.to) && item.to !== "/contact");
+const fullName = "H. M. AHSAN HABIB KUSHAL";
 
 function Brand() {
-  return <Link className="folio-brand" to="/" aria-label="Ahsan Habib, portfolio overview">
+  return <Link className="folio-brand" to="/" aria-label={fullName + ", portfolio overview"}>
     <span className="folio-monogram" aria-hidden="true">ah<span>.</span></span>
-    Ahsan Habib<span className="brand-period">.</span>
+    <span className="folio-brand-name">{fullName}</span>
   </Link>;
 }
 
@@ -33,7 +34,7 @@ export default function SiteLayout({ children }) {
     else window.scrollTo({ top: 0, behavior: "instant" });
     const section = navItems.find((item) => item.to === pathname) ||
       (pathname.startsWith("/work/") && navItems.find((item) => item.to === "/work"));
-    document.title = (section?.label || "Page not found") + " · Ahsan Habib Kushal";
+    document.title = (section?.label || "Page not found") + " · " + fullName;
   }, [pathname, hash]);
 
   useEffect(() => {
@@ -85,7 +86,7 @@ export default function SiteLayout({ children }) {
         <div className="footer-links"><Brand /><nav aria-label="Portfolio directory">
           {navItems.map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
         </nav></div>
-        <div className="folio-colophon"><span>© {new Date().getFullYear()} H. M. Ahsan Habib Kushal</span><a href="#main-content">Back to top ↑</a></div>
+        <div className="folio-colophon"><span>© {new Date().getFullYear()} {fullName}</span><a href="#main-content">Back to top ↑</a></div>
       </div>
     </footer>
   </div>;

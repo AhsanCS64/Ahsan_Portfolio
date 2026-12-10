@@ -27,7 +27,10 @@ export default function OverviewPage() {
       <div className="folio-wrap hero-layout">
         <div className="hero-type">
           <p className="folio-label hero-label">Developer &amp; machine learning researcher</p>
-          <h1 id="folio-name">Ahsan Habib<br /><em>Kushal<span>.</span></em></h1>
+          <h1 id="folio-name">
+            <span className="hero-initials">H. M.</span>{" "}
+            AHSAN HABIB<br /><em>KUSHAL</em>
+          </h1>
           <p className="hero-lead">I’m a computer science student at NITER. I build full-stack applications and study how machines learn from images and language.</p>
           <div className="hero-actions">
             <Link className="folio-button light" to="/work">Explore projects <ArrowIcon /></Link>

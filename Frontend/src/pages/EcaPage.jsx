@@ -10,9 +10,8 @@ export default function EcaPage() {
     <div className="inner-page eca-page">
       <div className="page-wrap">
         <PageIntro
-          number="07"
-          eyebrow="Extra-curricular activities / experience"
-          title={<>Working together<br />beyond <em>the classroom.</em></>}
+          eyebrow="Student organizations"
+          title={<>Beyond the <em>classroom.</em></>}
           copy="Roles in student organizations have given me ways to contribute, coordinate events, and support the communities I learn with."
         />
         <section aria-label="Student organization experience">

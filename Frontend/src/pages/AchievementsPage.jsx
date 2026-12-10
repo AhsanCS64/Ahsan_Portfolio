@@ -9,9 +9,8 @@ export default function AchievementsPage() {
     <div className="inner-page achievements-page">
       <div className="page-wrap">
         <PageIntro
-          number="06"
-          eyebrow="Achievements / competitions / problem solving"
-          title={<>Progress through<br /><em>practice.</em></>}
+          eyebrow="Recognition"
+          title={<>Awards &amp; <em>achievements.</em></>}
           copy="Academic milestones, competition results, and problem-solving progress built through consistent study, experimentation, and teamwork."
         />
         <section aria-label="Academic and competition achievements">

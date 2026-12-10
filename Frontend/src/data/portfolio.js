@@ -767,7 +767,7 @@ export const additionalLearning = [
 
 export const navItems = [
   { to: "/", label: "Overview", end: true },
-  { to: "/home", label: "Home", end: true },
+  { to: "/home", label: "Field lab", end: true },
   { to: "/work", label: "Projects" },
   { to: "/about", label: "About" },
   { to: "/education", label: "Education" },
@@ -775,7 +775,7 @@ export const navItems = [
   { to: "/research", label: "Research" },
   { to: "/cv", label: "CV" },
   { to: "/achievements", label: "Achievements" },
-  { to: "/eca", label: "ECA" },
+  { to: "/eca", label: "Activities" },
   { to: "/contact", label: "Contact" },
 ];
 

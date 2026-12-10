@@ -169,24 +169,13 @@ export function ResearchVisualization({ reduceMotion, compact = false }) {
   );
 }
 
-export function PageIntro({ number, eyebrow, title, copy }) {
-  const reduceMotion = useReducedMotion();
+export function PageIntro({ eyebrow, title, copy }) {
   return (
-    <motion.header
-      className="page-intro"
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <span className="page-intro__number">{number}</span>
-      <p className="eyebrow page-intro__eyebrow">
-        {eyebrow}
-        <IntelligenceMark />
-      </p>
+    <header className="section-intro">
+      <p className="folio-label">{eyebrow}</p>
       <h1>{title}</h1>
-      {copy && <p className="page-intro__copy">{copy}</p>}
-      <span className="page-intro__rule" aria-hidden="true" />
-    </motion.header>
+      {copy && <p className="section-intro-copy">{copy}</p>}
+    </header>
   );
 }
 

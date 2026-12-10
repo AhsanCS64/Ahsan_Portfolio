@@ -34,9 +34,8 @@ export default function AboutPage() {
     <div className="inner-page about-page">
       <div className="page-wrap">
         <PageIntro
-          number="03"
-          eyebrow="A little about me"
-          title={<>Good work starts<br />with <em>good questions.</em></>}
+          eyebrow="Profile"
+          title={<>About <em>me.</em></>}
           copy="A computer science undergraduate finding my way through software engineering, machine learning, and research."
         />
         <section className="about-feature">

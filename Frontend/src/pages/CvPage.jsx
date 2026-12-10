@@ -18,9 +18,8 @@ export default function CvPage() {
     <div className="inner-page cv-page">
       <div className="page-wrap">
         <PageIntro
-          number="05"
-          eyebrow="Curriculum vitae"
-          title={<>The details,<br /><em>in your preferred format.</em></>}
+          eyebrow="Documents"
+          title={<>Curriculum <em>vitae.</em></>}
           copy="Choose a version to load its preview, open it in a new tab, or explicitly download the PDF below."
         />
         <section className="cv-preview" aria-label="CV preview">

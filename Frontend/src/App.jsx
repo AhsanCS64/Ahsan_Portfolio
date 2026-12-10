@@ -2,7 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
 import HomePage from "./pages/HomePage.jsx";
-import WorkPage from "./pages/WorkPage.jsx";
+import WorkPage, { ProjectPage } from "./pages/WorkPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import LearningPage from "./pages/LearningPage.jsx";
 import ResearchPage from "./pages/ResearchPage.jsx";
@@ -21,6 +21,7 @@ export default function App() {
         <Route path="/overview" element={<Navigate to="/" replace />} />
         <Route path="/home" element={<HomePage />} />
         <Route path="/work" element={<WorkPage />} />
+        <Route path="/work/:slug" element={<ProjectPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/education" element={<EducationPage />} />
         <Route path="/learning" element={<LearningPage />} />

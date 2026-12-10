@@ -21,9 +21,8 @@ export default function LearningPage() {
         {/* ─── 01. INTRODUCTION ─────────────────────────────── */}
 
         <PageIntro
-          number="04"
-          eyebrow="Learning / foundations & practice"
-          title={<>Knowledge grows<br />when it’s <em>put to work.</em></>}
+          eyebrow="Credentials & courses"
+          title={<>Learning &amp; <em>practice.</em></>}
           copy="Formal study, structured courses, and independent experiments all add to the same evolving toolkit."
         />
 

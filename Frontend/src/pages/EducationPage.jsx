@@ -7,9 +7,8 @@ export default function EducationPage() {
     <div className="inner-page education-page">
       <div className="page-wrap">
         <PageIntro
-          number="04"
-          eyebrow="Education / academic background"
-          title={<>English-medium.<br /><em>Science-rooted.</em></>}
+          eyebrow="Academic background"
+          title={<>My <em>education.</em></>}
           copy="Schooled entirely in English - first English Medium, then English Version - through S.S.C and H.S.C in the Science stream. Strong written and spoken English, analytical thinking, and a problem-solving orientation carried forward into engineering and AI."
         />
 

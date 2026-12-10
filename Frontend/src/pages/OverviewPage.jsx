@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import flagCoverUrl from "../../Photo/kushal2.jpg";
-import { projects } from "../data/portfolio.js";
+import { portraitUrl, projects } from "../data/portfolio.js";
 import { ArrowIcon } from "../components/shared.jsx";
 import ContactIcon from "../components/ContactIcon.jsx";
 import ProjectTile from "../components/ProjectTile.jsx";
@@ -16,9 +16,14 @@ const profiles = [
 export default function OverviewPage() {
   return <>
     <section className="folio-hero" aria-labelledby="folio-name">
-      <img className="hero-cover" src={flagCoverUrl} width="1156" height="867"
-        alt="Ahsan draped in the Bangladesh flag, facing the National Martyrs’ Memorial."
-        fetchPriority="high" />
+      <div className="hero-media">
+        <img className="hero-cover" src={flagCoverUrl} width="1156" height="867"
+          alt="Ahsan draped in the Bangladesh flag, facing the National Martyrs’ Memorial."
+          fetchPriority="high" />
+        <div className="hero-portrait">
+          <img src={portraitUrl} width="1224" height="1228" alt="Portrait of H. M. Ahsan Habib Kushal" />
+        </div>
+      </div>
       <div className="folio-wrap hero-layout">
         <div className="hero-type">
           <p className="folio-label hero-label">Developer &amp; machine learning researcher</p>

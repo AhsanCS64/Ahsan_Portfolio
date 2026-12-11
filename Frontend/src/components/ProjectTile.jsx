@@ -10,7 +10,8 @@ export default function ProjectTile({ project, variant = "standard" }) {
   const preview = project.gallery.find((frame) => frame.preview) ?? project.gallery[0];
   return <Link className={`folio-project folio-project--${variant} tile-${slug}`} to={`/work/${slug}`}>
     <div className="tile-art">
-      <div className="tile-screen"><img src={preview.image} alt={preview.alt} loading="lazy" /></div>
+      <div className="tile-screen"><img src={preview.image} alt={preview.alt}
+        loading={variant === "featured" ? "eager" : "lazy"} /></div>
     </div>
     <div className="tile-info"><span className="tile-category">{project.category}</span>
       <h3>{project.name}</h3><p>{project.teaser}</p>

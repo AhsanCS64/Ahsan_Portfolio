@@ -135,6 +135,7 @@ export default function ContactPage() {
         <header className="case-head">
           <h1>Get in touch</h1>
           <p>Have a project or research question in mind? Email me at <a href="mailto:kushalahsan@gmail.com">kushalahsan@gmail.com</a> or choose a channel below.</p>
+          <a className="folio-button green contact-draft-link" href="#contact-form">Draft an email <ArrowIcon /></a>
         </header>
         <div className="contact-hub__grid">
           <div className="contact-methods" aria-label="Direct contact methods">
@@ -158,7 +159,7 @@ export default function ContactPage() {
                   <strong>{method.value}</strong>
                   <span>{method.detail}</span>
                 </span>
-                <ArrowIcon diagonal />
+                <ArrowIcon diagonal={method.href.startsWith("http")} />
               </motion.a>
             ))}
             <div className="contact-methods__foot">
@@ -180,7 +181,7 @@ export default function ContactPage() {
             <div className="contact-form__heading">
               <div>
                 <p className="eyebrow">Email draft</p>
-                <h3>Tell me a little<br /><em>about it.</em></h3>
+                <h2>Tell me about it</h2>
               </div>
               <span className="contact-form__stamp" aria-hidden="true">AH<br />↗</span>
             </div>
@@ -212,7 +213,7 @@ export default function ContactPage() {
               <textarea name="message" placeholder="Share a little context, a question, or what you have in mind..." required rows="4" />
             </label>
             <div className="contact-form__submit-row">
-              <button type="submit">Prepare email <ArrowIcon diagonal /></button>
+              <button type="submit" className="folio-button green">Prepare email <ArrowIcon /></button>
               <span>Opens your default email app</span>
             </div>
             <p className="contact-form__status" role="status" aria-live="polite">{formMessage}</p>

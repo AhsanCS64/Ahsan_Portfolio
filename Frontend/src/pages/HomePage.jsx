@@ -57,7 +57,7 @@ export default function HomePage() {
         <div className="home-hero__frame">
           <div className="lab-intro">
             <p className="folio-label">Interactive field lab</p>
-            <h1>How machines learn</h1>
+            <h1>How machines<br /> learn</h1>
             <p>Choose a topic to explore its visual model, then browse the skills behind my projects.</p>
           </div>
           <ResearchVisualization reduceMotion={reduceMotion} />

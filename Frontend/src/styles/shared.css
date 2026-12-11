@@ -69,17 +69,9 @@
   }
 }
 
-@keyframes research-live {
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@media (max-width: 700px) {
-  .research-visualization {
-    gap: 7px;
-    padding: 11px;
-    border-radius: 2px;
+@media (prefers-reduced-motion: reduce) {
+  .research-visualization__signal {
+    animation: none;
   }
 
   .research-visualization__mode {

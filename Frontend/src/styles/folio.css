@@ -274,7 +274,7 @@ body {
   grid-template-columns: 1fr .96fr;
   align-items: center;
   gap: clamp(30px, 5.4vw, 78px);
-  padding-block: clamp(46px, 5.6vw, 80px) clamp(38px, 5.2vw, 75px);
+  padding-block: clamp(42px, 4.4vw, 63px) clamp(34px, 4.2vw, 60px);
 }
 
 .hero-type h1 {
@@ -322,7 +322,7 @@ body {
   aspect-ratio: 1.58;
   border-radius: var(--folio-radius);
   object-fit: cover;
-  object-position: 50% 56%;
+  object-position: 50% 62%;
 }
 
 .hero-portrait {
@@ -358,7 +358,7 @@ body {
 }
 
 .selected-section {
-  padding: clamp(23px, 3.2vw, 46px) 0 clamp(50px, 6.5vw, 94px);
+  padding: clamp(19px, 2.55vw, 36px) 0 clamp(50px, 6.5vw, 94px);
   border-top: 1px solid var(--folio-rule);
 }
 
@@ -368,7 +368,7 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 0 15px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .section-mast h2,
@@ -387,7 +387,6 @@ body {
 
 .selected-grid {
   grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
-  align-items: start;
 }
 
 .selected-grid__secondary {
@@ -457,10 +456,20 @@ body {
   transition: transform 240ms ease;
 }
 
-.tile-mindscope .tile-screen img,
+.tile-khamar-bari .tile-screen img {
+  object-position: center top;
+  transform: scale(1.62);
+  transform-origin: center 12%;
+}
+
+.tile-mindscope .tile-screen img {
+  transform: scale(1.7);
+  transform-origin: center 30%;
+}
+
 .tile-scarlet-dish .tile-screen img {
-  transform: scale(1.12);
-  transform-origin: center 56%;
+  transform: scale(1.35);
+  transform-origin: 60% 23%;
 }
 
 .tile-info {
@@ -506,12 +515,13 @@ body {
 }
 
 .folio-project--featured .tile-art {
-  aspect-ratio: 2.38;
-  padding: 5% 8% 0;
+  aspect-ratio: 2.18;
+  padding: 4% 6% 0;
 }
 
 .folio-project--featured .tile-info {
-  padding: 20px 67px 23px 23px;
+  order: -1;
+  padding: 18px 67px 20px 23px;
 }
 
 .folio-project--featured h3 {
@@ -537,6 +547,16 @@ body {
   min-height: 0;
   aspect-ratio: auto;
   padding: 12% 0 0 13%;
+}
+
+.folio-project--compact.tile-mindscope .tile-screen img {
+  object-position: 50% top;
+  transform: scale(1.43);
+}
+
+.folio-project--compact.tile-scarlet-dish .tile-screen img {
+  object-position: 60% top;
+  transform: scale(1.2);
 }
 
 .folio-project--compact .tile-screen {
@@ -913,7 +933,17 @@ body {
 }
 
 .folio-shell .about-feature {
+  padding-top: clamp(12px, 2.4vw, 34px);
   border-top: 0;
+}
+
+.folio-shell .about-feature__story h2 {
+  letter-spacing: -.038em;
+}
+
+.folio-shell .portrait-frame__image-wrap {
+  border-radius: var(--folio-control);
+  box-shadow: none;
 }
 
 @media (max-width: 920px) {
@@ -1004,6 +1034,16 @@ body {
   }
 }
 
+@media (min-width: 761px) and (max-width: 950px) {
+  .selected-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .selected-grid__secondary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 490px) {
   .header-row {
     gap: 9px;
@@ -1039,8 +1079,8 @@ body {
   }
 
   .folio-hero {
-    gap: 24px;
-    padding-top: 29px;
+    gap: 21px;
+    padding-block: 26px 24px;
   }
 
   .hero-media {

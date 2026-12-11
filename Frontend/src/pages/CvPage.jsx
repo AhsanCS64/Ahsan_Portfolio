@@ -34,13 +34,15 @@ export default function CvPage() {
                     </div>
                   </div>
                   <div className="cv-version__actions">
-                    <a className="folio-button green" href={url} download={"Ahsan-Habib-Kushal-" + id + "-CV.pdf"}>
-                      {id === "one-page" ? "Download one-page CV" : "Download PDF"}
+                    <a className={`folio-button cv-version__download ${id === "one-page" ? "green" : "outline"}`}
+                      href={url} download={"Ahsan-Habib-Kushal-" + id + "-CV.pdf"} aria-label={"Download " + label}>
+                      {id === "one-page" ? "Download one-page CV" : "Download"}
                     </a>
                     <a className="text-action" href={url} target="_blank" rel="noreferrer" aria-label={"Open " + label + " PDF"}>
                       Open PDF <ArrowIcon diagonal />
                     </a>
                     <button className="folio-button outline" type="button" aria-expanded={previewOpen}
+                      aria-label={previewOpen ? "Close " + label + " preview" : "Preview " + label}
                       aria-controls={panelId} onClick={() => setPreviewId(previewOpen ? null : id)}>
                       {previewOpen ? "Close preview" : "Preview"}
                     </button>

@@ -442,7 +442,6 @@ export const projects = [
         image: scarletDishPantryResultsImage,
         alt: "Scarlet Dish pantry-to-plate results",
         title: "Pantry-to-plate results",
-        preview: true,
         explanation: "Dishes are ranked by how well they match the supplied ingredients and the current season.",
       },
       {

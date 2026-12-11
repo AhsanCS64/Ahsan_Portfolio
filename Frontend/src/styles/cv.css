@@ -85,3 +85,14 @@
   max-width: 65ch;
   margin-top: 25px;
 }
+
+@media (max-width: 500px) {
+  .cv-version__actions {
+    gap: 8px 10px;
+    width: 100%;
+  }
+
+  .cv-version:first-child .cv-version__download {
+    width: 100%;
+  }
+}

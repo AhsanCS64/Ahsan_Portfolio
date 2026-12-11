@@ -28,9 +28,8 @@
 }
 
 .lab-intro h1 {
-  max-width: 11ch;
   margin: 0 0 15px;
-  font: 400 clamp(44px, 6.2vw, 86px)/1.03 var(--folio-serif);
+  font: 400 clamp(41px, 5.6vw, 76px)/1.03 var(--folio-serif);
   letter-spacing: -.04em;
 }
 
@@ -163,10 +162,6 @@
 @media (max-width: 760px) {
   .lab-page .home-hero__frame {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .lab-intro h1 {
-    max-width: 16ch;
   }
 
   .lab-page .mood-selector {

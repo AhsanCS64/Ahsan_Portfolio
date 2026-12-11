@@ -19,7 +19,7 @@ export default function OverviewPage() {
         <div className="hero-type">
           <p className="folio-label">Software engineering &amp; machine learning</p>
           <h1 id="folio-name">
-            H. M. Ahsan<br /><em>Habib Kushal</em>
+            H. M. Ahsan<br /> <em>Habib Kushal</em>
           </h1>
           <p className="hero-lead">I’m a computer science student at NITER. I build full-stack applications and study how machines learn from images and language.</p>
           <div className="hero-actions">

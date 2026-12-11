@@ -34,8 +34,7 @@ export default function AboutPage() {
     <div className="inner-page about-page">
       <div className="page-wrap">
         <PageIntro
-          eyebrow="Profile"
-          title={<>About <em>me.</em></>}
+          title="About me"
           copy="A computer science undergraduate finding my way through software engineering, machine learning, and research."
         />
         <section className="about-feature">
@@ -45,7 +44,6 @@ export default function AboutPage() {
                 <img src={portraitUrl} alt="Portrait of H. M. Ahsan Habib Kushal" width="1224" height="1228" />
               </div>
               <figcaption><span>H. M. Ahsan Habib Kushal</span><span>CSE · Bangladesh</span></figcaption>
-              <span className="portrait-frame__index" aria-hidden="true">FIELD NOTE 02—01</span>
             </figure>
           </Reveal>
           <Reveal className="about-feature__story" delay={0.1}>

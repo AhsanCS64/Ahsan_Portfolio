@@ -146,7 +146,7 @@ export function ResearchVisualization({ reduceMotion }) {
 export function PageIntro({ eyebrow, title, copy }) {
   return (
     <header className="section-intro">
-      <p className="folio-label">{eyebrow}</p>
+      {eyebrow && <p className="folio-label">{eyebrow}</p>}
       <h1>{title}</h1>
       {copy && <p className="section-intro-copy">{copy}</p>}
     </header>

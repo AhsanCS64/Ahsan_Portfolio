@@ -6,7 +6,7 @@ import { ArrowIcon } from "./shared.jsx";
 const primaryPaths = ["/", "/work", "/research", "/about"];
 const primary = primaryPaths.map((path) => navItems.find((item) => item.to === path));
 const secondary = navItems.filter((item) => !primaryPaths.includes(item.to) && item.to !== "/contact");
-const fullName = "H. M. AHSAN HABIB KUSHAL";
+const fullName = "H. M. Ahsan Habib Kushal";
 
 function Brand() {
   return <Link className="folio-brand" to="/" aria-label={fullName + ", portfolio overview"}>
@@ -66,7 +66,8 @@ export default function SiteLayout({ children }) {
         <Brand />
         <nav className="folio-nav" aria-label="Main navigation">
           <div className="wide-links"><MenuLinks items={primary} close={close} /></div>
-          <button className="index-toggle" type="button" ref={toggle} aria-expanded={open} aria-controls="folio-index" onClick={() => setOpen(!open)}>
+          <button className={`index-toggle${secondary.some(({ to }) => to === pathname) ? " is-current" : ""}`}
+            type="button" ref={toggle} aria-expanded={open} aria-controls="folio-index" onClick={() => setOpen(!open)}>
             <span className="desktop-menu-label">More</span><span className="mobile-menu-label">Menu</span><i aria-hidden="true" />
           </button>
           {open && <div className="folio-index" id="folio-index">
@@ -74,14 +75,14 @@ export default function SiteLayout({ children }) {
             <MenuLinks items={secondary} close={close} />
           </div>}
         </nav>
-        <NavLink className="folio-contact" to="/contact" onClick={close}><span className="desktop-contact">Get in touch</span><span className="mobile-contact-label">Contact</span> <ArrowIcon diagonal /></NavLink>
+        <NavLink className="folio-contact" to="/contact" onClick={close}>Contact <ArrowIcon /></NavLink>
       </div>
     </header>
     <main id="main-content" tabIndex="-1">{children}</main>
     <footer className="folio-footer">
       <div className="folio-wrap">
-        <div className="footer-invite"><div><span className="folio-label">Contact</span><h2>Let’s work together.</h2></div>
-          <Link className="folio-button light" to="/contact">Get in touch <ArrowIcon diagonal /></Link>
+        <div className="footer-invite"><h2>Let’s work together.</h2>
+          <Link className="folio-button light" to="/contact">Get in touch <ArrowIcon /></Link>
         </div>
         <div className="footer-links"><Brand /><nav aria-label="Portfolio directory">
           {navItems.map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}

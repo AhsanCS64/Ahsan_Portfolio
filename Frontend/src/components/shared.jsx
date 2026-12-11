@@ -2,10 +2,10 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 const fieldTopics = [
-  { id: "science", index: "01", label: "Science", title: "Ask. Observe. Test.", copy: "Good research begins with a better question." },
-  { id: "ai", index: "02", label: "AI", title: "Intelligence, made useful.", copy: "Build systems that help people think and make." },
-  { id: "ml", index: "03", label: "ML", title: "Find the signal.", copy: "Turn patterns in data into measurable insight." },
-  { id: "dl", index: "04", label: "DL", title: "Learn in layers.", copy: "Explore how neural networks make representations." },
+  { id: "science", label: "Science", title: "Ask. Observe. Test.", copy: "Good research begins with a better question." },
+  { id: "ai", label: "AI", title: "Intelligence, made useful.", copy: "Build systems that help people think and make." },
+  { id: "ml", label: "ML", title: "Find the signal.", copy: "Turn patterns in data into measurable insight." },
+  { id: "dl", label: "DL", title: "Learn in layers.", copy: "Explore how neural networks make representations." },
 ];
 
 export function ArrowIcon({ diagonal = false }) {
@@ -30,34 +30,37 @@ export function DocumentIcon() {
   );
 }
 
-export function ResearchVisualization({ reduceMotion, compact = false }) {
+export function ResearchVisualization({ reduceMotion }) {
   const [activeTopicId, setActiveTopicId] = useState("science");
   const activeTopic = fieldTopics.find((topic) => topic.id === activeTopicId);
 
   return (
     <motion.div
-      className={`research-visualization${compact ? " research-visualization--compact" : ""}`}
+      className="research-visualization"
       role="group"
       aria-label="Explore science and intelligent systems"
       data-topic={activeTopic.id}
     >
-      <div className="research-visualization__heading">
-        <span>FIELD NOTES <span aria-hidden="true">/</span> CHOOSE A THREAD</span>
-        <span className="research-visualization__live"><i /> INTERACTIVE MODEL</span>
+      <div className="research-visualization__topics" role="group" aria-label="Choose a field of interest">
+        {fieldTopics.map((topic) => (
+          <button
+            className="research-visualization__topic"
+            key={topic.id}
+            type="button"
+            aria-pressed={topic.id === activeTopicId}
+            onClick={() => setActiveTopicId(topic.id)}
+          >
+            {topic.label}
+          </button>
+        ))}
       </div>
-      <svg className="research-visualization__diagram" viewBox="0 0 600 420" fill="none" aria-hidden="true">
+      <svg className="research-visualization__diagram" viewBox="16 83 568 285" fill="none" aria-hidden="true">
         <defs>
           <pattern id="research-grid" width="28" height="28" patternUnits="userSpaceOnUse">
             <path d="M28 0H0V28" stroke="#D3E5C5" strokeOpacity=".055" strokeWidth=".7" />
           </pattern>
         </defs>
         <path d="M16 12H584V408H16z" fill="url(#research-grid)" />
-        <path d="M16 12H584V408H16z" stroke="#D8E7C8" strokeOpacity=".16" />
-        <path d="M16 54H584" stroke="#D8E7C8" strokeOpacity=".12" />
-        <path d="M34 33h6m7 0h6m7 0h6" stroke="#D8E7C8" strokeOpacity=".45" strokeLinecap="round" />
-        <text x="88" y="36" fill="#D8E7C8" fillOpacity=".62" fontSize="8" letterSpacing="2">FIELD LAB / {activeTopic.index}</text>
-        <text x="566" y="36" textAnchor="end" fill="#D8E7C8" fillOpacity=".45" fontSize="7" letterSpacing="1.5">AH / NITER · DHAKA</text>
-        <path d="M36 76h12m-12 0v12m528-12h-12m12 0v12M36 388h12m-12 0v-12m528 12h-12m12 0v-12" stroke="#D8E7C8" strokeOpacity=".28" />
         <g
           className="research-visualization__mode research-visualization__mode--science"
           style={{ opacity: activeTopicId === "science" ? 1 : 0 }}
@@ -124,31 +127,7 @@ export function ResearchVisualization({ reduceMotion, compact = false }) {
           <text x="423" y="340" textAnchor="middle" fill="#D8E7C8" fillOpacity=".55" fontSize="7" letterSpacing="1">REFINE</text>
           <text x="489" y="340" textAnchor="middle" fill="#D8E7C8" fillOpacity=".55" fontSize="7" letterSpacing="1">OUT</text>
         </g>
-        <text x="36" y="390" fill="#D8E7C8" fillOpacity=".42" fontSize="7" letterSpacing="1.2">LEARN · TEST · ITERATE</text>
-        <text x="564" y="390" textAnchor="end" fill="#D8E7C8" fillOpacity=".42" fontSize="7" letterSpacing="1.2">DHAKA, BANGLADESH</text>
       </svg>
-      <div className="research-visualization__topics" role="group" aria-label="Choose a field of interest">
-        {fieldTopics.map((topic) => (
-          <button
-            className={`research-visualization__topic${topic.id === activeTopicId ? " is-active" : ""}`}
-            key={topic.id}
-            type="button"
-            aria-pressed={topic.id === activeTopicId}
-            onClick={() => setActiveTopicId(topic.id)}
-          >
-            {topic.id === activeTopicId && (
-              <motion.span
-                className="research-visualization__topic-surface"
-                layoutId={`field-topic-${compact ? "compact" : "hero"}`}
-                transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 30 }}
-                aria-hidden="true"
-              />
-            )}
-            <span className="research-visualization__topic-index">{topic.index}</span>
-            <span>{topic.label}</span>
-          </button>
-        ))}
-      </div>
       <motion.div
         className="research-visualization__insight"
         key={activeTopic.id}
@@ -157,7 +136,6 @@ export function ResearchVisualization({ reduceMotion, compact = false }) {
         transition={{ duration: reduceMotion ? 0 : 0.3 }}
         aria-live="polite"
       >
-        <span className="research-visualization__insight-index">{activeTopic.index} / FIELD NOTE</span>
         <strong>{activeTopic.title}</strong>
         <span>{activeTopic.copy}</span>
       </motion.div>

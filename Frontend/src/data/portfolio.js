@@ -159,12 +159,6 @@ export const projects = [
     ],
     gallery: [
       {
-        image: khamarbariHomeImage,
-        alt: "KhamarBari landing page showing its farm-management introduction and illustrated farm landscape",
-        title: "A welcoming front door",
-        explanation: "The public landing page introduces the platform with a farm-inspired visual identity and a clear path into the product.",
-      },
-      {
         image: khamarbariDashboardImage,
         alt: "KhamarBari farm dashboard with animal, production, revenue and alert summaries",
         title: "The farm at a glance",
@@ -181,6 +175,12 @@ export const projects = [
         alt: "KhamarBari production records with a 14-day trend chart and dated farm activity table",
         title: "Production, made visible",
         explanation: "A production trend and dated activity log help farm teams review milk, egg and meat records over time.",
+      },
+      {
+        image: khamarbariHomeImage,
+        alt: "KhamarBari landing page showing its farm-management introduction and illustrated farm landscape",
+        title: "A welcoming front door",
+        explanation: "The public landing page introduces the platform with a farm-inspired visual identity and a clear path into the product.",
       },
     ],
     stack: ["React", "Vite", "MongoDB Atlas", "Vercel"],
@@ -338,6 +338,7 @@ export const projects = [
         image: mindscopeExplainabilityImage,
         alt: "MindScope explainability page showing SHAP results",
         title: "Model explainability",
+        preview: true,
         explanation: "SHAP visualizations show how the model uses survey inputs.",
       },
       {
@@ -441,6 +442,7 @@ export const projects = [
         image: scarletDishPantryResultsImage,
         alt: "Scarlet Dish pantry-to-plate results",
         title: "Pantry-to-plate results",
+        preview: true,
         explanation: "Dishes are ranked by how well they match the supplied ingredients and the current season.",
       },
       {

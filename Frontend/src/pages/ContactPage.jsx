@@ -132,8 +132,8 @@ export default function ContactPage() {
   return (
     <div className="contact-page">
       <section className="contact-hub folio-wrap" id="contact-options">
-        <header className="case-head"><p className="folio-label">Contact</p>
-          <h1>Get in <em>touch.</em></h1>
+        <header className="case-head">
+          <h1>Get in touch</h1>
           <p>Have a project or research question in mind? Email me at <a href="mailto:kushalahsan@gmail.com">kushalahsan@gmail.com</a> or choose a channel below.</p>
         </header>
         <div className="contact-hub__grid">

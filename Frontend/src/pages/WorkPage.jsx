@@ -24,10 +24,10 @@ export function ProjectPage() {
         {project.repo && <a className="text-action" href={project.repo} target="_blank" rel="noreferrer">Source code <ArrowIcon diagonal /></a>}
       </div>
     </header>
-    <ProjectGallery key={slug} project={project}/>
     <div className="case-notes"><section><h2>Inside the project</h2><ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul></section>
       <section><h2>Built with</h2><div className="case-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></section>
     </div>
+    <ProjectGallery key={slug} project={project}/>
   </article>;
 }
 
@@ -35,7 +35,7 @@ export default function WorkPage() {
   const [params, setParams] = useSearchParams();
   const active = filters.find((filter) => filter.id === params.get("category")) || filters[0];
   return <div className="folio-wrap archive-page">
-    <header className="case-head"><p className="folio-label">Project portfolio</p><h1>Project <em>archive.</em></h1>
+    <header className="case-head"><h1>Projects</h1>
       <p>Software built for everyday problems, machine learning experiments, and working AI applications.</p></header>
     <div className="archive-filters" role="group" aria-label="Filter projects">{filters.map((filter) =>
       <button key={filter.id} type="button" aria-pressed={filter.id === active.id}

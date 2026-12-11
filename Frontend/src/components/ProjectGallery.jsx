@@ -86,11 +86,6 @@ export default function ProjectGallery({ project }) {
                   draggable="false"
                 />
 
-                <div className="project-gallery__image-shade" />
-
-                <span className="project-gallery__image-tag">
-                  FIG. {String(activeIndex + 1).padStart(2, "0")}
-                </span>
               </motion.div>
             </AnimatePresence>
 
@@ -116,10 +111,6 @@ export default function ProjectGallery({ project }) {
               </div>
             )}
 
-            <div className="project-gallery__stage-footer">
-              <span>PROJECT / {project.name.toUpperCase()}</span>
-              <span>FIGURE {String(activeIndex + 1).padStart(2, "0")}</span>
-            </div>
           </>
         ) : (
           <div className="project-gallery__placeholder">
@@ -145,14 +136,8 @@ export default function ProjectGallery({ project }) {
       </div>
 
       <div className="project-gallery__caption">
-        <div className="project-gallery__explanation">
-          <span className="project-gallery__eyebrow">
-            {activeImage
-              ? `FRAME ${String(activeIndex + 1).padStart(2, "0")} — ${activeImage.title.toUpperCase()}`
-              : "DOCUMENTATION PENDING"}
-          </span>
-
-          <h4>{activeImage?.title ?? "A closer look is on its way"}</h4>
+        <div className="project-gallery__explanation" aria-live="polite">
+          <h2>{activeImage?.title ?? "A closer look is on its way"}</h2>
 
           <p>
             {activeImage?.explanation ??

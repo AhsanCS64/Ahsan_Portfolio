@@ -5,6 +5,7 @@ import AtmosphericBackdrop from "../components/home/AtmosphericBackdrop.jsx";
 import CursorNeuralTrail from "../components/home/CursorNeuralTrail.jsx";
 import MoodSelector from "../components/home/MoodSelector.jsx";
 import SkillConstellation from "../components/home/SkillConstellation.jsx";
+import "../styles/lab.css";
 
 function getBangladeshAtmosphere() {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -54,6 +55,12 @@ export default function HomePage() {
         <AtmosphericBackdrop mood={mood} />
         <div className="home-hero__grain" aria-hidden="true" />
         <div className="home-hero__frame">
+          <div className="lab-intro">
+            <p className="folio-label">Interactive field lab</p>
+            <h1>How machines learn</h1>
+            <p>Choose a topic to explore its visual model, then browse the skills behind my projects.</p>
+          </div>
+          <ResearchVisualization reduceMotion={reduceMotion} />
           <MoodSelector
             mood={mood}
             onSelectMood={selectMood}
@@ -61,11 +68,6 @@ export default function HomePage() {
             onEnableAuto={enableAutoMood}
             bangladeshTime={autoAtmosphere.time}
           />
-          <div className="lab-intro"><p className="folio-label">Interactive field lab</p>
-            <h1>How machines <em>learn.</em></h1>
-            <p>Choose a topic to explore its visual model, then browse the skills behind my projects.</p>
-          </div>
-          <ResearchVisualization reduceMotion={reduceMotion} />
         </div>
       </section>
       <SkillConstellation />

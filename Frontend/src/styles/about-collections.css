@@ -1,0 +1,101 @@
+.about-collection {
+  padding-block: clamp(28px, 4vw, 54px);
+  border-top: 1px solid var(--folio-rule);
+}
+.about-collection + .about-collection { padding-bottom: 0; }
+.about-collection__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin-bottom: 18px;
+}
+.about-collection__head h2 {
+  margin: 0;
+  color: var(--folio-ink);
+  font: 400 clamp(32px, 4vw, 51px)/1.1 var(--folio-serif);
+  letter-spacing: -.04em;
+}
+.about-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.about-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  align-items: start;
+  min-width: 0;
+  padding: clamp(17px, 2vw, 27px);
+  border: 1px solid #c6d4c3;
+  border-radius: var(--folio-radius);
+  background: linear-gradient(135deg, #fffef8 55%, #eaf0e2);
+  color: var(--folio-ink);
+}
+.about-card h3 {
+  margin: 0;
+  color: inherit;
+  font: 650 clamp(18px, 1.5vw, 22px)/1.24 var(--folio-sans);
+  letter-spacing: -.025em;
+}
+.about-card p {
+  margin: 0;
+  color: var(--folio-muted);
+  font: 400 15px/1.58 var(--folio-sans);
+}
+.about-card__icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 10px;
+  background: #dfead6;
+  color: #2b5841;
+}
+.about-card__icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.about-card-grid--skills .about-card { grid-row: span 2; }
+.about-card__skill-title {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.about-skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-skills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 1px solid #d4dfcc;
+  border-radius: 7px;
+  background: #f0f5e9;
+  color: #284932;
+  font: 500 13px/1.4 var(--folio-sans);
+}
+.about-skills li > :first-child { flex: none; width: 16px; height: 16px; }
+@media (min-width: 1050px) {
+  .about-card-grid--interests { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .about-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-card { row-gap: 10px; }
+}

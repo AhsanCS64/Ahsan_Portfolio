@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { portraitUrl, skillGroups } from "../data/portfolio.js";
-import { ArrowIcon, PageIntro, Reveal, SectionHeading } from "../components/shared.jsx";
+import { ArrowIcon, PageIntro, Reveal } from "../components/shared.jsx";
 import ProjectTechIcon from "../components/ProjectTechIcon.jsx";
 import SkillIcon from "../components/SkillIcon.jsx";
+import "../styles/about-collections.css";
 
 const researchAreas = [
-  { number: "01", kind: "network", title: "Intelligent systems", detail: "Machine learning · deep learning · AI engineering" },
-  { number: "02", kind: "language", title: "Language & meaning", detail: "Natural language processing · Bangla NLP · transformers" },
-  { number: "03", kind: "vision", title: "Seeing & sensing", detail: "Image processing · computer vision · signal processing · multimodal learning" },
-  { number: "04", kind: "layers", title: "Learning to learn", detail: "Representation learning · contrastive learning · robust evaluation" },
+  { kind: "network", title: "Intelligent systems", detail: "Machine learning · deep learning · AI engineering" },
+  { kind: "language", title: "Language & meaning", detail: "Natural language processing · Bangla NLP · transformers" },
+  { kind: "vision", title: "Seeing & sensing", detail: "Image processing · computer vision · signal processing · multimodal learning" },
+  { kind: "layers", title: "Learning to learn", detail: "Representation learning · contrastive learning · robust evaluation" },
 ];
 
 function ResearchAreaIcon({ kind }) {
@@ -21,21 +21,19 @@ function ResearchAreaIcon({ kind }) {
   };
 
   return (
-    <svg className={`interest-branch__icon interest-branch__icon--${kind}`} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       {iconPaths[kind]}
     </svg>
   );
 }
 
 export default function AboutPage() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <div className="inner-page about-page">
       <div className="page-wrap">
         <PageIntro
           title="About me"
-          copy="A computer science undergraduate finding my way through software engineering, machine learning, and research."
+          copy="I’m an artificial intelligence and machine learning engineer studying computer science at NITER in Bangladesh."
         />
         <section className="about-feature">
           <Reveal className="about-feature__portrait">
@@ -66,63 +64,47 @@ export default function AboutPage() {
             </p>
           </Reveal>
         </section>
-        <section className="about-interests">
-          <Reveal className="about-interests__heading">
-            <span className="eyebrow">The questions I’m drawn to</span>
-            <h2>Curiosity has<br /><em>many branches.</em></h2>
-          </Reveal>
-          <div className="interest-tree">
-            {researchAreas.map((area, index) => (
-              <Reveal className="interest-branch" key={area.number} delay={index * 0.06}>
-                <span className="interest-branch__number">{area.number}</span>
-                <ResearchAreaIcon kind={area.kind} />
+        <section className="about-collection" aria-labelledby="about-interests-title">
+          <div className="about-collection__head">
+            <h2 id="about-interests-title">Research interests</h2>
+            <a className="text-action" href="https://arxiv.org/abs/2312.07353" target="_blank" rel="noreferrer">
+              A paper I’m exploring <ArrowIcon diagonal />
+            </a>
+          </div>
+          <div className="about-card-grid about-card-grid--interests">
+            {researchAreas.map((area) => (
+              <article className="about-card" key={area.kind}>
+                <span className="about-card__icon"><ResearchAreaIcon kind={area.kind} /></span>
                 <h3>{area.title}</h3>
                 <p>{area.detail}</p>
-                <span className="interest-branch__stem" aria-hidden="true" />
-              </Reveal>
+              </article>
             ))}
           </div>
-          <a className="inline-link about-paper" href="https://arxiv.org/abs/2312.07353" target="_blank" rel="noreferrer">
-            A paper I’m exploring <ArrowIcon diagonal />
-          </a>
         </section>
-        <section className="about-toolkit">
-          <SectionHeading
-            eyebrow="The toolkit · always evolving"
-            title={<>A few ways I<br />like to <em>make sense.</em></>}
-            copy="Tools and concepts I’ve studied and worked with. Depth varies by topic, and the list keeps growing."
-          />
-          <div className="toolkit-grid">
-            {skillGroups.map((group, index) => (
-              <motion.article
-                className="toolkit-card"
-                key={group.title}
-                initial={reduceMotion ? false : { opacity: 0.65, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={reduceMotion ? undefined : { y: -2 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: reduceMotion ? 0 : index * 0.07 }}
-              >
-                <span className="toolkit-card__number">{group.index}</span>
-                <h3 className="toolkit-card__title">
-                  <SkillIcon group={group.icon} />
-                  {group.title}
+        <section className="about-collection" aria-labelledby="about-toolkit-title">
+          <div className="about-collection__head">
+            <h2 id="about-toolkit-title">Technical toolkit</h2>
+            <Link className="text-action" to="/learning">Learning &amp; credentials <ArrowIcon /></Link>
+          </div>
+          <div className="about-card-grid about-card-grid--skills">
+            {skillGroups.map((group) => (
+              <article className="about-card" key={group.title}>
+                <h3 className="about-card__skill-title">
+                  <span className="about-card__icon"><SkillIcon group={group.icon} /></span>
+                  <span>{group.title}</span>
                 </h3>
-                <div className="tag-list">
+                <ul className="about-skills">
                   {group.skills.map((skill) => (
-                    <span className="tag tag--dark" key={skill}>
+                    <li key={skill}>
                       <ProjectTechIcon name={skill} fallback={<SkillIcon skill={skill} />} />
-                      {skill}
-                    </span>
+                      <span>{skill}</span>
+                    </li>
                   ))}
-                </div>
-              </motion.article>
+                </ul>
+              </article>
             ))}
           </div>
         </section>
-        <div className="page-end-link">
-          <span>Curious about the tools I use?</span><Link to="/learning">Explore my toolkit <ArrowIcon /></Link>
-        </div>
       </div>
     </div>
   );

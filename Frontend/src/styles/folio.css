@@ -31,12 +31,13 @@ body {
 
 .folio-shell main {
   background:
-    radial-gradient(ellipse at top right, #d8e4c58c, transparent 68%) top right / 78% 520px no-repeat,
-    linear-gradient(130deg, #f4ecd9, transparent 65%) top left / 64% 400px no-repeat,
+    radial-gradient(ellipse 100% 100% at right var(--folio-light-edge, top), #d8e4c5ad, transparent) top right / 78% 520px no-repeat,
+    radial-gradient(ellipse 100% 100% at left var(--folio-light-edge, top), #f1e7cd, transparent) top left / 64% 400px no-repeat,
     var(--folio-paper);
 }
 
 .folio-shell main:has(> .landing-hero) {
+  --folio-light-edge: bottom;
   background-position: right bottom, left bottom;
 }
 

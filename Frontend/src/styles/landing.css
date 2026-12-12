@@ -29,6 +29,7 @@
 .landing-hero::after {
   inset: 0 0 0 32%;
   background: linear-gradient(122deg, transparent 32%, #d3eda51a 45%, transparent 57%);
+  mask-image: radial-gradient(ellipse closest-side, black, transparent);
 }
 
 @keyframes landing-light {

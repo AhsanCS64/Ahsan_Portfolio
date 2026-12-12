@@ -29,7 +29,7 @@ function Destination({ to, onClick, className }) {
 }
 
 export default function SiteNavigation({ fullName }) {
-  const nav = useRef(null);
+  const menuControl = useRef(null);
   const toggle = useRef(null);
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -48,7 +48,7 @@ export default function SiteNavigation({ fullName }) {
     }
 
     function closeOutside(event) {
-      if (!nav.current?.contains(event.target)) setOpen(false);
+      if (!menuControl.current?.contains(event.target)) setOpen(false);
     }
 
     document.addEventListener("keydown", handleEscape);
@@ -63,38 +63,40 @@ export default function SiteNavigation({ fullName }) {
 
   return (
     <header className="portfolio-bar">
-      <div className="folio-wrap portfolio-bar__row">
+      <nav className="portfolio-bar__row" aria-label="Main navigation">
         <Link className="folio-brand" to="/" aria-label={`${fullName}, portfolio overview`} onClick={close}>
           <span className="folio-monogram" aria-hidden="true">ah<span>.</span></span>
           <span className="folio-brand-name">{fullName}</span>
         </Link>
-        <nav className="portfolio-nav" aria-label="Main navigation" ref={nav}>
-          <div className="portfolio-shortcuts">
-            {primaryPaths.map(to => <Destination key={to} to={to} onClick={close} />)}
-          </div>
-          <button
-            type="button"
-            className={`portfolio-menu-button${currentInMenu ? " is-current" : ""}`}
-            ref={toggle}
-            onClick={() => setOpen(previous => !previous)}
-            aria-expanded={open}
-            aria-controls="portfolio-menu"
-          >
-            <span className="portfolio-menu-button__desktop">More</span>
-            <span className="portfolio-menu-button__mobile">Menu</span>
-            <ChevronDown size={16} aria-hidden="true" />
-          </button>
-          <div className="portfolio-menu" id="portfolio-menu" hidden={!open}>
-            <div className="portfolio-menu__links">
-              <div className="portfolio-menu__primary">
-                {primaryPaths.map(to => <Destination key={to} to={to} onClick={close} />)}
+        <div className="portfolio-shortcuts">
+          {primaryPaths.map(to => <Destination key={to} to={to} onClick={close} />)}
+        </div>
+        <div className="portfolio-bar__actions">
+          <div ref={menuControl}>
+            <button
+              type="button"
+              className={`portfolio-menu-button${currentInMenu ? " is-current" : ""}`}
+              ref={toggle}
+              onClick={() => setOpen(previous => !previous)}
+              aria-expanded={open}
+              aria-controls="portfolio-menu"
+            >
+              <span className="portfolio-menu-button__desktop">More</span>
+              <span className="portfolio-menu-button__mobile">Menu</span>
+              <ChevronDown size={16} aria-hidden="true" />
+            </button>
+            <div className="portfolio-menu" id="portfolio-menu" hidden={!open}>
+              <div className="portfolio-menu__links">
+                <div className="portfolio-menu__primary">
+                  {primaryPaths.map(to => <Destination key={to} to={to} onClick={close} />)}
+                </div>
+                {secondaryPaths.map(to => <Destination key={to} to={to} onClick={close} />)}
               </div>
-              {secondaryPaths.map(to => <Destination key={to} to={to} onClick={close} />)}
             </div>
           </div>
-        </nav>
-        <Destination to="/contact" className="portfolio-contact" onClick={close} />
-      </div>
+          <Destination to="/contact" className="portfolio-contact" onClick={close} />
+        </div>
+      </nav>
     </header>
   );
 }

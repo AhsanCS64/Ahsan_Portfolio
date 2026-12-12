@@ -297,6 +297,7 @@
 
 @media (max-width: 375px) {
   .landing-hero__actions { gap: 6px; }
+  .landing-hero__actions .arrow-icon { display: none; }
   .landing-hero__actions .folio-button {
     gap: 5px;
     padding-inline: 9px;

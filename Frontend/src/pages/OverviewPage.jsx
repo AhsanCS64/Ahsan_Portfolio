@@ -15,7 +15,7 @@ export default function OverviewPage() {
         <div className="folio-wrap landing-hero__layout">
           <div className="landing-hero__intro">
             <p className="landing-hero__role">Artificial Intelligence and Machine Learning Engineer</p>
-            <h1 id="folio-name">H. M. Ahsan <em>Habib Kushal</em></h1>
+            <h1 id="folio-name"><span>H. M. Ahsan</span> <em>Habib Kushal</em></h1>
             <p className="landing-hero__lead">
               I build and evaluate models for Bangla text, computer vision, and explainable AI.
             </p>

@@ -220,6 +220,7 @@
 
 @media (max-width: 360px) {
   .portfolio-bar .folio-brand-name { font-size: .75rem; }
+  .portfolio-bar :is(.portfolio-menu-button, .portfolio-contact) { padding-inline: 7px; }
 
   .portfolio-menu__links { grid-template-columns: minmax(0, 1fr); }
 }

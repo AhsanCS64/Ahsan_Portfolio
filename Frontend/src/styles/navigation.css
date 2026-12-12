@@ -180,7 +180,7 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .folio-shell {
     --portfolio-nav-gap: 8px;
     --portfolio-nav-row-height: 4rem;
@@ -219,5 +219,7 @@
 }
 
 @media (max-width: 360px) {
+  .portfolio-bar .folio-brand-name { font-size: .75rem; }
+
   .portfolio-menu__links { grid-template-columns: minmax(0, 1fr); }
 }

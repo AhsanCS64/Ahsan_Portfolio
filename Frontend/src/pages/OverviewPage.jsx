@@ -1,18 +1,12 @@
 import { Link } from "react-router-dom";
 import flagCoverUrl from "../../Photo/kushal2.jpg";
-import { projects } from "../data/portfolio.js";
+import { portraitUrl, projects } from "../data/portfolio.js";
 import { ArrowIcon } from "../components/shared.jsx";
-import ContactIcon from "../components/ContactIcon.jsx";
 import ProjectTile from "../components/ProjectTile.jsx";
 import "../styles/landing.css";
 
 const selectedProjects = ["HeadlineGuard BD", "Detective Rice!", "MindScope"]
   .map((name) => projects.find((project) => project.name === name));
-const profiles = [
-  ["GitHub", "github", "https://github.com/AhsanCS64"],
-  ["LinkedIn", "linkedin", "https://www.linkedin.com/in/ahsanhabibkushal/"],
-  ["Hugging Face", "huggingface", "https://huggingface.co/Archmage64"],
-];
 
 export default function OverviewPage() {
   return (
@@ -31,9 +25,11 @@ export default function OverviewPage() {
             </div>
           </div>
           <figure className="landing-hero__photo">
-            <img src={flagCoverUrl} width="1156" height="867"
+            <img className="landing-hero__cover" src={flagCoverUrl} width="1156" height="867"
               alt="Ahsan draped in the Bangladesh flag, facing the National Martyrs’ Memorial."
               fetchPriority="high" />
+            <img className="landing-hero__portrait" src={portraitUrl} width="1224" height="1228"
+              alt="Portrait of H. M. Ahsan Habib Kushal" />
             <figcaption>Dhaka, Bangladesh</figcaption>
           </figure>
         </div>
@@ -48,14 +44,6 @@ export default function OverviewPage() {
           {selectedProjects.map((project) => <ProjectTile key={project.number} project={project} />)}
         </div>
       </section>
-
-      <nav className="folio-wrap overview-profiles" aria-label="Professional profiles">
-        {profiles.map(([label, icon, href]) => (
-          <a href={href} key={icon} target="_blank" rel="noreferrer">
-            <ContactIcon type={icon} /> {label} <ArrowIcon diagonal />
-          </a>
-        ))}
-      </nav>
     </>
   );
 }

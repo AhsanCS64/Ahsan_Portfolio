@@ -468,107 +468,6 @@ body {
   border: 0;
 }
 
-.footer-invite h2 {
-  margin: 0;
-  font: 400 clamp(38px, 5vw, 70px)/1.06 var(--folio-serif);
-  letter-spacing: -.035em;
-}
-
-.overview-profiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 25px;
-  padding-block: 15px;
-}
-
-.overview-profiles a {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 7px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.overview-profiles a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.overview-profiles svg {
-  width: 16px;
-  height: 16px;
-}
-
-.overview-profiles .arrow-icon {
-  width: 13px;
-  height: 13px;
-}
-
-.folio-footer {
-  padding: 39px 0 20px;
-  background: var(--folio-ink);
-  color: var(--folio-paper);
-}
-
-.folio-footer :focus-visible {
-  outline-color: #c6ddbc;
-}
-
-.footer-invite,
-.footer-links,
-.folio-colophon {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.footer-invite {
-  padding-bottom: 28px;
-}
-
-.footer-invite h2 {
-  font-size: clamp(32px, 4.2vw, 57px);
-}
-
-.footer-links {
-  padding-block: 20px;
-  border-block: 1px solid #dce8d647;
-}
-
-.footer-links .folio-monogram {
-  color: var(--folio-ink);
-  background: var(--folio-sage);
-}
-
-.footer-links .folio-monogram span {
-  color: #527c5d;
-}
-
-.footer-links nav {
-  display: flex;
-  max-width: 645px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px 16px;
-}
-
-.footer-links nav a,
-.folio-colophon {
-  color: #dce6d9;
-  font-size: 13px;
-}
-
-.footer-links nav a:hover,
-.folio-colophon a:hover {
-  text-decoration: underline;
-}
-
-.folio-colophon {
-  padding-top: 15px;
-}
-
 /* Common page openings and case studies */
 .folio-shell .inner-page,
 .archive-page,
@@ -819,15 +718,6 @@ body {
   .folio-project--compact .tile-info {
     align-self: stretch;
   }
-
-  .footer-links {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .footer-links nav {
-    justify-content: flex-start;
-  }
 }
 
 @media (max-width: 490px) {
@@ -888,15 +778,6 @@ body {
   .folio-project--compact .tile-screen {
     border-right: 0;
     border-radius: 8px 0 0 0;
-  }
-
-  .footer-invite {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .folio-colophon {
-    font-size: 12px;
   }
 }
 

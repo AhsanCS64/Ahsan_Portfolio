@@ -95,12 +95,27 @@
   border-radius: var(--folio-radius);
 }
 
-.landing-hero__photo img {
+.landing-hero__cover {
   display: block;
   width: 100%;
   height: clamp(250px, 25vw, 370px);
   object-fit: cover;
   object-position: center 57%;
+}
+
+.landing-hero__portrait {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(9px, 1.3vw, 17px);
+  left: clamp(9px, 1.3vw, 17px);
+  width: clamp(62px, 22%, 108px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 3px solid #f8f7ee;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px #0b211b70;
 }
 
 .landing-hero__photo figcaption {
@@ -163,7 +178,7 @@
   .landing-hero__lead { margin-block: 13px 15px; }
 
   .landing-hero h1 { font-size: clamp(42px, 8.8vw, 65px); }
-  .landing-hero__photo img { height: clamp(138px, 39vw, 250px); }
+  .landing-hero__cover { height: clamp(138px, 39vw, 250px); }
   .landing-work__grid { grid-template-columns: 1fr; }
   .landing-work__heading { margin-bottom: 10px; }
 }

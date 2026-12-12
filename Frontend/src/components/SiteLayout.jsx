@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { navItems } from "../data/portfolio.js";
 import { ArrowIcon } from "./shared.jsx";
+import SiteFooter from "./SiteFooter.jsx";
 
 const primaryPaths = ["/", "/work", "/research", "/about"];
 const primary = primaryPaths.map((path) => navItems.find((item) => item.to === path));
@@ -61,7 +62,7 @@ export default function SiteLayout({ children }) {
   }, [open]);
 
   const close = () => setOpen(false);
-  return <div className="folio-shell">
+  return <div className="folio-shell" id="portfolio-top">
     <a className="skip-link" href="#main-content">Skip to content</a>
     <header className="folio-header" ref={header}>
       <div className="folio-wrap header-row">
@@ -81,16 +82,6 @@ export default function SiteLayout({ children }) {
       </div>
     </header>
     <main id="main-content" tabIndex="-1">{children}</main>
-    <footer className="folio-footer">
-      <div className="folio-wrap">
-        <div className="footer-invite"><h2>Let’s work together.</h2>
-          <Link className="folio-button light" to="/contact">Get in touch <ArrowIcon /></Link>
-        </div>
-        <div className="footer-links"><Brand /><nav aria-label="Portfolio directory">
-          {navItems.map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
-        </nav></div>
-        <div className="folio-colophon"><span>© {new Date().getFullYear()} {fullName}</span><a href="#main-content">Back to top ↑</a></div>
-      </div>
-    </footer>
+    <SiteFooter fullName={fullName} />
   </div>;
 }

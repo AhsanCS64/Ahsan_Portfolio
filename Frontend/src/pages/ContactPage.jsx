@@ -3,70 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowIcon } from "../components/shared.jsx";
 
 import ContactIcon from "../components/ContactIcon.jsx";
-
-const contactMethods = [
-  {
-    label: "Email",
-    value: "kushalahsan@gmail.com",
-    href: "mailto:kushalahsan@gmail.com",
-    detail: "For introductions, ideas, and longer notes",
-    icon: "email",
-  },
-  {
-    label: "Phone",
-    value: "01712211284",
-    href: "tel:+8801712211284",
-    detail: "Bangladesh · direct contact",
-    icon: "phone",
-  },
-  {
-    label: "LinkedIn",
-    value: "Connect professionally",
-    href: "https://www.linkedin.com/in/ahsanhabibkushal/",
-    detail: "Academic and professional conversations",
-    icon: "linkedin",
-  },
-  {
-    label: "ResearchGate",
-    value: "View my research profile",
-    href: "https://www.researchgate.net/profile/H-M-Kushal?ev=hdr_xprf",
-    detail: "Research interests and academic work",
-    icon: "researchgate",
-  },
-  {
-    label: "GitHub",
-    value: "Explore my code",
-    href: "https://github.com/AhsanCS64",
-    detail: "Projects, experiments, and source",
-    icon: "github",
-  },
-  {
-    label: "Hugging Face",
-    value: "Archmage64",
-    href: "https://huggingface.co/Archmage64",
-    detail: "Models, datasets, and ML experiments",
-    icon: "huggingface",
-  },
-  {
-    label: "Beecrowd",
-    value: "AhsanHabib.NCS-12",
-    href: "https://judge.beecrowd.com/en/profile/790377",
-    detail: "Algorithm practice and problem-solving progress",
-    icon: "beecrowd",
-  },
-  {
-    label: "YouTube",
-    value: "Visit my channel",
-    href: "https://www.youtube.com/@kushalahsan1931",
-    icon: "youtube",
-  },
-  {
-    label: "Facebook",
-    value: "View my profile",
-    href: "https://www.facebook.com/kushol.ahsanhabib.7",
-    icon: "facebook",
-  },
-];
+import { contactMethods } from "../data/contact.js";
 
 const conversationTopics = [
   {

@@ -148,13 +148,5 @@
 }
 
 @media (max-width: 360px) {
-  .portfolio-bar .portfolio-menu a {
-    gap: 5px;
-    padding-inline: 5px;
-  }
-
-  .portfolio-menu .nav-symbol {
-    width: 24px;
-    height: 24px;
-  }
+  .portfolio-menu__links { grid-template-columns: minmax(0, 1fr); }
 }

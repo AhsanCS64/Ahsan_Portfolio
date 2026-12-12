@@ -34,7 +34,9 @@ export default function SiteLayout({ children }) {
     else window.scrollTo({ top: 0, behavior: "instant" });
     const section = navItems.find((item) => item.to === pathname) ||
       (pathname.startsWith("/work/") && navItems.find((item) => item.to === "/work"));
-    document.title = (section?.label || "Page not found") + " · " + fullName;
+    document.title = pathname === "/"
+      ? fullName + " · AI & Machine Learning Engineer"
+      : (section?.label || "Page not found") + " · " + fullName;
   }, [pathname, hash]);
 
   useEffect(() => {

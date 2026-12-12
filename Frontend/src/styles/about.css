@@ -229,13 +229,6 @@
   text-transform: uppercase;
 }
 
-.about-feature__story > .eyebrow::before {
-  width: 25px;
-  height: 1px;
-  background: #769273;
-  content: "";
-}
-
 .about-feature__story h2 {
   max-width: 16ch;
   margin: 0 0 27px;
@@ -297,13 +290,6 @@
   font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.about-interests__heading .eyebrow::before {
-  width: 24px;
-  height: 1px;
-  background: #8ca184;
-  content: "";
 }
 
 .about-interests__heading h2 {

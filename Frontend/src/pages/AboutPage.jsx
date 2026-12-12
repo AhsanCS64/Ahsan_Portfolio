@@ -62,8 +62,7 @@ export default function AboutPage() {
             </p>
             <p>
               Meaningful growth, to me, comes from building, experimenting,
-              questioning assumptions, and improving—not simply collecting
-              credentials.
+              questioning assumptions, and putting what I learn into practice.
             </p>
           </Reveal>
         </section>
@@ -98,9 +97,9 @@ export default function AboutPage() {
               <motion.article
                 className="toolkit-card"
                 key={group.title}
-                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                initial={reduceMotion ? false : { opacity: 0.65, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                whileHover={reduceMotion ? undefined : { y: -5 }}
+                whileHover={reduceMotion ? undefined : { y: -2 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: reduceMotion ? 0 : index * 0.07 }}
               >

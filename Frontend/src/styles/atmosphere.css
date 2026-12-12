@@ -31,13 +31,6 @@
   fill: none;
   stroke: rgba(206, 229, 188, 0.25);
   stroke-width: 0.8;
-  stroke-dasharray: 2 9;
-  animation: circuit-flow 26s linear infinite;
-}
-
-.atmosphere__trace:nth-of-type(even) {
-  animation-direction: reverse;
-  animation-duration: 34s;
 }
 
 .atmosphere__node {
@@ -66,11 +59,6 @@
   fill: rgba(194, 216, 181, 0.1);
   stroke: rgba(194, 216, 181, 0.17);
   stroke-width: 0.5;
-  animation: attention-shimmer 5.6s ease-in-out infinite alternate;
-}
-
-.atmosphere__attention-cell:nth-of-type(3n) {
-  animation-delay: -2.2s;
 }
 
 .atmosphere__attention-cell.is-highlight {
@@ -87,9 +75,7 @@
 .atmosphere__neural-flow {
   fill: none;
   stroke: rgba(194, 216, 181, 0.68);
-  stroke-dasharray: 2 12;
   stroke-width: 1;
-  animation: circuit-flow 12s linear infinite;
 }
 
 .atmosphere__neuron {
@@ -97,13 +83,8 @@
   fill-opacity: 0.78;
   stroke: rgba(9, 45, 32, 0.88);
   stroke-width: 1.2;
-  animation: neuron-pulse 4.8s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center;
-}
-
-.atmosphere__neuron:nth-of-type(3n) {
-  animation-delay: -1.7s;
 }
 
 .atmosphere__neuron.is-emphasis {
@@ -120,38 +101,11 @@
   fill: rgba(194, 216, 181, 0.045);
   stroke: rgba(194, 216, 181, 0.34);
   stroke-width: 0.8;
-  animation: feature-drift 8s ease-in-out infinite alternate;
 }
 
 .atmosphere__embedding-point {
   fill: #C2D8B5;
   fill-opacity: 0.74;
-  animation: neuron-pulse 5.2s ease-in-out infinite;
-}
-
-.atmosphere__embedding-point:nth-of-type(even) {
-  fill: #D7B876;
-  animation-delay: -2s;
-}
-
-.atmosphere__particle {
-  fill: #D7EBC2;
-  filter: drop-shadow(0 0 4px rgba(215, 235, 194, 0.65));
-}
-
-.atmosphere__particle--gold {
-  fill: #D7B876;
-  filter: drop-shadow(0 0 4px rgba(215, 184, 118, 0.55));
-}
-
-.atmosphere__signal {
-  fill: #DCEFAE;
-  filter: drop-shadow(0 0 5px rgba(220, 239, 174, 0.75));
-}
-
-.atmosphere__signal--gold {
-  fill: #E5C47D;
-  filter: drop-shadow(0 0 5px rgba(229, 196, 125, 0.75));
 }
 
 .atmosphere__coordinate {
@@ -192,55 +146,5 @@
 
   .atmosphere__coordinate--right {
     right: 20px;
-  }
-}
-
-@keyframes circuit-flow {
-  to {
-    stroke-dashoffset: -120;
-  }
-}
-
-@keyframes attention-shimmer {
-  from {
-    fill-opacity: 0.08;
-  }
-
-  to {
-    fill-opacity: 0.32;
-  }
-}
-
-@keyframes neuron-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.9);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.16);
-  }
-}
-
-@keyframes feature-drift {
-  from {
-    transform: translateY(3px);
-  }
-
-  to {
-    transform: translateY(-3px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .atmosphere__trace,
-  .atmosphere__attention-cell,
-  .atmosphere__neural-flow,
-  .atmosphere__neuron,
-  .atmosphere__feature-layer,
-  .atmosphere__embedding-point {
-    animation: none;
   }
 }

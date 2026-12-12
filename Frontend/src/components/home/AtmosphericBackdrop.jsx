@@ -1,5 +1,3 @@
-import { motion, useReducedMotion } from "framer-motion";
-
 const traces = [
   "M-40 612H132L188 556H342L397 501H612",
   "M-40 650H112L167 595H322L376 540H612",
@@ -9,15 +7,7 @@ const traces = [
   "M1095 -20V96L1041 150V266L986 321V612",
 ];
 
-const signals = [
-  { x: [-20, 132, 188, 342, 397, 612], y: [612, 612, 556, 556, 501, 501], delay: 0 },
-  { x: [63, 63, 118, 118, 174], y: [-20, 118, 173, 319, 374], delay: 1.4 },
-  { x: [1140, 1140, 1085, 1085, 1032], y: [-20, 112, 167, 281, 334], delay: 2.8 },
-];
-
 export default function AtmosphericBackdrop({ mood }) {
-  const reduceMotion = useReducedMotion();
-
   return (
     <div className="atmosphere" aria-hidden="true" data-atmosphere={mood}>
       <div className="atmosphere__grain" />
@@ -87,54 +77,6 @@ export default function AtmosphericBackdrop({ mood }) {
           <path d="m1123 142 21 12-34 14 50 10-28 12" className="atmosphere__embedding-path" />
           <text x="1107" y="125" className="atmosphere__artifact-label">LATENT SPACE</text>
         </g>
-        <motion.circle
-          className="atmosphere__particle"
-          r="3"
-          animate={reduceMotion ? undefined : {
-            cx: [825, 903, 986, 1064],
-            cy: [305, 274, 295, 275],
-          }}
-          transition={{ duration: 9, delay: 0.6, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.circle
-          className="atmosphere__particle atmosphere__particle--gold"
-          r="2.5"
-          animate={reduceMotion ? undefined : {
-            cx: [870, 918, 966, 1014],
-            cy: [481, 466, 481, 466],
-          }}
-          transition={{ duration: 7, delay: 1.8, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.rect
-          className="atmosphere__signal"
-          width="5"
-          height="5"
-          animate={reduceMotion ? undefined : {
-            x: signals[0].x,
-            y: signals[0].y,
-          }}
-          transition={{ duration: 12, delay: signals[0].delay, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.rect
-          className="atmosphere__signal atmosphere__signal--gold"
-          width="4"
-          height="4"
-          animate={reduceMotion ? undefined : {
-            x: signals[1].x,
-            y: signals[1].y,
-          }}
-          transition={{ duration: 11, delay: signals[1].delay, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.rect
-          className="atmosphere__signal"
-          width="4"
-          height="4"
-          animate={reduceMotion ? undefined : {
-            x: signals[2].x,
-            y: signals[2].y,
-          }}
-          transition={{ duration: 13, delay: signals[2].delay, repeat: Infinity, ease: "linear" }}
-        />
       </svg>
       <span className="atmosphere__coordinate atmosphere__coordinate--left">23.8103° N</span>
       <span className="atmosphere__coordinate atmosphere__coordinate--right">90.4125° E</span>

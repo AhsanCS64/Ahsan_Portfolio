@@ -32,7 +32,7 @@ export default function MoodSelector({ mood, onSelectMood, isAuto, onEnableAuto,
               onClick={() => onSelectMood(option.id)}
               aria-pressed={mood === option.id && !isAuto}
               aria-label={currentByTime ? `${option.label}, selected for current Bangladesh time` : `${option.label} atmosphere`}
-              title={currentByTime ? `${option.label} — current Bangladesh time` : `${option.label} atmosphere`}
+              title={currentByTime ? `${option.label} (current Bangladesh time)` : `${option.label} atmosphere`}
             >
               {option.label}
             </button>

@@ -31,13 +31,6 @@
   text-transform: uppercase;
 }
 
-.learning-section-label::before {
-  width: 25px;
-  height: 1px;
-  background: #789779;
-  content: "";
-}
-
 .learning-section-label span {
   color: #9AA99A;
 }

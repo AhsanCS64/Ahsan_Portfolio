@@ -35,8 +35,7 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 8 14;
-  animation: research-signal 3.2s linear infinite;
+  stroke-opacity: .78;
 }
 
 .research-visualization__network {
@@ -63,17 +62,7 @@
   filter: drop-shadow(0 0 4px rgba(217, 188, 120, 0.5));
 }
 
-@keyframes research-signal {
-  to {
-    stroke-dashoffset: -44;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .research-visualization__signal {
-    animation: none;
-  }
-
   .research-visualization__mode {
     transition: none;
   }

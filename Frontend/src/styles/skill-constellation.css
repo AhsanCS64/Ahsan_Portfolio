@@ -111,14 +111,6 @@
   text-transform: uppercase;
 }
 
-.skill-constellation__heading .eyebrow::before {
-  width: 22px;
-  height: 1px;
-  background: var(--sc-accent);
-  box-shadow: 0 0 10px var(--sc-accent);
-  content: "";
-}
-
 .skill-constellation__heading h2 {
   max-width: 720px;
   margin: 0;

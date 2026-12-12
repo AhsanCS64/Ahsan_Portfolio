@@ -672,7 +672,7 @@ export const educationHistory = [
     notes: [
       "Transitioned from English Medium to the English Version stream of the same institution.",
       "Completed the Secondary School Certificate (S.S.C) under the Dhaka Education Board.",
-      "Achieved GPA 4.72 — a strong foundation across science subjects.",
+      "Achieved GPA 4.72, building a strong foundation across science subjects.",
     ],
   },
   {
@@ -706,8 +706,8 @@ export const educationHistory = [
     location: "Nayarhat, Savar, Dhaka, Bangladesh",
     notes: [
       "Admitted through the Technology Unit entrance examination of the University of Dhaka.",
-      "NITER is a constituent college of the University of Dhaka — degrees are awarded by the University.",
-      "Maintaining a CGPA of 3.76 / 4.00 through six completed semesters — 2nd highest in the department.",
+      "NITER is a constituent college of the University of Dhaka, which awards the degrees.",
+      "Maintaining a CGPA of 3.76 / 4.00 through six completed semesters, ranking second in the department.",
       "Focus areas: machine learning, deep learning, NLP, full-stack development, and software engineering.",
     ],
   },

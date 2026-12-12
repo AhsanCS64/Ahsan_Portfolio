@@ -43,7 +43,7 @@ export default function ContactPage() {
     const email = formData.get("email");
     const topic = formData.get("topic");
     const message = formData.get("message");
-    const subject = `Portfolio inquiry — ${topic}`;
+    const subject = `Portfolio inquiry: ${topic}`;
     const body = [
       `Hi Ahsan,`,
       "",
@@ -83,7 +83,7 @@ export default function ContactPage() {
                 key={method.label}
                 target={method.href.startsWith("http") ? "_blank" : undefined}
                 rel={method.href.startsWith("http") ? "noreferrer" : undefined}
-                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                initial={reduceMotion ? false : { opacity: 0.65, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.45, delay: reduceMotion ? 0 : index * 0.06 }}
@@ -110,7 +110,7 @@ export default function ContactPage() {
             className="contact-form"
             id="contact-form"
             onSubmit={handleSubmit}
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 0.65, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.55 }}

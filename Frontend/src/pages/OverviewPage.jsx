@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import flagCoverUrl from "../../Photo/kushal2.jpg";
 import { portraitUrl, projects } from "../data/portfolio.js";
@@ -9,9 +10,30 @@ const selectedProjects = ["HeadlineGuard BD", "Detective Rice!", "MindScope"]
   .map((name) => projects.find((project) => project.name === name));
 
 export default function OverviewPage() {
+  const hero = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    let intersects = false;
+    const updateVisibility = () => setVisible(intersects && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      intersects = entry.isIntersecting;
+      updateVisibility();
+    });
+    observer.observe(hero.current);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
   return (
     <>
-      <section className="landing-hero" aria-labelledby="folio-name">
+      <section className="landing-hero" ref={hero} data-animating={visible && !paused} aria-labelledby="folio-name">
+        <span className="signal-field signal-field--near" aria-hidden="true" />
+        <span className="signal-field signal-field--far" aria-hidden="true" />
         <div className="folio-wrap landing-hero__layout">
           <div className="landing-hero__intro">
             <p className="landing-hero__role">Artificial Intelligence and Machine Learning Engineer</p>
@@ -22,6 +44,11 @@ export default function OverviewPage() {
             <div className="landing-hero__actions">
               <Link className="folio-button light" to="/#selected-work">Explore ML projects <ArrowIcon /></Link>
               <Link className="folio-button outline" to="/cv">View CV</Link>
+              <button className="landing-hero__motion" type="button" onClick={() => setPaused(current => !current)}
+                aria-label={paused ? "Resume background motion" : "Pause background motion"}
+                title={paused ? "Resume background motion" : "Pause background motion"}>
+                <span className={paused ? "motion-play" : "motion-pause"} aria-hidden="true" />
+              </button>
             </div>
           </div>
           <figure className="landing-hero__photo">

@@ -119,9 +119,9 @@ export default function LearningPage() {
               <motion.article
                 className="learning-domain"
                 key={group.title}
-                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                initial={reduceMotion ? false : { opacity: 0.65, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                whileHover={reduceMotion ? undefined : { y: -4 }}
+                whileHover={reduceMotion ? undefined : { y: -2 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
                   duration: 0.5,
@@ -177,12 +177,12 @@ export default function LearningPage() {
               <motion.article
                 className="credential-card"
                 key={credential.title}
-                initial={reduceMotion ? false : { opacity: 0, y: 25 }}
+                initial={reduceMotion ? false : { opacity: 0.65, y: 6 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={
                   reduceMotion
                     ? undefined
-                    : { y: -6, rotate: index % 2 ? -0.35 : 0.35 }
+                    : { y: -2 }
                 }
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{

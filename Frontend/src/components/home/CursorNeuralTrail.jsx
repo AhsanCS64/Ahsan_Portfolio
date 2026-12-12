@@ -28,7 +28,7 @@ export default function CursorNeuralTrail({ mood }) {
 
     const colors = palettes[mood] ?? palettes.morning;
     const particles = [];
-    const maxParticles = 48;
+    const maxParticles = 14;
     const particleSpacing = 16;
     let frameId = 0;
     let lastFrame = 0;
@@ -96,6 +96,10 @@ export default function CursorNeuralTrail({ mood }) {
 
     const handlePointerMove = (event) => {
       if (event.pointerType === "touch") return;
+      if (!event.target?.closest?.(".home-hero")) {
+        lastPointer = null;
+        return;
+      }
       const current = { x: event.clientX, y: event.clientY };
       if (!lastPointer) {
         lastPointer = current;
@@ -115,7 +119,7 @@ export default function CursorNeuralTrail({ mood }) {
           vx: random(-0.25, 0.25) + dx * 0.006,
           vy: random(-0.25, 0.25) + dy * 0.006,
           radius: random(1, 2.2),
-          alpha: random(0.55, 0.9),
+          alpha: random(0.25, 0.5),
           decay: random(0.018, 0.027),
           color: colors[Math.floor(Math.random() * colors.length)],
           square: Math.random() > 0.76,

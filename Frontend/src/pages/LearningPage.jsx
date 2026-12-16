@@ -12,7 +12,7 @@ import {
 } from "../components/shared.jsx";
 
 export default function LearningPage() {
-  const [showAllLearning, setShowAllLearning] = useState(false);
+  const [showAllLearning, setShowAllLearning] = useState(true);
   const reduceMotion = useReducedMotion();
 
   return (
@@ -32,8 +32,6 @@ export default function LearningPage() {
               </a>
             ))}
           </div>
-          {/* Additional training archive */}
-
           <div className="additional-learning">
             <button
               className="additional-learning__toggle"
@@ -42,7 +40,7 @@ export default function LearningPage() {
               aria-controls="additional-learning-list"
               onClick={() => setShowAllLearning((show) => !show)}
             >
-              <strong>Additional learning &amp; training</strong>
+              <strong>Additional certificates</strong>
 
               <span
                 className={
@@ -81,19 +79,17 @@ export default function LearningPage() {
                       <span className="additional-learning__marker" aria-hidden="true" />
                       <span className="additional-learning__copy">
                         <strong>{item.title}</strong>
-                        {item.provider && <small>{item.provider}</small>}
+                        <small>{item.provider}</small>
                       </span>
-                      {item.href && (
-                        <a
-                          className="additional-learning__link"
-                          href={item.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`View ${item.title} on Coursera`}
-                        >
-                          Course details <ArrowIcon diagonal />
-                        </a>
-                      )}
+                      <a
+                        className="additional-learning__link"
+                        href={item.verificationUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Verify ${item.title}`}
+                      >
+                        Verify <ArrowIcon diagonal />
+                      </a>
                     </li>
                   ))}
                 </motion.ul>

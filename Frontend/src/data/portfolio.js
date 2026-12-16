@@ -885,17 +885,25 @@ export const credentials = [
 
 export const additionalLearning = [
   {
+    title: "Building AI Agents and Agentic Workflows Specialization",
+    provider: "IBM · Coursera",
+    verificationUrl: "https://www.credly.com/badges/e5bf7c37-6087-4326-b0e1-ef49764af0d3",
+  },
+  {
+    title: "Google AI Essentials",
+    provider: "Google · Coursera",
+    verificationUrl: "https://www.credly.com/badges/23e7e7e6-5c48-4357-9326-040f061c890b",
+  },
+  {
     title: "Getting Started with Git and GitHub",
     provider: "IBM · Coursera",
-    href: "https://www.coursera.org/learn/getting-started-with-git-and-github",
+    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/BQV5MS40POF4",
   },
-  { title: "IBM Introduction to Data Science" },
-  { title: "IBM Applied Data Science" },
-  { title: "IBM Databases and SQL" },
-  { title: "IBM Data Visualization with Python" },
-  { title: "IBM Deep Learning with Keras" },
-  { title: "Google AI Essentials" },
-  { title: "Power Query · Power BI" },
+  {
+    title: "Power BI Fundamentals",
+    provider: "Corporate Finance Institute · Coursera",
+    verificationUrl: "https://www.coursera.org/account/accomplishments/verify/8L74KKWQ0ZIB",
+  },
 ];
 
 export const navItems = [

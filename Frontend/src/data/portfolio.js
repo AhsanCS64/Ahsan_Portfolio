@@ -4,6 +4,8 @@ import onePageCvUrl from "../../CV/onepager.pdf?url";
 import portraitUrl from "../../Photo/Confident Professional in Green Suit.png";
 import pytorchCertificateUrl from "../../Certifications/PyTorch Deep Learning Prof Cert.png";
 import ibmDataScienceCertificateUrl from "../../Certifications/IBM Data Science Professional Certificate.png";
+import ibmAiEngineeringPreview from "../../Certifications/IBM AI Engineering Professional Certificate.png";
+import ibmAiEngineeringPdf from "../../Certifications/IBM AI Engineering Professional Certificate.pdf";
 import machineLearningCertificateUrl from "../../Certifications/Machine Learning Specialization.png";
 import deepLearningCertificateUrl from "../../Certifications/DeepLearning_Specialization.png";
 import headlineguardClickbaitOpeningImage from "../../Photo/Projects/HeadlineguardBD/Clickbait (Headline + Article Opening).png";
@@ -75,6 +77,8 @@ import agroCoverage from "../../Photo/Projects/AgentAgro/03 - Coverage.png";
 import agroModels from "../../Photo/Projects/AgentAgro/04 - Models.png";
 import agroChange from "../../Photo/Projects/AgentAgro/05 - Change.png";
 import agroFields from "../../Photo/Projects/AgentAgro/06 - Green fields.png";
+import paperdeskWorkspace from "../../Photo/Projects/Paperdesk/start.png";
+import paperdeskAnswer from "../../Photo/Projects/Paperdesk/answer.png";
 
 export const projects = [
   {
@@ -624,6 +628,42 @@ export const projects = [
     repo: "https://github.com/AhsanCS64/Agent-Agro",
     kind: "agentagro",
   },
+  {
+    number: "12",
+    type: "AI application · PDF search",
+    name: "Paperdesk",
+    category: "Document AI",
+    teaser: "Ask questions across PDFs, check the cited pages, and download your reading notes.",
+    summary:
+      "Paperdesk combines keyword search with semantic search to find passages across multiple PDFs. Readers can check each quote against the original page and save useful answers as notes.",
+    details: [
+      "Try the built-in LoRA field guide or upload your own PDFs",
+      "Find related passages with MiniLM embeddings and FAISS, even when the wording differs",
+      "Read direct quotes without an API key or enable generated answers with Cloudflare Workers AI",
+      "Download the full conversation or just the answers you saved",
+    ],
+    gallery: [
+      {
+        image: paperdeskWorkspace,
+        alt: "Paperdesk workspace with the LoRA field guide and three suggested questions",
+        title: "Explore the sample guide",
+        explanation:
+          "Choose a suggested question or type your own to search the three-page guide.",
+      },
+      {
+        image: paperdeskAnswer,
+        alt: "Two cited excerpts explaining how rank affects the capacity of a LoRA update",
+        title: "Check the evidence",
+        explanation:
+          "Open the sources to see each passage in context, then save the answer for your notes.",
+      },
+    ],
+    stack: ["Python", "Streamlit", "MiniLM", "FAISS", "ONNX Runtime"],
+    href: "https://paperdesk-v16.streamlit.app/",
+    linkLabel: "Live demo",
+    repo: "https://github.com/AhsanCS64/Paperdesk",
+    kind: "document-ai",
+  },
 ];
 
 export const achievements = [
@@ -811,6 +851,14 @@ export const credentials = [
     note: "Data science · Python · SQL · machine learning",
     certificate: ibmDataScienceCertificateUrl,
     verificationUrl: "https://www.coursera.org/account/accomplishments/professional-cert/WONVSK7AXK14",
+  },
+  {
+    title: "IBM AI Engineering Professional Certificate",
+    provider: "IBM · Coursera",
+    note: "Deep learning · LLM fine-tuning · retrieval-augmented generation",
+    certificate: ibmAiEngineeringPreview,
+    pdf: ibmAiEngineeringPdf,
+    verificationUrl: "https://www.credly.com/badges/34d55b30-25b8-4827-8512-227e45d27223",
   },
   {
     title: "Machine Learning Specialization",

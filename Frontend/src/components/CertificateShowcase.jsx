@@ -29,8 +29,8 @@ export default function CertificateShowcase() {
       <div className="credentials-stage">
         {neighbor(previous)}
         <Wire />
-        <a className="credentials-center" href={current.certificate} target="_blank" rel="noreferrer"
-          aria-label={`Open full-size ${current.title} certificate`}>
+        <a className="credentials-center" href={current.pdf ?? current.certificate} target="_blank" rel="noreferrer"
+          aria-label={`Open full-size ${current.title}${current.pdf ? " (PDF)" : ""}`}>
           <img key={current.title} src={current.certificate} alt={current.title} loading="lazy" />
           <span><Expand size={17} aria-hidden="true" /></span>
         </a>

@@ -201,10 +201,6 @@ body {
 .home-note { padding-block: clamp(64px, 9vw, 120px); }
 .home-note__quote { font-size: clamp(28px, 3.4vw, 46px); letter-spacing: -0.04em; }
 .home-note__copy { font-size: 16px; line-height: 1.9; }
-.skill-constellation {
-  border-radius: 28px;
-  box-shadow: 0 24px 64px rgba(9, 45, 32, 0.15);
-}
 .home-work { padding-block: clamp(64px, 8vw, 110px); background: #e8ede2; }
 .home-next { padding-block: clamp(64px, 9vw, 120px); }
 .home-next h2 { font-size: clamp(42px, 6vw, 82px); letter-spacing: -0.055em; }
@@ -375,7 +371,6 @@ body {
 @media (max-width: 540px) {
   .interest-tree, .toolkit-grid, .learning-domains__grid, .credential-grid,
   .achievement-grid, .contact-topics__grid { grid-template-columns: minmax(0, 1fr); }
-  .skill-constellation { width: calc(100% - 24px); border-radius: 20px; }
   .home-hero__identity { border-radius: 12px; }
   .contact-form__row { grid-template-columns: minmax(0, 1fr); }
   .cv-item { padding: 20px; }

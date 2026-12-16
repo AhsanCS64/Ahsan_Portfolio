@@ -63,7 +63,7 @@ export default function OverviewPage() {
       <section className="folio-wrap landing-section" aria-labelledby="skills-heading">
         <div className="landing-heading">
           <h2 id="skills-heading">My <span>skills</span></h2>
-          <Link className="text-action" to="/home">Explore field lab <ArrowIcon /></Link>
+          <Link className="text-action" to="/home#skill-tree">Explore skill tree <ArrowIcon /></Link>
         </div>
         <SkillCircuit />
       </section>

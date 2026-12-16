@@ -59,6 +59,7 @@ export default function HomePage() {
         </header>
         <SkillCircuit />
       </section>
+      <SkillConstellation />
       <section className="home-hero" data-mood={mood}>
         <AtmosphericBackdrop mood={mood} />
         <div className="home-hero__grain" aria-hidden="true" />
@@ -66,7 +67,7 @@ export default function HomePage() {
           <div className="lab-intro">
             <p className="folio-label">Interactive field lab</p>
             <h2>How machines<br /> learn</h2>
-            <p>Choose a topic to explore its visual model, then browse the skills behind my projects.</p>
+            <p>Choose a topic to explore its visual model.</p>
           </div>
           <ResearchVisualization reduceMotion={reduceMotion} />
           <MoodSelector
@@ -78,7 +79,6 @@ export default function HomePage() {
           />
         </div>
       </section>
-      <SkillConstellation />
     </div>
   );
 }

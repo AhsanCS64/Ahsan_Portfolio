@@ -40,7 +40,7 @@
 .lab-intro p:not(.folio-label) {
   max-width: 38ch;
   margin: 0;
-  color: var(--folio-ink)
+  color: var(--folio-ink);
   font-size: 17px;
   line-height: 1.6;
 }
@@ -110,7 +110,7 @@
   align-content: center;
   gap: 3px;
   padding: 2px 2px 0;
-  color: var(--folio-muted)
+  color: var(--folio-muted);
   font-size: 14px;
 }
 
@@ -154,13 +154,6 @@
   min-width: 45px;
   padding-inline: 8px;
   font-size: 13px;
-}
-
-.lab-page .skill-constellation {
-  width: min(1200px, calc(100% - 2 * var(--folio-gutter)));
-  margin-block: clamp(33px, 4.8vw, 64px);
-  border-radius: var(--folio-radius);
-  box-shadow: none;
 }
 
 @media (max-width: 760px) {

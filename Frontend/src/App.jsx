@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
 import WorkPage, { ProjectPage } from "./pages/WorkPage.jsx";
@@ -15,10 +15,22 @@ const EducationPage = lazy(() => import("./pages/EducationPage.jsx"));
 const ContactPage = lazy(() => import("./pages/ContactPage.jsx"));
 const CvPage = lazy(() => import("./pages/CvPage.jsx"));
 
+// Run inside Suspense so the destination section exists on a fresh page load.
+function RouteScroll() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
+  return null;
+}
+
 export default function App() {
   return (
     <SiteLayout>
       <Suspense fallback={<p className="folio-wrap route-loading" role="status">Loading page…</p>}>
+        <RouteScroll />
         <Routes>
           <Route path="/" element={<OverviewPage />} />
           <Route path="/overview" element={<Navigate to="/" replace />} />

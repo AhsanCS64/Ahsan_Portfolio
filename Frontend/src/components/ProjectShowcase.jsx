@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { projects } from "../data/portfolio.js";
 import { projectSlug } from "./ProjectTile.jsx";
 
-const featured = ["AgentAgro", "HeadlineGuard BD", "Detective Rice!", "MindScope"].map(name => {
+const featured = ["AgentAgro", "HeadlineGuard BD", "Detective Rice!", "Scarlet Dish"].map(name => {
   const project = projects.find(item => item.name === name);
   return { project, preview: project.gallery.find(frame => frame.preview) ?? project.gallery[0] };
 });

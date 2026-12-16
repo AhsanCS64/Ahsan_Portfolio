@@ -10,7 +10,7 @@ export default function NotFoundPage() {
           title={<>Page <em>not found.</em></>}
           copy="That page doesn’t exist. Head back to the beginning and keep exploring."
         />
-        <Link className="button button--outline" to="/">Return home <ArrowIcon /></Link>
+        <Link className="folio-button green" to="/">Return home <ArrowIcon /></Link>
       </div>
     </div>
   );

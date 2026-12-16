@@ -28,8 +28,8 @@
   align-items: center;
 }
 
-.portfolio-shortcuts { gap: clamp(22px, 3vw, 43px); }
-.portfolio-bar__actions { justify-self: center; gap: clamp(22px, 3vw, 43px); }
+.portfolio-shortcuts { gap: clamp(16px, 2.1vw, 33px); }
+.portfolio-bar__actions { justify-self: center; gap: clamp(16px, 2.1vw, 33px); }
 
 .portfolio-bar :where(.portfolio-shortcuts a, .portfolio-menu a, button, .portfolio-contact) {
   min-height: 44px;
@@ -106,7 +106,7 @@
 .nav-symbol { display: flex; color: var(--folio-mint); }
 .portfolio-shortcuts .nav-symbol, .portfolio-menu__primary, .portfolio-menu-button__mobile { display: none; }
 
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
   .portfolio-bar__row { grid-template-columns: 1fr auto auto; gap: 17px; min-height: 66px; }
   .portfolio-shortcuts, .portfolio-menu-button__desktop { display: none; }
   .portfolio-menu-button__mobile { display: inline; }

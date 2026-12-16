@@ -631,7 +631,7 @@ export const achievements = [
     number: "01",
     recognition: "CGPA: 3.76",
     title: "2nd Highest CGPA",
-    context: "Department fo Computer Science and Engineering · Faculty of Engineering and Technology · Dhaka University",
+    context: "Department of Computer Science and Engineering · Faculty of Engineering and Technology · Dhaka University",
     logo: dhakaUniversityLogo,
     logoSize: "large",
     markLabel: "NATIONAL INSTITUTE OF TEXTILE ENGINEERING AND RESEARCH",
@@ -852,11 +852,11 @@ export const additionalLearning = [
 
 export const navItems = [
   { to: "/", label: "Home", end: true },
-  { to: "/home", label: "Field lab", end: true },
+  { to: "/home", label: "Skills", end: true },
   { to: "/work", label: "Projects" },
   { to: "/about", label: "About" },
   { to: "/education", label: "Education" },
-  { to: "/learning", label: "Learning" },
+  { to: "/learning", label: "Certificates" },
   { to: "/research", label: "Research" },
   { to: "/cv", label: "CV" },
   { to: "/achievements", label: "Achievements" },

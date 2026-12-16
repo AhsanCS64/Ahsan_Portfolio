@@ -396,10 +396,10 @@
   gap: 20px;
   margin-top: clamp(43px, 6vw, 68px);
   padding: 23px 0;
-  border-top: 1px solid rgba(24, 65, 42, 0.23);
-  color: #788579;
+  border-top: 1px solid var(--folio-rule);
+  color: var(--folio-muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.07em;
 }
 
@@ -407,9 +407,9 @@
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  color: #1e4c32;
+  color: var(--folio-mint);
   font-family: var(--sans, inherit);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 650;
   text-decoration: none;
   transition:
@@ -419,7 +419,7 @@
 
 .page-end-link a:hover {
   gap: 17px;
-  color: #68906b;
+  color: var(--folio-ink);
 }
 
 /* ─── FOCUS ACCESSIBILITY ─────────────────────────────────────── */

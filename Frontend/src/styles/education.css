@@ -48,11 +48,9 @@
   grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
   min-height: 280px;
   overflow: hidden;
-  border: 1px solid rgba(24, 65, 42, 0.13);
+  border: 1px solid var(--folio-rule);
   border-radius: 24px;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(194, 216, 181, 0.32), transparent 50%),
-    rgba(250, 251, 247, 0.82);
+  background: var(--folio-surface);
   box-shadow: 0 16px 44px rgba(9, 45, 32, 0.055);
 }
 
@@ -60,10 +58,8 @@
 .edu-entry__photo-wrap {
   position: relative;
   overflow: hidden;
-  border-radius: 23px 0 0 23px;
-  background:
-    radial-gradient(ellipse at 40% 50%, rgba(194, 216, 181, 0.45), transparent 65%),
-    linear-gradient(135deg, #1a3d28 0%, #0e2619 100%);
+  border-radius: 0;
+  background: radial-gradient(ellipse at center, #18574e, #092128);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -185,7 +181,7 @@
   transform: translateX(-50%);
   color: rgba(230, 240, 220, 0.75);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -212,7 +208,7 @@
   flex: 0 0 auto;
   place-items: center;
   padding: 7px;
-  border: 1px solid rgba(24, 65, 42, 0.12);
+  border: 1px solid var(--folio-rule);
   border-radius: 16px;
   background: linear-gradient(145deg, #fff, #f3f6ee);
   box-shadow: 0 6px 18px rgba(9, 45, 32, 0.08);
@@ -227,16 +223,16 @@
 
 .edu-entry__level {
   margin: 0 0 5px;
-  color: #7A9078;
+  color: var(--folio-mint);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .edu-entry__institution {
   margin: 0 0 4px;
-  color: #193E2B;
+  color: var(--folio-ink);
   font-family: var(--display);
   font-size: clamp(18px, 2.2vw, 26px);
   font-weight: 600;
@@ -246,8 +242,8 @@
 
 .edu-entry__affiliation {
   margin: 0;
-  color: #557459;
-  font-size: 10px;
+  color: var(--folio-muted);
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -259,10 +255,10 @@
   align-items: center;
   gap: 6px 18px;
   padding-top: 12px;
-  border-top: 1px solid rgba(24, 65, 42, 0.11);
-  color: #758176;
+  border-top: 1px solid var(--folio-rule);
+  color: var(--folio-muted);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.06em;
 }
 
@@ -271,8 +267,8 @@
   padding: 3px 10px;
   border: 1px solid rgba(49, 93, 65, 0.3);
   border-radius: 20px;
-  color: #315D41;
-  background: rgba(194, 216, 181, 0.28);
+  color: var(--folio-mint);
+  background: var(--folio-sage);
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -281,8 +277,8 @@
 .edu-entry__notes {
   margin: 0;
   padding: 0;
-  color: #596E5D;
-  font-size: 11px;
+  color: var(--folio-muted);
+  font-size: 15px;
   line-height: 1.75;
   list-style: none;
   display: grid;
@@ -300,14 +296,14 @@
   left: 0;
   width: 7px;
   height: 7px;
-  border: 1px solid #789779;
+  border: 1px solid var(--folio-mint);
   border-radius: 50%;
   content: "";
 }
 
 /* Kind accent strip */
 .edu-entry--school  { border-left: 3px solid #7DAF88; }
-.edu-entry--college { border-left: 3px solid #C5A84F; }
+.edu-entry--college { border-left: 3px solid #20ad98; }
 .edu-entry--university { border-left: 3px solid #4A82B4; }
 
 .education-page .page-end-link {
@@ -331,7 +327,7 @@
 
   .edu-entry__photo-wrap {
     height: 180px;
-    border-radius: 19px 19px 0 0;
+    border-radius: 0;
     padding: 24px;
   }
 
@@ -362,6 +358,6 @@
   }
 
   .edu-entry__notes {
-    font-size: 10px;
+    font-size: 14px;
   }
 }

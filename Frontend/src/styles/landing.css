@@ -149,62 +149,70 @@
     radial-gradient(ellipse 24% 35% at 53% 34%, black 94%, transparent);
 }
 
-.landing-work, .landing-about {
-  padding-block: clamp(38px, 4vw, 58px) clamp(58px, 6vw, 88px);
+.landing-section {
+  padding-block: clamp(52px, 6vw, 92px);
   border-top: 1px solid var(--folio-rule);
 }
 
-.landing-work__heading {
+.landing-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: 16px;
-  margin-bottom: 25px;
+  column-gap: 14px;
+  margin-bottom: clamp(25px, 3.4vw, 50px);
 }
 
-.landing-work h2, .landing-about h2 {
+.landing-section h2 {
   margin: 0;
-  font: 660 clamp(32px, 3.1vw, 45px)/1.14 var(--folio-sans);
-  letter-spacing: -.04em;
+  font: 640 clamp(32px, 3.3vw, 48px)/1.14 var(--folio-sans);
+  letter-spacing: -.042em;
 }
 
-.landing-work h2 span, .landing-about h2 span { color: var(--folio-mint); }
-
-.landing-work__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.65vw, 24px);
-}
-
-.landing-work .folio-project .tile-art {
-  aspect-ratio: 2;
-  padding: 5% 6% 0;
-}
-
-.landing-work .tile-screen img {
-  object-position: center top;
-  transform: none;
-}
-
-.landing-work .tile-headlineguard-bd .tile-screen img {
-  transform: scale(1.45);
-  transform-origin: 50% 22%;
-}
+.landing-section h2 span { color: var(--folio-mint); }
 
 .landing-about {
   display: grid;
   grid-template-columns: .92fr 1fr;
   align-items: center;
   gap: clamp(32px, 6vw, 96px);
-  padding-top: clamp(58px, 6vw, 88px);
 }
 
-.landing-about img {
+.memory-window {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #2b4a4c;
+  border-radius: var(--folio-radius);
+  background: #0a1c22;
+  box-shadow: 0 12px 86px -30px #00c08955;
+}
+
+.memory-window figcaption {
+  position: relative;
+  padding: 13px;
+  font: 12px var(--mono);
+  text-align: center;
+  color: var(--folio-muted);
+}
+
+.memory-window figcaption span {
+  position: absolute;
+  left: 16px;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ec797e;
+  box-shadow: 15px 0 #ffc87f, 30px 0 #38d9a6;
+}
+
+.memory-window img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--folio-radius);
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  object-position: center 80%;
 }
 
 .landing-about p { margin-top: 16px; }
@@ -217,7 +225,7 @@
 }
 
 @media (max-width: 760px) {
-  .landing-hero__layout, .landing-about, .landing-work__grid { grid-template-columns: minmax(0, 1fr); }
+  .landing-hero__layout, .landing-about { grid-template-columns: minmax(0, 1fr); }
   .landing-hero__layout { padding-block: 36px 24px; }
   .landing-hero h1 { font-size: clamp(44px, 11.6vw, 70px); }
   .landing-hero__role { margin-top: 16px; }
@@ -226,14 +234,12 @@
   .landing-hero__links { margin-top: 12px; }
   .landing-hero__actions .folio-button { padding-inline: 16px; min-height: 46px; }
   .hero-art { width: min(104%, 450px); margin-top: 10px; }
-  .landing-work__heading { margin-bottom: 16px; }
-  .landing-work__grid { gap: 20px; }
-  .landing-about img { order: 1; }
+  .landing-section { padding-block: 40px; }
 }
 
 @media (max-width: 480px) {
-  .landing-work h2 { font-size: 6.3vw; }
-  .landing-work .text-action { font-size: 13px; }
+  .landing-heading h2 { font-size: clamp(22px, 6.3vw, 30px); }
+  .landing-heading .text-action { font-size: 13px; }
 }
 
 @media (max-width: 360px) {

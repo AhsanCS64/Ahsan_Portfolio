@@ -7,6 +7,7 @@ import "./styles/home-interactions.css";
 import "./styles/skill-constellation.css";
 import "./styles/refinement.css";
 import "./styles/folio.css";
+import "./styles/showcases.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

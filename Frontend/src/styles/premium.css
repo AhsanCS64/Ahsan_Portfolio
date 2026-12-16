@@ -279,31 +279,31 @@ body {
 }
 
 .home-hero[data-mood="morning"] {
-  --mood-base: #153B2B;
-  --mood-mid: #315940;
-  --mood-edge: #796D46;
-  --mood-glow: rgba(226, 194, 123, 0.32);
+  --mood-base: #0d2630;
+  --mood-mid: #0a4647;
+  --mood-edge: #117e70;
+  --mood-glow: #25e9b527;
 }
 
 .home-hero[data-mood="canopy"] {
-  --mood-base: #08291E;
-  --mood-mid: #0D4931;
-  --mood-edge: #247150;
-  --mood-glow: rgba(154, 204, 148, 0.25);
+  --mood-base: #06171d;
+  --mood-mid: #08332f;
+  --mood-edge: #075842;
+  --mood-glow: #1cd69130;
 }
 
 .home-hero[data-mood="harvest"] {
-  --mood-base: #263B27;
-  --mood-mid: #52633C;
-  --mood-edge: #8C7542;
-  --mood-glow: rgba(231, 189, 113, 0.34);
+  --mood-base: #0a1d29;
+  --mood-mid: #104349;
+  --mood-edge: #29766c;
+  --mood-glow: #65dce02e;
 }
 
 .home-hero[data-mood="dusk"] {
-  --mood-base: #092421;
-  --mood-mid: #123D38;
-  --mood-edge: #356354;
-  --mood-glow: rgba(120, 171, 147, 0.2);
+  --mood-base: #050e1a;
+  --mood-mid: #092335;
+  --mood-edge: #114953;
+  --mood-glow: #23abaa2e;
 }
 
 .mood-selector {

@@ -1,182 +1,46 @@
-
-import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-
-function GalleryArrow({ direction }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className={`project-gallery__arrow project-gallery__arrow--${direction}`}
-    >
-      <path
-        d="M5 12h14M13 5l7 7-7 7"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function GalleryMark() {
-  return (
-    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-      <rect x="7" y="7" width="50" height="50" rx="15" stroke="currentColor" strokeWidth="1.2" />
-      <path
-        d="M18 42 29 20l7 14 5-9 7 17H18Z"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-      <circle cx="42" cy="21" r="3" fill="currentColor" />
-    </svg>
-  );
-}
+import { useRef, useState } from "react";
+import { Expand } from "lucide-react";
+import ShowcaseControls from "./ShowcaseControls.jsx";
 
 export default function ProjectGallery({ project }) {
-  const reduceMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const images = project.gallery ?? [];
-  const activeImage = images[activeIndex];
-  const hasGallery = images.length > 0;
-  const hasMultiple = images.length > 1;
+  const [active, setActive] = useState(0);
+  const strip = useRef(null);
+  const { gallery } = project;
+  const frame = gallery[active];
 
-  const navigate = (direction) => {
-    setActiveIndex((current) =>
-      (current + direction + images.length) % images.length
-    );
-  };
+  function select(index) {
+    setActive(index);
+    const rail = strip.current;
+    const thumb = rail.children[index];
+    rail.scrollLeft = thumb.offsetLeft - (rail.clientWidth - thumb.offsetWidth) / 2;
+  }
+
+  if (!frame) return <p>{project.galleryNote}</p>;
 
   return (
-    <section
-      className={`project-gallery project-gallery--${project.kind}${!hasGallery ? " project-gallery--upcoming" : ""}`}
-      aria-label={`${project.name} visual archive`}
-      aria-roledescription="carousel"
-    >
-      <div className="project-gallery__stage">
-        <div className="project-gallery__stage-grid" aria-hidden="true" />
-
-        {hasGallery ? (
-          <>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={activeImage.image}
-                className="project-gallery__frame"
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, scale: 0.985, y: 8 }
-                }
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={
-                  reduceMotion
-                    ? undefined
-                    : { opacity: 0, scale: 1.01, y: -5 }
-                }
-                transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <img
-                  className="project-gallery__image"
-                  src={activeImage.image}
-                  alt={activeImage.alt}
-                  loading="lazy"
-                  draggable="false"
-                />
-
-              </motion.div>
-            </AnimatePresence>
-
-            {hasMultiple && (
-              <div className="project-gallery__controls">
-                <button
-                  type="button"
-                  aria-label="Previous image"
-                  onClick={() => navigate(-1)}
-                  className="project-gallery__nav"
-                >
-                  <GalleryArrow direction="previous" />
-                </button>
-
-                <button
-                  type="button"
-                  aria-label="Next image"
-                  onClick={() => navigate(1)}
-                  className="project-gallery__nav"
-                >
-                  <GalleryArrow direction="next" />
-                </button>
-              </div>
-            )}
-
-          </>
-        ) : (
-          <div className="project-gallery__placeholder">
-            <div className="project-gallery__placeholder-art">
-              <div className="project-gallery__placeholder-orbit project-gallery__placeholder-orbit--one" />
-              <div className="project-gallery__placeholder-orbit project-gallery__placeholder-orbit--two" />
-              <GalleryMark />
-            </div>
-
-            <div className="project-gallery__placeholder-content">
-              <span className="project-gallery__placeholder-label">
-                VISUAL ARCHIVE / IN DEVELOPMENT
-              </span>
-              <h3>Something worth seeing<br />is taking shape.</h3>
-              <p>
-                {project.galleryNote ?? "Project documentation will appear here as development progresses."}
-              </p>
-            </div>
-
-            <span className="project-gallery__placeholder-number">00</span>
-          </div>
-        )}
-      </div>
-
-      <div className="project-gallery__caption">
-        <div className="project-gallery__explanation" aria-live="polite">
-          <h2>{activeImage?.title ?? "A closer look is on its way"}</h2>
-
-          <p>
-            {activeImage?.explanation ??
-              project.galleryNote ??
-              "Detailed project visuals and documentation are coming soon."}
-          </p>
-        </div>
-
-        {hasMultiple && (
-          <div
-            className="project-gallery__pagination"
-            role="group"
-            aria-label="Select project image"
-          >
-            {images.map((image, index) => (
-              <button
-                key={image.image}
-                type="button"
-                className={`project-gallery__pagination-item${index === activeIndex ? " is-active" : ""}`}
-                aria-label={`Show image ${index + 1}: ${image.title}`}
-                aria-pressed={index === activeIndex}
-                onClick={() => setActiveIndex(index)}
-              >
-                <span />
+    <section className="case-gallery" aria-label={`${project.name} screenshots`} aria-roledescription="carousel">
+      <a href={frame.image} className="case-gallery__stage" target="_blank" rel="noreferrer"
+        aria-label={`Open full-size image of ${frame.title}`}>
+        <img key={frame.image} src={frame.image} alt={frame.alt} />
+        <span><Expand size={18} aria-hidden="true" /></span>
+      </a>
+      {gallery.length > 1 && (
+        <div className="case-gallery__bar">
+          <div className="case-gallery__strip" ref={strip} role="group" aria-label="Select project image">
+            {gallery.map((image, index) => (
+              <button type="button" key={image.image} aria-pressed={active === index}
+                aria-label={`Show image ${index + 1}: ${image.title}`} onClick={() => select(index)}>
+                <img src={image.image} alt="" loading="lazy" />
               </button>
             ))}
           </div>
-        )}
-      </div>
-
-      {hasMultiple && (
-        <div className="project-gallery__progress" aria-hidden="true">
-          <motion.div
-            className="project-gallery__progress-fill"
-            animate={{ width: `${((activeIndex + 1) / images.length) * 100}%` }}
-            transition={{ duration: reduceMotion ? 0 : 0.3 }}
-          />
+          <ShowcaseControls label="image" active={active} count={gallery.length} select={select} />
         </div>
       )}
+      <div className="case-gallery__caption" aria-live="polite">
+        <h2>{frame.title}</h2>
+        <p>{frame.explanation}</p>
+      </div>
     </section>
   );
 }

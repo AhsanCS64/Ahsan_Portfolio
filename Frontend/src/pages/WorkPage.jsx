@@ -24,10 +24,10 @@ export function ProjectPage() {
         {project.repo && <a className="text-action" href={project.repo} target="_blank" rel="noreferrer">Source code <ArrowIcon diagonal /></a>}
       </div>
     </header>
+    <ProjectGallery key={slug} project={project} />
     <div className="case-notes"><section><h2>Inside the project</h2><ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul></section>
       <section><h2>Built with</h2><div className="case-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></section>
     </div>
-    <ProjectGallery key={slug} project={project}/>
   </article>;
 }
 

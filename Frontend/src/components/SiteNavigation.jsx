@@ -12,8 +12,8 @@ const icons = {
   "/about": UserRound, "/cv": FileText, "/education": GraduationCap, "/learning": BookOpen,
   "/achievements": Award, "/eca": Activity, "/contact": Send,
 };
-const primaryPaths = ["/", "/work", "/research", "/about"];
-const secondaryPaths = ["/home", "/education", "/learning", "/achievements", "/eca", "/cv"];
+const primaryPaths = ["/", "/about", "/home", "/work", "/learning", "/research"];
+const secondaryPaths = ["/education", "/achievements", "/eca", "/cv"];
 const destinations = Object.fromEntries(navItems.map(item => [item.to, item]));
 
 function Destination({ to, onClick, className }) {

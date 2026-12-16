@@ -11,6 +11,7 @@
   --folio-rule: #20343c;
   --folio-radius: 15px;
   --folio-control: 8px;
+  --sans: var(--folio-sans);
   --folio-sans: "DM Sans", Arial, sans-serif;
   --folio-gutter: clamp(18px, 6.5vw, 100px);
   --chalk: var(--folio-paper);
@@ -81,7 +82,7 @@ body {
 .folio-button.outline:hover { background: var(--folio-sage); }
 
 .folio-button.outline {
-  border-color: var(--folio-rule);
+  border-color: #47606a;
   color: var(--folio-ink);
 }
 
@@ -371,7 +372,7 @@ body {
   }
 
   @supports (animation-timeline: view()) {
-    :is(.landing-work__heading, .folio-footer__contact) h2 {
+    :is(.landing-heading, .folio-footer__contact) h2 {
       animation: folio-type-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
@@ -470,8 +471,8 @@ body {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   gap: 22px 6%;
-  margin-bottom: 26px;
-  padding-block: 21px;
+  margin-top: 36px;
+  padding-block: 26px;
   border-block: 1px solid var(--folio-rule);
 }
 
@@ -503,45 +504,6 @@ body {
   color: var(--folio-ink);
   background: var(--folio-sage);
   font-size: 13px;
-}
-
-.case-page .project-gallery {
-  border: 1px solid var(--folio-rule);
-  border-radius: var(--folio-radius);
-  background: var(--folio-surface);
-  box-shadow: none;
-}
-
-.case-page .project-gallery__stage {
-  min-height: 0;
-  background: #061014;
-}
-
-.case-page .project-gallery__image {
-  object-fit: contain;
-}
-
-.case-page .project-gallery__caption {
-  border-radius: 0;
-  background: var(--folio-surface);
-}
-
-.case-page .project-gallery__controls button {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--folio-control);
-}
-
-.project-gallery__explanation h2 {
-  margin: 0 0 4px;
-  font: 700 19px/1.25 var(--folio-sans);
-}
-
-.case-page .project-gallery__explanation p {
-  max-width: 67ch;
-  color: var(--folio-muted);
-  font-size: 14px;
-  line-height: 1.55;
 }
 
 .folio-shell :is(.achievement-card,.eca-role,.edu-entry,.credential-card,.contact-method,.contact-form,.contact-topic,.toolkit-card,.education-card,.education-note,.learning-domain,.coding-showcase,.portrait-frame) {
@@ -590,8 +552,6 @@ body {
 }
 
 @media (max-width: 490px) {
-
-
   .folio-grid,
   .case-notes {
     grid-template-columns: minmax(0, 1fr);
@@ -624,3 +584,6 @@ body {
     transition: none;
   }
 }
+
+.folio-shell :is(h1, h2, h3) em { font-style: normal; }
+.folio-shell :is(.section-heading, .education-note, .contact-topics) h2 em { color: var(--folio-mint); }

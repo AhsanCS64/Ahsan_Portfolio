@@ -4,6 +4,7 @@ import { ResearchVisualization } from "../components/shared.jsx";
 import AtmosphericBackdrop from "../components/home/AtmosphericBackdrop.jsx";
 import CursorNeuralTrail from "../components/home/CursorNeuralTrail.jsx";
 import MoodSelector from "../components/home/MoodSelector.jsx";
+import SkillCircuit from "../components/SkillCircuit.jsx";
 import SkillConstellation from "../components/home/SkillConstellation.jsx";
 import "../styles/lab.css";
 
@@ -51,13 +52,20 @@ export default function HomePage() {
   return (
     <div className="home-page lab-page">
       <CursorNeuralTrail mood={mood} />
+      <section className="folio-wrap lab-skills">
+        <header className="section-intro">
+          <h1>Skills &amp; <em>tools</em></h1>
+          <p className="section-intro-copy">Select a technology to see how I used it in a project.</p>
+        </header>
+        <SkillCircuit />
+      </section>
       <section className="home-hero" data-mood={mood}>
         <AtmosphericBackdrop mood={mood} />
         <div className="home-hero__grain" aria-hidden="true" />
         <div className="home-hero__frame">
           <div className="lab-intro">
             <p className="folio-label">Interactive field lab</p>
-            <h1>How machines<br /> learn</h1>
+            <h2>How machines<br /> learn</h2>
             <p>Choose a topic to explore its visual model, then browse the skills behind my projects.</p>
           </div>
           <ResearchVisualization reduceMotion={reduceMotion} />

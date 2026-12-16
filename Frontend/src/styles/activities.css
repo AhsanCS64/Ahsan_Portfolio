@@ -43,14 +43,14 @@
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 20px;
-  color: #68806B;
+  color: var(--folio-mint);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.13em;
 }
 
 .activities-section-label span:last-child {
-  color: #849184;
+  color: var(--folio-muted);
   text-align: right;
 }
 
@@ -69,7 +69,7 @@
   flex-direction: column;
   overflow: hidden;
   padding: clamp(18px, 2.5vw, 27px);
-  border: 1px solid rgba(24, 65, 42, 0.16);
+  border: 1px solid var(--folio-rule);
   background:
     radial-gradient(ellipse at 100% 0%, rgba(194, 216, 181, 0.42), transparent 48%),
     rgba(248, 249, 244, 0.66);
@@ -123,7 +123,7 @@
   width: 112px;
   height: 112px;
   place-items: center;
-  border: 1px solid rgba(24, 65, 42, 0.1);
+  border: 1px solid var(--folio-rule);
   border-radius: 26px;
   color: #315D41;
   background: linear-gradient(145deg, #fff, #f3f6ee);
@@ -141,19 +141,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #7A8978;
+  color: var(--folio-muted);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.12em;
 }
 
 .achievement-card__topline span:last-child {
-  color: #AB9C70;
+  color: var(--folio-mint);
   font-size: 16px;
 }
 
 .achievement-card__result {
-  margin: auto 0 10px;
+  margin: 22px 0 10px;
   color: #315D41;
   font-family: var(--display);
   font-size: clamp(34px, 4vw, 48px);
@@ -165,7 +165,7 @@
 
 .achievement-card h2 {
   margin: 0 0 10px;
-  color: #193E2B;
+  color: var(--folio-ink);
   font-family: var(--display);
   font-size: clamp(17px, 2vw, 22px);
   font-weight: 600;
@@ -176,18 +176,18 @@
 .achievement-card__context {
   margin: 0;
   padding-top: 12px;
-  border-top: 1px solid rgba(24, 65, 42, 0.14);
-  color: #64746A;
-  font-size: 10px;
+  border-top: 1px solid var(--folio-rule);
+  color: var(--folio-muted);
+  font-size: 14px;
   line-height: 1.6;
 }
 
 .achievement-card__context span {
   display: block;
   margin-top: 3px;
-  color: #80907E;
+  color: var(--folio-muted);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -206,7 +206,7 @@
   align-items: center;
   gap: clamp(16px, 3vw, 34px);
   padding: clamp(18px, 2.8vw, 28px);
-  border: 1px solid rgba(24, 65, 42, 0.12);
+  border: 1px solid var(--folio-rule);
   border-radius: 22px;
   background:
     radial-gradient(ellipse at 0% 0%, rgba(208, 225, 198, 0.3), transparent 42%),
@@ -220,7 +220,7 @@
   width: 76px;
   height: 76px;
   place-items: center;
-  border: 1px solid rgba(24, 65, 42, 0.1);
+  border: 1px solid var(--folio-rule);
   border-radius: 22px;
   background: linear-gradient(145deg, #fff, #f3f6ee);
   box-shadow: 0 8px 22px rgba(9, 45, 32, 0.08);
@@ -245,9 +245,9 @@
   border: 1px solid rgba(242, 241, 232, 0.95);
   border-radius: 50%;
   color: var(--chalk);
-  background: #315D41;
+  background: var(--folio-mint);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
 }
 
 .eca-role__identity {
@@ -255,15 +255,15 @@
 }
 
 .eca-role__number {
-  color: #829080;
+  color: var(--folio-muted);
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.13em;
 }
 
 .eca-role h2 {
   margin: 12px 0 5px;
-  color: #193E2B;
+  color: var(--folio-ink);
   font-family: var(--display);
   font-size: clamp(22px, 3vw, 32px);
   font-weight: 600;
@@ -276,14 +276,14 @@
   max-width: 100%;
   align-items: center;
   gap: 5px;
-  color: #527459;
-  font-size: 12px;
+  color: var(--folio-mint);
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.6;
 }
 
 .eca-role__organization:hover {
-  color: #24583A;
+  color: var(--folio-ink);
 }
 
 .eca-role__organization .arrow-icon {
@@ -300,9 +300,9 @@
   flex-wrap: wrap;
   gap: 6px 16px;
   margin-top: 15px;
-  color: #758176;
+  color: var(--folio-muted);
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.6;
 }
 
@@ -312,7 +312,7 @@
   gap: 12px;
   margin: 0;
   padding: 0;
-  color: #596E5D;
+  color: var(--folio-muted);
   font-size: 11px;
   line-height: 1.75;
   list-style: none;
@@ -329,7 +329,7 @@
   left: 0;
   width: 8px;
   height: 8px;
-  border: 1px solid #789779;
+  border: 1px solid var(--folio-mint);
   border-radius: 50%;
   content: "";
 }
@@ -423,7 +423,7 @@
   }
 
   .achievement-card__context span {
-    font-size: 8px;
+    font-size: 11px;
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
@@ -465,7 +465,7 @@
 
   .eca-role__responsibilities {
     gap: 8px;
-    font-size: 10px;
+    font-size: 14px;
   }
 
   .eca-role {
@@ -477,7 +477,7 @@
 
 @media (max-width: 420px) {
   .activities-section-label {
-    font-size: 7px;
+    font-size: 11px;
     letter-spacing: 0.09em;
   }
 
@@ -514,4 +514,17 @@
   .achievement-card h2 {
     font-size: 19px;
   }
+}
+
+@media (min-width: 701px) {
+  .achievement-card :is(.achievement-card__result, h2) {
+    margin-right: clamp(80px, 8vw, 114px);
+  }
+  .achievement-card :is(.achievement-card__mark, .achievement-card__logo) {
+    top: 70px;
+    width: clamp(76px, 8vw, 108px);
+    height: clamp(76px, 8vw, 108px);
+    border-radius: 14px;
+  }
+  .achievement-card__context { margin-top: auto; }
 }

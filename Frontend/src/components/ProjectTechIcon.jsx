@@ -1,32 +1,55 @@
-import { useState } from "react";
+import css3Icon from "devicon/icons/css3/css3-original.svg";
+import expressIcon from "devicon/icons/express/express-original.svg";
+import fastapiIcon from "devicon/icons/fastapi/fastapi-original.svg";
+import gitIcon from "devicon/icons/git/git-original.svg";
+import html5Icon from "devicon/icons/html5/html5-original.svg";
+import javascriptIcon from "devicon/icons/javascript/javascript-original.svg";
+import mongodbIcon from "devicon/icons/mongodb/mongodb-original.svg";
+import mysqlIcon from "devicon/icons/mysql/mysql-original.svg";
+import nodejsIcon from "devicon/icons/nodejs/nodejs-original.svg";
+import numpyIcon from "devicon/icons/numpy/numpy-original.svg";
+import pandasIcon from "devicon/icons/pandas/pandas-original.svg";
+import phpIcon from "devicon/icons/php/php-original.svg";
+import postgresqlIcon from "devicon/icons/postgresql/postgresql-original.svg";
+import pytestIcon from "devicon/icons/pytest/pytest-original.svg";
+import pythonIcon from "devicon/icons/python/python-original.svg";
+import pytorchIcon from "devicon/icons/pytorch/pytorch-original.svg";
+import reactIcon from "devicon/icons/react/react-original.svg";
+import scikitlearnIcon from "devicon/icons/scikitlearn/scikitlearn-original.svg";
+import sqlalchemyIcon from "devicon/icons/sqlalchemy/sqlalchemy-original.svg";
+import streamlitIcon from "devicon/icons/streamlit/streamlit-original.svg";
+import tensorflowIcon from "devicon/icons/tensorflow/tensorflow-original.svg";
+import typescriptIcon from "devicon/icons/typescript/typescript-original.svg";
+import vercelIcon from "devicon/icons/vercel/vercel-original.svg";
+import vitejsIcon from "devicon/icons/vitejs/vitejs-original.svg";
 
 const devicons = {
-  "Node.js": "nodejs",
-  Express: "express",
-  Git: "git",
-  "TensorFlow / Keras": "tensorflow",
-  MongoDB: "mongodb",
-  Pandas: "pandas",
-  React: "react",
-  TypeScript: "typescript",
-  Python: "python",
-  FastAPI: "fastapi",
-  PostgreSQL: "postgresql",
-  SQLAlchemy: "sqlalchemy",
-  Vite: "vitejs",
-  "MongoDB Atlas": "mongodb",
-  Vercel: "vercel",
-  PHP: "php",
-  MySQL: "mysql",
-  HTML: "html5",
-  CSS: "css3",
-  JavaScript: "javascript",
-  "scikit-learn": "scikitlearn",
-  Streamlit: "streamlit",
-  PyTorch: "pytorch",
-  NumPy: "numpy",
-  pandas: "pandas",
-  pytest: "pytest",
+  "Node.js": nodejsIcon,
+  Express: expressIcon,
+  Git: gitIcon,
+  "TensorFlow / Keras": tensorflowIcon,
+  MongoDB: mongodbIcon,
+  Pandas: pandasIcon,
+  React: reactIcon,
+  TypeScript: typescriptIcon,
+  Python: pythonIcon,
+  FastAPI: fastapiIcon,
+  PostgreSQL: postgresqlIcon,
+  SQLAlchemy: sqlalchemyIcon,
+  Vite: vitejsIcon,
+  "MongoDB Atlas": mongodbIcon,
+  Vercel: vercelIcon,
+  PHP: phpIcon,
+  MySQL: mysqlIcon,
+  HTML: html5Icon,
+  CSS: css3Icon,
+  JavaScript: javascriptIcon,
+  "scikit-learn": scikitlearnIcon,
+  Streamlit: streamlitIcon,
+  PyTorch: pytorchIcon,
+  NumPy: numpyIcon,
+  pandas: pandasIcon,
+  pytest: pytestIcon,
 };
 
 const geminiMark = <g fill="#4c78d0"><path d="M12 1.8 14.7 9.3 22.2 12l-7.5 2.7L12 22.2l-2.7-7.5L1.8 12l7.5-2.7L12 1.8Z" /><circle cx="19.5" cy="4.5" r="1.5" fill="#8c68d8" /></g>;
@@ -50,18 +73,16 @@ const marks = {
 };
 
 export default function ProjectTechIcon({ name, fallback = null }) {
-  const [failedSlug, setFailedSlug] = useState(null);
-  const slug = devicons[name];
-  if (slug && slug !== failedSlug) {
+  const icon = devicons[name];
+  if (icon) {
     return (
       <img
         className="project-tech-icon"
-        src={`https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/${slug}/${slug}-original.svg`}
+        src={icon}
         width="18"
         height="18"
         alt=""
         loading="lazy"
-        onError={() => setFailedSlug(slug)}
       />
     );
   }

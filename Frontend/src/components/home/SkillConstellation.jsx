@@ -78,12 +78,6 @@ export default function SkillConstellation() {
               </div>
 
               <div className="skill-map__network">
-                <div className="skill-map__root" aria-hidden="true">
-                  <span className="skill-map__root-orbit" />
-                  <span className="skill-map__root-core">{domain.symbol}</span>
-                  <span className="skill-map__root-label">KNOWLEDGE NODE</span>
-                </div>
-                <div className="skill-map__connector" aria-hidden="true" />
                 <div className="skill-map__nodes" aria-label={`${domain.title} skills`}>
                   {domain.skills.map((item, index) => (
                     <motion.button
@@ -97,7 +91,7 @@ export default function SkillConstellation() {
                       transition={{ delay: reduceMotion ? 0 : index * 0.025, duration: reduceMotion ? 0 : 0.2 }}
                     >
                       <span className="skill-node__pulse" aria-hidden="true" />
-                      <span>{item.name}</span>
+                      <span className="skill-node__label">{item.name}</span>
                       <span className="skill-node__index" aria-hidden="true">
                         {String(index + 1).padStart(2, "0")}
                       </span>

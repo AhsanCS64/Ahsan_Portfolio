@@ -39,7 +39,7 @@ export default function AboutPage() {
           <Reveal className="about-feature__portrait">
             <figure className="portrait-frame">
               <div className="portrait-frame__image-wrap">
-                <img src={portraitUrl} alt="Portrait of H. M. Ahsan Habib Kushal" width="1224" height="1228" />
+                <img src={portraitUrl} alt="Portrait of H. M. Ahsan Habib Kushal" width="1254" height="1254" />
               </div>
               <figcaption><span>H. M. Ahsan Habib Kushal</span><span>CSE · Bangladesh</span></figcaption>
             </figure>

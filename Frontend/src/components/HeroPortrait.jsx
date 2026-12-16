@@ -1,16 +1,16 @@
 import { portraitUrl } from "../data/portfolio.js";
 
-// The outline is in the original photo's 1224 × 1228 coordinate space.
+// The outline is in the original photo's 1254 × 1254 coordinate space.
 function Portrait() {
   return (
-    <svg className="hero-art__photo" viewBox="0 0 620 520" role="img" aria-label="H. M. Ahsan Habib Kushal in a white shirt">
+    <svg className="hero-art__photo" viewBox="0 0 620 520" role="img" aria-label="H. M. Ahsan Habib Kushal in a green suit">
       <defs>
-        <clipPath id="shirt-outline">
-          <path d="M39 1228 93 1142 144 1142 231 1024 303 984 353 908 382 879 415 813 438 792 477 742 504 720 544 701 568 690Q534 646 565 532L576 486 566 435 565 392 558 372 564 340Q520 331 510 297L519 309 506 270 518 283Q527 242 544 225L540 248 569 218 592 206 610 191 606 202Q681 134 737 133L746 139 766 118 792 116 814 99 851 104 838 96 881 110Q934 64 967 119Q949 94 926 104Q977 100 976 156L966 135 969 176 989 189 984 177 1011 204 1010 195 1048 246 1045 225 1074 263 1092 311 1085 272 1104 331 1096 330 1110 358 1090 343 1119 393 1102 387 1110 399 1089 398 1103 406 1081 407Q1072 433 1083 450L1076 448 1081 489 1073 534 1052 562Q1034 656 994 672Q980 682 973 665L967 687 982 739 999 767Q1039 795 1028 844L1031 852 1082 891 1169 949 1224 1006V1228Z"/>
+        <clipPath id="suit-outline">
+          <path d="M17 1254 L44 1160 Q94 951 149 921 L432 816 L473 754 L479 721 Q389 650 404 538 L410 459 L397 415 L408 379 L398 319 Q366 237 426 135 Q454 101 502 98 Q551 66 615 65 Q700 17 784 71 Q860 105 883 186 Q957 240 897 446 Q929 468 870 596 L841 630 L815 706 L824 698 L904 816 L1130 928 Q1201 953 1216 1020 L1254 1180 V1254 Z" />
         </clipPath>
       </defs>
-      <g transform="translate(2 -8) scale(.408)" clipPath="url(#shirt-outline)">
-        <image href={portraitUrl} width="1224" height="1228" />
+      <g transform="translate(39 0) scale(.415)" clipPath="url(#suit-outline)">
+        <image href={portraitUrl} width="1254" height="1254" />
       </g>
     </svg>
   );

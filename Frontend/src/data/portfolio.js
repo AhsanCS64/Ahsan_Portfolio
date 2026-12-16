@@ -1,7 +1,7 @@
 import mlCvUrl from "../../CV/H_M_AHSAN_HABIB_KUSHAL_ML.pdf?url";
 import academicCvUrl from "../../CV/Academic_Ahsan_Habib.pdf?url";
 import onePageCvUrl from "../../CV/onepager.pdf?url";
-import portraitUrl from "../../Photo/kushal.jpg";
+import portraitUrl from "../../Photo/Confident Professional in Green Suit.png";
 import pytorchCertificateUrl from "../../Certifications/PyTorch Deep Learning Prof Cert.png";
 import ibmDataScienceCertificateUrl from "../../Certifications/IBM Data Science Professional Certificate.png";
 import machineLearningCertificateUrl from "../../Certifications/Machine Learning Specialization.png";

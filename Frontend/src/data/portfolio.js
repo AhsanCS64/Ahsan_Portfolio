@@ -853,14 +853,6 @@ export const credentials = [
     verificationUrl: "https://www.coursera.org/account/accomplishments/professional-cert/WONVSK7AXK14",
   },
   {
-    title: "IBM AI Engineering Professional Certificate",
-    provider: "IBM · Coursera",
-    note: "Deep learning · LLM fine-tuning · retrieval-augmented generation",
-    certificate: ibmAiEngineeringPreview,
-    pdf: ibmAiEngineeringPdf,
-    verificationUrl: "https://www.credly.com/badges/34d55b30-25b8-4827-8512-227e45d27223",
-  },
-  {
     title: "Machine Learning Specialization",
     provider: "DeepLearning.AI · Stanford Online",
     note: "Supervised learning · neural networks · reinforcement learning",
@@ -880,6 +872,14 @@ export const credentials = [
     note: "PyTorch · advanced architectures · model deployment",
     certificate: pytorchCertificateUrl,
     verificationUrl: "https://www.coursera.org/account/accomplishments/professional-cert/AKKNOEB1ZK53",
+  },
+  {
+    title: "IBM AI Engineering Professional Certificate",
+    provider: "IBM · Coursera",
+    note: "Deep learning · LLM fine-tuning · retrieval-augmented generation",
+    certificate: ibmAiEngineeringPreview,
+    pdf: ibmAiEngineeringPdf,
+    verificationUrl: "https://www.credly.com/badges/34d55b30-25b8-4827-8512-227e45d27223",
   },
 ];
 

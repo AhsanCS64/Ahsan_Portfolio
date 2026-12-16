@@ -21,7 +21,7 @@ export default function LearningPage() {
 
         <PageIntro
           title={<>Certificates &amp; <em>training</em></>}
-          copy="Professional programs in AI engineering, data science, machine learning and deep learning."
+          copy="Professional programs in data science, machine learning, deep learning, PyTorch, and AI engineering."
         />
         <section aria-label="Certificates">
           <CertificateShowcase />

@@ -1,9 +1,17 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap");
+@import "@fontsource/dm-mono/latin-400.css";
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
 
 :root {
   font-family: "DM Sans", sans-serif;
   color: #092D20;
-  background: #F2F1E8;
+  background: var(--folio-paper);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -17,8 +25,8 @@
   --muted: #64746A;
   --line: rgba(9, 45, 32, 0.18);
   --mono: "DM Mono", monospace;
-  --display: "Manrope", sans-serif;
-  --elegant: "Playfair Display", serif;
+  --display: "DM Sans", sans-serif;
+  --elegant: "DM Sans", sans-serif;
 }
 
 * {

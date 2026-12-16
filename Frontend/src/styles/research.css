@@ -7,7 +7,7 @@
 
 .research-intro h1 {
   margin: 0 0 18px;
-  font: 400 clamp(42px, 5.3vw, 74px)/1.03 var(--folio-serif);
+  font: 660 clamp(42px, 5.3vw, 74px)/1.03 var(--folio-sans);
   letter-spacing: -.038em;
 }
 
@@ -29,8 +29,8 @@
 .research-feature {
   padding: clamp(22px, 3vw, 43px);
   border-radius: var(--folio-radius);
-  color: var(--folio-paper);
-  background: #103a2b url("/contours.webp") center / cover;
+  color: var(--folio-ink);
+  background: linear-gradient(130deg, #105344, #0b2f34);
 }
 
 .research-feature .folio-label,
@@ -40,7 +40,7 @@
 
 .research-feature h2 {
   margin: 0 0 12px;
-  font: 400 clamp(38px, 5vw, 65px)/1 var(--folio-serif);
+  font: 660 clamp(38px, 5vw, 65px)/1 var(--folio-sans);
   letter-spacing: -.025em;
 }
 
@@ -174,8 +174,8 @@
 }
 
 .research-status--implemented {
-  color: var(--folio-paper);
-  background: var(--folio-ink);
+  background: var(--folio-sage);
+  color: var(--folio-mint);
 }
 
 .research-status--target,

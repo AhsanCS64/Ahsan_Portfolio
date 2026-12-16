@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, matchPath, NavLink, useLocation } from "react-router-dom";
 import {
-  Activity, Award, BookOpen, BriefcaseBusiness, ChevronDown, FileText,
+  Activity, ArrowUpRight, Award, BookOpen, BriefcaseBusiness, ChevronDown, FileText,
   FlaskConical, GraduationCap, House, Microscope, Send, UserRound,
 } from "lucide-react";
 import { navItems } from "../data/portfolio.js";
@@ -63,15 +63,14 @@ export default function SiteNavigation({ fullName }) {
 
   return (
     <header className="portfolio-bar">
-      <nav className="portfolio-bar__row" aria-label="Main navigation">
+      <nav className="portfolio-bar__row folio-wrap" aria-label="Main navigation">
         <Link className="folio-brand" to="/" aria-label={`${fullName}, portfolio overview`} onClick={close}>
-          <span className="folio-monogram" aria-hidden="true">ah<span>.</span></span>
-          <span className="folio-brand-name">{fullName}</span>
+          <img src="/favicon.svg" alt="" width="55" height="36" />
         </Link>
-        <div className="portfolio-shortcuts">
-          {primaryPaths.map(to => <Destination key={to} to={to} onClick={close} />)}
-        </div>
         <div className="portfolio-bar__actions">
+          <div className="portfolio-shortcuts">
+            {primaryPaths.map(to => <Destination key={to} to={to} onClick={close} />)}
+          </div>
           <div ref={menuControl}>
             <button
               type="button"
@@ -94,8 +93,10 @@ export default function SiteNavigation({ fullName }) {
               </div>
             </div>
           </div>
-          <Destination to="/contact" className="portfolio-contact" onClick={close} />
         </div>
+        <NavLink to="/contact" className="portfolio-contact" onClick={close}>
+          Contact me <ArrowUpRight size={17} aria-hidden="true" />
+        </NavLink>
       </nav>
     </header>
   );

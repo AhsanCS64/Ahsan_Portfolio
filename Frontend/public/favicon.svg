@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="5" fill="#123d30"/>
-  <text x="7" y="46" font-family="Georgia,serif" font-size="44" font-style="italic" letter-spacing="-5" fill="#f8f7f0">ah<tspan fill="#a6c8a8">.</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 40">
+  <path fill="#39edaf" d="M0 37 20 3h8l6 34h-8l-1-7H13l4-7h7l-1.6-10L9 37Z"/>
+  <path fill="#12c99b" d="M32 3h8l2 13h10L50 3h8l4 34h-8l-1.5-14H43l2 14h-8Z"/>
 </svg>

@@ -14,7 +14,7 @@
 .about-collection__head h2 {
   margin: 0;
   color: var(--folio-ink);
-  font: 400 clamp(32px, 4vw, 51px)/1.1 var(--folio-serif);
+  font: 660 clamp(32px, 4vw, 51px)/1.1 var(--folio-sans);
   letter-spacing: -.04em;
 }
 .about-card-grid {
@@ -29,9 +29,9 @@
   align-items: start;
   min-width: 0;
   padding: clamp(17px, 2vw, 27px);
-  border: 1px solid #c6d4c3;
+  border: 1px solid var(--folio-rule);
   border-radius: var(--folio-radius);
-  background: linear-gradient(135deg, #fffef8 55%, #eaf0e2);
+  background: var(--folio-surface);
   color: var(--folio-ink);
 }
 .about-card h3 {
@@ -51,8 +51,8 @@
   height: 36px;
   place-items: center;
   border-radius: 10px;
-  background: #dfead6;
-  color: #2b5841;
+  background: var(--folio-sage);
+  color: var(--folio-mint);
 }
 .about-card__icon svg {
   width: 20px;
@@ -85,10 +85,10 @@
   max-width: 100%;
   min-height: 30px;
   padding: 4px 9px;
-  border: 1px solid #d4dfcc;
+  border: 1px solid var(--folio-rule);
   border-radius: 7px;
-  background: #f0f5e9;
-  color: #284932;
+  background: #132b33;
+  color: var(--folio-ink);
   font: 500 13px/1.4 var(--folio-sans);
 }
 .about-skills li > :first-child { flex: none; width: 16px; height: 16px; }

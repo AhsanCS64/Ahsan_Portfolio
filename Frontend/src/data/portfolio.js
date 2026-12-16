@@ -69,6 +69,12 @@ import mathMageTraceImage from "../../Photo/Projects/Math Mage/2.png";
 import docChatWorkspaceImage from "../../Photo/Projects/DocChat/1.png";
 import docChatSourcesImage from "../../Photo/Projects/DocChat/2.png";
 import docChatLogo from "../../Photo/Projects/DocChat/logo.png";
+import agroOverview from "../../Photo/Projects/AgentAgro/01 - Overview.png";
+import agroAnalyzer from "../../Photo/Projects/AgentAgro/02 - Analyzer.png";
+import agroCoverage from "../../Photo/Projects/AgentAgro/03 - Coverage.png";
+import agroModels from "../../Photo/Projects/AgentAgro/04 - Models.png";
+import agroChange from "../../Photo/Projects/AgentAgro/05 - Change.png";
+import agroFields from "../../Photo/Projects/AgentAgro/06 - Green fields.png";
 
 export const projects = [
   {
@@ -560,6 +566,64 @@ export const projects = [
     repo: "https://github.com/AhsanCS64/docchat",
     kind: "document-ai",
   },
+  {
+    number: "11",
+    type: "Deep learning · Satellite imagery",
+    name: "AgentAgro",
+    category: "Computer vision",
+    teaser: "Mapping farmland and tracking changes in satellite imagery.",
+    summary:
+      "AgentAgro uses a convolutional neural network to identify farmland in satellite images. It estimates how much of a scene is agricultural and highlights where predictions differ between two dates.",
+    details: [
+      "Inspect which regions influenced a prediction with Grad-CAM or by masking parts of the image",
+      "Scan a scene in 64 × 64 pixel tiles and weight edge tiles by their actual area",
+      "Compare aligned images from similar seasons to flag possible farmland gains and losses for review",
+      "Export tile scores as CSV and save a printable HTML report",
+    ],
+    gallery: [
+      {
+        image: agroOverview,
+        alt: "AgentAgro dashboard with sample satellite images and benchmark metrics",
+        title: "Exploring farmland from orbit",
+        explanation: "Start with a sample scene, from open fields to a built-up area, and review session activity.",
+      },
+      {
+        image: agroAnalyzer,
+        alt: "Satellite analyzer with an upload area and four sample patches",
+        title: "Classifying a single patch",
+        explanation: "Upload a satellite image or select a sample to see how the model classifies it.",
+      },
+      {
+        image: agroFields,
+        alt: "Green fields classified as agricultural alongside a red and yellow heatmap",
+        title: "What influenced the prediction?",
+        explanation: "The heatmap highlights regions that influenced the agricultural prediction. It does not trace field boundaries.",
+      },
+      {
+        image: agroCoverage,
+        alt: "Land coverage screen with scene upload and grid options",
+        title: "Estimating farmland coverage",
+        explanation: "The app combines tile predictions to estimate the agricultural share of the whole scene.",
+      },
+      {
+        image: agroChange,
+        alt: "Side-by-side upload areas for earlier and later satellite images",
+        title: "Comparing two dates",
+        explanation: "Aligned scenes reveal where the predicted land class changed. Seasonal differences can also affect the result.",
+      },
+      {
+        image: agroModels,
+        alt: "Keras and PyTorch benchmark scores, confusion matrices and ROC curves",
+        title: "Comparing model performance",
+        explanation: "Review precision and recall alongside confusion matrices to see how often each model misses farmland or flags it incorrectly.",
+      },
+    ],
+    stack: ["Python", "PyTorch", "Streamlit", "Grad-CAM", "Hugging Face Hub"],
+    href: "https://huggingface.co/Archmage64/AgentAgro",
+    linkLabel: "Model weights",
+    repo: "https://github.com/AhsanCS64/Agent-Agro",
+    kind: "agentagro",
+  },
 ];
 
 export const achievements = [
@@ -787,7 +851,7 @@ export const additionalLearning = [
 ];
 
 export const navItems = [
-  { to: "/", label: "Overview", end: true },
+  { to: "/", label: "Home", end: true },
   { to: "/home", label: "Field lab", end: true },
   { to: "/work", label: "Projects" },
   { to: "/about", label: "About" },

@@ -20,7 +20,7 @@
 }
 
 .lab-intro {
-  color: var(--folio-paper);
+  color: var(--folio-ink);
 }
 
 .lab-intro .folio-label {
@@ -29,7 +29,7 @@
 
 .lab-intro h1 {
   margin: 0 0 15px;
-  font: 400 clamp(41px, 5.6vw, 76px)/1.03 var(--folio-serif);
+  font: 660 clamp(41px, 5.6vw, 76px)/1.03 var(--folio-sans);
   letter-spacing: -.04em;
 }
 
@@ -111,7 +111,7 @@
 }
 
 .research-visualization__insight strong {
-  color: var(--folio-paper);
+  color: var(--folio-ink);
   font-size: 17px;
 }
 

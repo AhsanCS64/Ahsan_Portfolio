@@ -78,6 +78,8 @@
   transition: box-shadow .2s, border-color .2s;
 }
 
+.circuit__board button:hover { border-color: var(--folio-mint); }
+
 .circuit__board button[aria-pressed="true"] {
   border-color: var(--folio-mint);
   background: #113235;
@@ -105,6 +107,7 @@
 }
 
 .spotlight__thumbs button {
+  /* A thumbnail step includes both 1px borders and the 10px gap. */
   --wire-width: calc((var(--remaining) + .5) * 100% + var(--remaining) * 12px + var(--space) + 2px);
   position: relative;
   aspect-ratio: 1.48;

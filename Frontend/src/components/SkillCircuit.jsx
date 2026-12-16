@@ -51,7 +51,7 @@ export default function SkillCircuit() {
         {skills.map(([skill, x, y], i) => (
           <button type="button" key={skill} aria-label={skill} title={skill} aria-pressed={active === i}
             style={{ left: `${x / 640 * 100}%`, top: `${y / 388 * 100}%` }}
-            onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}>
+            onClick={() => setActive(i)}>
             <ProjectTechIcon name={skill} />
           </button>
         ))}

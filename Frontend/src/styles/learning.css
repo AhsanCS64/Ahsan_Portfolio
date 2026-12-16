@@ -420,12 +420,6 @@
   transition: color 200ms ease;
 }
 
-.additional-learning__title {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
 .additional-learning__toggle:hover {
   color: var(--folio-ink);
 }
@@ -635,8 +629,6 @@
   .learning-domain__top {
     margin-bottom: 22px;
   }
-
-
 
 
 

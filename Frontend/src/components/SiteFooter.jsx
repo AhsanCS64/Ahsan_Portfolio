@@ -38,7 +38,7 @@ export default function SiteFooter({ fullName }) {
             <a className="folio-footer__email" href={email.href}>
               {email.value} <ArrowIcon diagonal />
             </a>
-            <Link className="folio-footer__contact-page" to="/contact">Contact page</Link>
+            <Link className="folio-footer__contact-page" to="/contact">More ways to connect</Link>
           </div>
         </div>
 
@@ -47,6 +47,12 @@ export default function SiteFooter({ fullName }) {
             <Link to="/" className="folio-footer__name">{fullName}</Link>
             <p>Artificial Intelligence and Machine Learning Engineer</p>
             <p className="folio-footer__location">Dhaka, Bangladesh</p>
+            <svg className="folio-footer__wave" viewBox="0 -27 360 122" fill="none" aria-hidden="true">
+              {Array.from({ length: 11 }, (_, i) => (
+                <path key={i} stroke="currentColor" strokeOpacity={0.26 + i * 0.05}
+                  d={`M0 34 Q80 34 100 ${24 + i * 2} C156 ${i * 6} 175 ${100 - i * 12} 220 34 S285 ${-52 + i * 17} 326 34 Q340 ${42 - i * 2} 360 34`} />
+              ))}
+            </svg>
           </div>
 
           <nav className="folio-footer__nav" aria-label="Footer navigation">

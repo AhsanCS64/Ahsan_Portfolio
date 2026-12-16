@@ -42,13 +42,7 @@ export default function LearningPage() {
               aria-controls="additional-learning-list"
               onClick={() => setShowAllLearning((show) => !show)}
             >
-              <span className="additional-learning__title">
-                
-                <span>
-                  <strong>Additional learning & training </strong>
-
-                </span>
-              </span>
+              <strong>Additional learning &amp; training</strong>
 
               <span
                 className={

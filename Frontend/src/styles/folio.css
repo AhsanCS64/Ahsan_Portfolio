@@ -224,7 +224,7 @@ body {
 
 .tile-info h3 {
   margin: 5px 0 6px;
-  font: 700 24px/1.14 var(--folio-sans);
+  font: 700 clamp(20px, 1.9vw, 24px)/1.14 var(--folio-sans);
   letter-spacing: -.025em;
 }
 
@@ -394,8 +394,8 @@ body {
     transform: translateX(1.5px);
   }
 
-  .folio-footer__email:is(:hover, :focus-visible) .arrow-icon {
-    transform: translate(1px, -1px);
+  .folio-shell :is(.text-action, .folio-button, .folio-footer__email):is(:hover, :focus-visible) .arrow-icon--diagonal {
+    transform: translate(1px, -1px) rotate(-45deg);
   }
 }
 
@@ -525,7 +525,7 @@ body {
   box-shadow: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 940px) {
   .folio-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -551,7 +551,7 @@ body {
   }
 }
 
-@media (max-width: 490px) {
+@media (max-width: 585px) {
   .folio-grid,
   .case-notes {
     grid-template-columns: minmax(0, 1fr);

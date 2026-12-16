@@ -761,7 +761,7 @@
 
   .contact-hub h2,
   .contact-topics h2 {
-    font-size: clamp(42px, 10vw, 57px);
+    font-size: clamp(32px, 9vw, 54px);
   }
 
   .contact-hub__heading > p {
@@ -841,3 +841,6 @@
     animation: none;
   }
 }
+
+.contact-method__copy, .contact-hub .case-head p { overflow-wrap: anywhere; }
+.contact-form__submit-row { flex-wrap: wrap; }

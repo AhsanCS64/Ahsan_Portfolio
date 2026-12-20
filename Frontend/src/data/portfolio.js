@@ -76,6 +76,9 @@ import agroChange from "../../Photo/Projects/AgentAgro/05 - Change.png";
 import agroFields from "../../Photo/Projects/AgentAgro/06 - Green fields.png";
 import paperdeskWorkspace from "../../Photo/Projects/Paperdesk/start.png";
 import paperdeskAnswer from "../../Photo/Projects/Paperdesk/answer.png";
+import constitutionSearch from "../../Photo/Projects/Constitution Specialist/constitutional-search.webp";
+import constitutionSimulator from "../../Photo/Projects/Constitution Specialist/case-simulator.webp";
+import constitutionResults from "../../Photo/Projects/Constitution Specialist/heldout-results.png";
 
 export const projects = [
   {
@@ -660,6 +663,47 @@ export const projects = [
     linkLabel: "Live demo",
     repo: "https://github.com/AhsanCS64/Paperdesk",
     kind: "document-ai",
+  },
+  {
+    number: "13",
+    slug: "constitution-specialist",
+    type: "AI application · Legal education",
+    name: "সংবিধান বিশেষজ্ঞ",
+    category: "Multilingual retrieval",
+    teaser: "Search constitutional sources in Bangla and English and prepare a fictional Bangladesh case.",
+    summary:
+      "সংবিধান বিশেষজ্ঞ is a ReCoDE Legal Intelligence project for exploring official constitutional texts from Bangladesh, India, Pakistan, the United States, and selected United Kingdom statutes. The Bangladesh case simulator lets learners decide which evidence to gather and which sources to verify within a preparation budget.",
+    details: [
+      "Compare frozen multilingual E5 with a contrastively trained adapter. Exact references and bilingual keyword matching help surface specific provisions.",
+      "Practice a fictional hearing and compare your choices with a trained Double DQN agent and a fixed checklist.",
+      "Both E5 variants ranked the labelled passage first for 17 of 20 held-out pilot questions with the correct jurisdiction selected.",
+      "The evaluation covered retrieval and simulated preparation. The expanded collections and generated rulings were outside the benchmark.",
+    ],
+    gallery: [
+      {
+        image: constitutionSearch,
+        alt: "Constitutional search homepage with a bilingual search field and cards for five jurisdictions",
+        title: "Search by question or provision",
+        explanation: "Ask in Bangla or English, or browse the collection by jurisdiction.",
+      },
+      {
+        image: constitutionSimulator,
+        alt: "Bangladesh case builder with a narrative input and a list of fictional practice cases",
+        title: "Build a fictional case",
+        explanation: "Start with your own scenario or choose a practice case to explore evidence and preparation choices.",
+      },
+      {
+        image: constitutionResults,
+        alt: "Held-out retrieval scores by language and simulated returns for four case preparation policies",
+        title: "Held-out pilot results",
+        explanation: "The two E5 variants tied at 0.925 mean reciprocal rank. Across 300 synthetic episodes, Double DQN averaged 7.35 return and the fixed checklist averaged 6.24.",
+      },
+    ],
+    stack: ["Python", "Streamlit", "PyTorch", "Hugging Face Transformers", "Multilingual E5", "Double DQN"],
+    href: "https://huggingface.co/Archmage64/ReCoDE-Legal-Intelligence",
+    linkLabel: "Model files",
+    repo: "https://github.com/AhsanCS64/ReCoDE-Legal-Intelligence",
+    kind: "legal-education",
   },
 ];
 

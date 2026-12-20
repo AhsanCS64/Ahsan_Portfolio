@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowIcon } from "./shared.jsx";
 
 export function projectSlug(project) {
-  return project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+  return project.slug ?? project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 }
 
 export default function ProjectTile({ project, category, variant = "standard" }) {

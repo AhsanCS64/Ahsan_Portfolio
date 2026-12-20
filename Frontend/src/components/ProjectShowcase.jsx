@@ -5,7 +5,13 @@ import { ArrowUpRight } from "lucide-react";
 import { projects } from "../data/portfolio.js";
 import { projectSlug } from "./ProjectTile.jsx";
 
-const featured = ["AgentAgro", "HeadlineGuard BD", "Detective Rice!", "Scarlet Dish"].map(name => {
+const featured = [
+  "AgentAgro",
+  "Crisis Room of Control",
+  "HeadlineGuard BD",
+  "Detective Rice!",
+  "Scarlet Dish",
+].map(name => {
   const project = projects.find(item => item.name === name);
   return { project, preview: project.gallery.find(frame => frame.preview) ?? project.gallery[0] };
 });
@@ -17,7 +23,7 @@ export default function ProjectShowcase() {
 
   return (
     <div className="spotlight" role="region" aria-label="Featured projects" aria-roledescription="carousel">
-      <div className="spotlight__thumbs">
+      <div className="spotlight__thumbs" style={{ "--project-count": featured.length }}>
         {featured.map(({ project, preview }, i) => (
           <button type="button" key={project.name} aria-label={`Show ${project.name}`} title={project.name}
             aria-pressed={active === i} aria-controls="project-preview"

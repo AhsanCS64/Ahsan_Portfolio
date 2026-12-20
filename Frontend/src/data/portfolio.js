@@ -79,6 +79,9 @@ import paperdeskAnswer from "../../Photo/Projects/Paperdesk/answer.png";
 import constitutionSearch from "../../Photo/Projects/Constitution Specialist/constitutional-search.webp";
 import constitutionSimulator from "../../Photo/Projects/Constitution Specialist/case-simulator.webp";
 import constitutionResults from "../../Photo/Projects/Constitution Specialist/heldout-results.png";
+import crcCityDispatch from "../../Photo/Projects/Crisis Room of Control/city-dispatch.jpeg";
+import crcNationalResponse from "../../Photo/Projects/Crisis Room of Control/national-response.jpeg";
+import crcVisionLab from "../../Photo/Projects/Crisis Room of Control/vision-lab.jpeg";
 
 export const projects = [
   {
@@ -704,6 +707,46 @@ export const projects = [
     linkLabel: "Model files",
     repo: "https://github.com/AhsanCS64/ReCoDE-Legal-Intelligence",
     kind: "legal-education",
+  },
+  {
+    number: "14",
+    name: "Crisis Room of Control",
+    type: "AI application · Disaster response simulation",
+    category: "Reinforcement learning",
+    teaser: "Simulate city dispatch in Dhaka and disaster response across Bangladesh.",
+    summary:
+      "Crisis Room of Control (CRC) is an AI Lab project for exploring emergency response in simulated scenarios. The Streamlit app lets users dispatch units in Dhaka, coordinate disaster relief across Bangladesh, and compare manual decisions with rule-based and trained dispatch policies. Its Vision Lab explores satellite damage assessment and clothing-based search over synthetic people.",
+    details: [
+      "Adjust incidents and response fleets on interactive city and national maps, then replay and export the scenario timeline.",
+      "Compare MaskablePPO with rule-based dispatch and inspect legal actions, model scores, and individual decisions.",
+      "Track simulated response coverage and compare the share of affected people reached within 24 and 72 hours.",
+      "Compare aligned before-and-after satellite images using a DINOv2 classifier and a MobileNetV3 segmentation model.",
+    ],
+    gallery: [
+      {
+        image: crcCityDispatch,
+        alt: "Dhanmondi street map with active incidents, dispatched units, and an incident queue",
+        title: "City dispatch in Dhaka",
+        explanation: "Follow fire, medical, and police units as they respond to simulated calls in Dhanmondi.",
+      },
+      {
+        image: crcNationalResponse,
+        alt: "Bangladesh district map during a simulated river flood, with response coverage and relief units",
+        title: "National disaster response",
+        explanation: "Track a simulated river flood across districts and see how many people response teams have reached.",
+      },
+      {
+        image: crcVisionLab,
+        alt: "Vision Lab with before-and-after satellite images, a damage overlay, and synthetic search candidates",
+        title: "Satellite damage assessment",
+        explanation: "Load the xBD example to see damage highlighted on the satellite image, or try a clothing query in the synthetic gallery.",
+      },
+    ],
+    stack: ["Python", "Streamlit", "MaskablePPO", "PyTorch", "DINOv2", "MobileNetV3"],
+    href: "https://crisis-room-of-control.streamlit.app/",
+    linkLabel: "Live demo",
+    repo: "https://github.com/AhsanCS64/Crisis-Room-of-Control",
+    kind: "disaster-response",
   },
 ];
 

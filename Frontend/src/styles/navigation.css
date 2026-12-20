@@ -120,3 +120,8 @@
   .portfolio-menu__links a { font-size: 14px; padding-inline: 6px; gap: 5px; }
   .portfolio-menu__links .nav-symbol { display: none; }
 }
+
+@media (max-width: 360px) {
+  .portfolio-bar__row { gap: 10px; }
+  .portfolio-contact svg { display: none; }
+}

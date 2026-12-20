@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FileText, MapPin } from "lucide-react";
 import ProjectShowcase from "../components/ProjectShowcase.jsx";
+import CertificateShowcase from "../components/CertificateShowcase.jsx";
 import { contactMethods } from "../data/contact.js";
 import { ArrowIcon } from "../components/shared.jsx";
 import ContactIcon from "../components/ContactIcon.jsx";
@@ -56,6 +57,14 @@ export default function OverviewPage() {
           <Link className="text-action" to="/research">Explore my research <ArrowIcon /></Link>
         </div>
         <img src="/lungs.webp" alt="" width="1120" height="730" loading="lazy" />
+      </section>
+
+      <section className="folio-wrap landing-section" id="certificates" aria-labelledby="certificates-heading">
+        <div className="landing-heading">
+          <h2 id="certificates-heading">Certificates</h2>
+          <Link className="text-action" to="/learning">All training <ArrowIcon /></Link>
+        </div>
+        <CertificateShowcase />
       </section>
     </>
   );

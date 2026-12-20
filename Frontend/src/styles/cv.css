@@ -1,98 +1,17 @@
-.cv-versions {
+.resume-list { list-style: none; padding: 0; margin: 0; }
+.resume-list li {
   display: grid;
-  max-width: 980px;
-  gap: 12px;
-}
-
-.cv-version {
-  overflow: hidden;
-  border: 1px solid var(--folio-rule);
-  border-radius: var(--folio-radius);
-  background: var(--folio-surface);
-}
-
-.cv-version:first-child {
-  background: var(--folio-sage);
-}
-
-.cv-version__row {
-  display: flex;
-  flex-wrap: wrap;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px 22px;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px 24px;
-  padding: clamp(15px, 2.4vw, 28px);
-}
-
-.cv-version__identity,
-.cv-version__actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.cv-version__actions {
-  flex-wrap: wrap;
-}
-
-.cv-version__icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  flex: none;
-  place-items: center;
-  border: 1px solid var(--folio-rule);
-  border-radius: var(--folio-control);
-  background: var(--folio-surface);
-}
-
-.cv-version__icon svg {
-  width: 18px;
-  height: 23px;
-  stroke: currentColor;
-  stroke-width: 1.45;
-}
-
-.cv-version h2 {
-  margin: 0 0 3px;
-  font: 700 clamp(19px, 2vw, 24px)/1.2 var(--folio-sans);
-  letter-spacing: -.025em;
-}
-
-.cv-version p,
-.cv-document-note {
-  margin: 0;
-  color: var(--folio-muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.cv-version button {
-  background-color: transparent;
-  cursor: pointer;
-}
-
-.cv-preview__frame {
-  display: block;
-  width: 100%;
-  height: min(72vh, 820px);
-  border: 0;
+  padding-block: clamp(24px, 3vw, 38px);
   border-top: 1px solid var(--folio-rule);
-  background: var(--folio-paper);
 }
-
-.cv-document-note {
-  max-width: 65ch;
-  margin-top: 25px;
-}
-
-@media (max-width: 500px) {
-  .cv-version__actions {
-    gap: 8px 10px;
-    width: 100%;
-  }
-
-  .cv-version:first-child .cv-version__download {
-    width: 100%;
-  }
+.resume-list li > svg { color: var(--folio-mint); }
+.resume-list h2 { font-size: clamp(21px, 2.2vw, 28px); letter-spacing: -.03em; margin: 0 0 5px; }
+.resume-list p { color: var(--folio-muted); margin: 0; line-height: 1.55; }
+.resume-actions { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 760px) {
+  .resume-list li { grid-template-columns: 1fr; }
+  .resume-list li > svg { display: none; }
 }

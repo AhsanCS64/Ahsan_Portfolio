@@ -106,7 +106,8 @@
 .nav-symbol { display: flex; color: var(--folio-mint); }
 .portfolio-shortcuts .nav-symbol, .portfolio-menu__primary, .portfolio-menu-button__mobile { display: none; }
 
-@media (max-width: 1100px) {
+@media (min-width: 961px) { .portfolio-menu__links > a:last-child { grid-column: 1 / -1; } }
+@media (max-width: 960px) {
   .portfolio-bar__row { grid-template-columns: 1fr auto auto; gap: 17px; min-height: 66px; }
   .portfolio-shortcuts, .portfolio-menu-button__desktop { display: none; }
   .portfolio-menu-button__mobile { display: inline; }
@@ -115,6 +116,7 @@
   .folio-brand img { width: 45px; }
 }
 
-@media (max-width: 390px) {
-  .portfolio-menu__links { grid-template-columns: 1fr; }
+@media (max-width: 435px) {
+  .portfolio-menu__links a { font-size: 14px; padding-inline: 6px; gap: 5px; }
+  .portfolio-menu__links .nav-symbol { display: none; }
 }

@@ -1,41 +1,121 @@
-import { readingGroups } from "../data/research.js";
-import { ArrowIcon } from "../components/shared.jsx";
+import { useState } from "react";
+import { ArrowUpRight, BookOpen, ChevronDown } from "lucide-react";
+import { experiments, foundations, lovt, transferResults } from "../data/research.js";
 import "../styles/research.css";
 
-const statuses = {
-  read: "Read",
-  implemented: "Read & initially implemented",
-  discussed: "Discussed",
-  target: "Yet to read",
+function Reference({ href, children, label }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
+      {children} <ArrowUpRight size={15} aria-hidden="true" />
+    </a>
+  );
+}
+
+function Sources({ study }) {
+  return (
+    <div className="research-sources">
+      <Reference href={study.paper} label={`${study.name} paper`}>Paper</Reference>
+      <Reference href={study.code} label={`${study.name} authors’ code`}>Authors’ code</Reference>
+    </div>
+  );
+}
+
+const metrics = {
+  auroc: { label: "AUROC", min: 0.55, max: 0.75 },
+  ap: { label: "Average precision", min: 0, max: 0.3 },
 };
 
-const papers = readingGroups.flatMap((group) => group.papers);
-const totals = [
-  ["Papers", papers.length],
-  ["Read", papers.filter((p) => ["read", "implemented"].includes(p.status)).length],
-  ["Initially implemented", papers.filter((p) => p.status === "implemented").length],
-  ["Reading targets", papers.filter((p) => p.status === "target").length],
-];
+function TransferChart() {
+  const [metric, setMetric] = useState("auroc");
+  const { label, min, max } = metrics[metric];
+  const position = value => `${100 * (value - min) / (max - min)}%`;
+  const averages = [0, 1].map(index =>
+    transferResults.reduce((sum, row) => sum + row[metric][index], 0) / transferResults.length
+  );
 
-function ReadingSection({ group }) {
   return (
-    <section className="research-section" aria-labelledby={group.id}>
-      <header>
-        <h3 id={group.id}>{group.title}</h3>
-        <p>{group.intro}</p>
-      </header>
-      <ul className="research-papers">
-        {group.papers.map((paper) => (
-          <li key={paper.name}>
-            <div className="research-paper-meta">
-              <span>{paper.name} · {paper.year}</span>
-              <span className={`research-status research-status--${paper.status}`}>{statuses[paper.status]}</span>
-            </div>
-            <h4><a href={paper.url} target="_blank" rel="noreferrer">{paper.title}</a></h4>
-            <p>{paper.focus}</p>
-          </li>
-        ))}
-      </ul>
+    <figure className="transfer-chart">
+      <figcaption>
+        <strong>ChestMNIST-64</strong>
+        <div role="group" aria-label="Comparison metric">
+          {Object.entries(metrics).map(([key, option]) => (
+            <button key={key} type="button" aria-pressed={metric === key} onClick={() => setMetric(key)}>
+              {option.label}
+            </button>
+          ))}
+        </div>
+      </figcaption>
+      <table aria-label={`${label} by finding on the ChestMNIST-64 test subset`}>
+        <thead>
+          <tr>
+            <th scope="col">Finding</th>
+            <td className="transfer-scale" aria-hidden="true">
+              <div><span>{min.toFixed(2)}</span><span>{max.toFixed(2)}</span></div>
+            </td>
+            <th scope="col">ImageNet</th>
+            <th scope="col">LoVT</th>
+          </tr>
+        </thead>
+        <tbody>
+          {transferResults.map(row => {
+            const [baseline, adapted] = row[metric];
+            return (
+              <tr key={row.finding}>
+                <th scope="row">{row.finding}</th>
+                <td className="transfer-scale" aria-hidden="true">
+                  <div className="transfer-track" style={{ "--base": position(baseline), "--adapted": position(adapted) }}>
+                    <span />
+                  </div>
+                </td>
+                <td>{baseline.toFixed(3)}</td>
+                <td>{adapted.toFixed(3)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colSpan={2}>Macro average</th>
+            {averages.map((value, i) => <td key={i}>{value.toFixed(3)}</td>)}
+          </tr>
+        </tfoot>
+      </table>
+    </figure>
+  );
+}
+
+function ExperimentNotes() {
+  return (
+    <section className="research-log" id="research-reading" aria-labelledby="medical">
+      <h2 id="medical">Earlier experiments</h2>
+      {experiments.map(study => (
+        <details key={study.name}>
+          <summary>
+            <strong>{study.name}</strong>
+            <span>{study.topic}</span>
+            {study.preliminary && <small>Preliminary</small>}
+            <ChevronDown size={19} aria-hidden="true" />
+          </summary>
+          <div className="research-note">
+            <p>{study.note}</p>
+            <Sources study={study} />
+          </div>
+        </details>
+      ))}
+      <details id="foundations">
+        <summary>
+          <strong><BookOpen size={19} aria-hidden="true" /> Foundational reading</strong>
+          <ChevronDown size={19} aria-hidden="true" />
+        </summary>
+        <ul>
+          {foundations.map(paper => (
+            <li key={paper.name}>
+              <Reference href={paper.url}>{paper.name}</Reference>
+              <span>{paper.focus}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
@@ -44,43 +124,40 @@ export default function ResearchPage() {
   return (
     <div className="inner-page research-page">
       <div className="page-wrap">
-        <div className="research-opening">
-          <header className="research-intro">
-            <p className="folio-label">Research notebook</p>
-            <h1>Learning across vision &amp; language</h1>
-            <p>I’m exploring how contrastive and self-supervised learning shape what an embedding captures. My current question is how a model connects a phrase in a radiology report to the part of a chest X-ray it describes.</p>
-            <p>My wider research interests include image processing, Bangla NLP, and understanding which features drive a model’s predictions.</p>
-            <a className="folio-button green" href="#research-reading">Browse paper notes <ArrowIcon /></a>
-          </header>
-          <aside className="research-feature" aria-labelledby="gloria-milestone">
-            <p className="folio-label">First medical implementation</p>
-            <h2 id="gloria-milestone">GLoRIA</h2>
-            <p>I ran my initial implementation on Kaggle to explore alignment at two scales, from a whole image and its report down to individual regions and words.</p>
-            <time dateTime="2026-11-23">Initial run · November 23, 2026</time>
-            <div className="research-resources">
-              <a href="https://www.kaggle.com/code/hmashanhabibkushal/contrastive-learning-gloria/edit/run/372531517" target="_blank" rel="noreferrer">My Kaggle run</a>
-              <a href="https://github.com/marshuang80/gloria" target="_blank" rel="noreferrer">Original code</a>
-            </div>
-          </aside>
-        </div>
-        <section className="research-reading" aria-labelledby="research-reading">
-          <h2 id="research-reading">Paper notes</h2>
-          <dl className="research-totals" aria-label="Reading progress">
-            {totals.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-          </dl>
-          {readingGroups.map((group) => <ReadingSection key={group.id} group={group} />)}
-        </section>
-        <section className="research-supervisor" aria-labelledby="research-supervisor">
+        <header className="research-intro">
           <div>
-            <h2 id="research-supervisor">Research supervisor</h2>
-            <p><strong>Shakila Shafiq</strong></p>
-            <p>Lecturer, Department of Computer Science &amp; Engineering, NITER</p>
+            <p className="folio-label">Medical vision–language research</p>
+            <h1>Chest X-rays &amp; <span>radiology reports</span></h1>
+            <p className="research-lead">
+              Can a model point to the part of an X‑ray described in a report?
+              I’ve tested seven methods for learning from medical images and text.
+            </p>
+            <p className="research-credit">
+              Supervised by{" "}
+              <Reference href="https://niter.edu.bd/department/faculty/shakila-shafiq/">Shakila Shafiq</Reference>
+              {" "}at NITER
+            </p>
           </div>
-          <div className="research-resources">
-            <a href="https://niter.edu.bd/department/faculty/shakila-shafiq/" target="_blank" rel="noreferrer">Faculty profile</a>
-            <a href="https://www.linkedin.com/in/shakila-shafiq-4b591625a/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <img src="/lungs.webp" alt="" width="1120" height="730" />
+        </header>
+
+        <section className="research-pilot" aria-labelledby="lovt">
+          <div>
+            <p className="folio-label">Latest experiment <time dateTime="2026-12-20">20 Dec 2026</time></p>
+            <h2 id="lovt">LoVT transfer pilot</h2>
+            <p>
+              I adapted a ResNet-50 with LoVT for one epoch on 2,637 chest X‑rays and their reports from Indiana University.
+              I trained classifiers on frozen features from each encoder and compared them on 2,500 ChestMNIST test images.
+            </p>
+            <p>
+              Across five findings, macro AUROC rose from <strong>0.643 with ImageNet to 0.689 with LoVT</strong>.
+              To find out how much sentence-to-region matching helped, I’d repeat the run using only whole images and reports.
+            </p>
+            <Sources study={lovt} />
           </div>
+          <TransferChart />
         </section>
+        <ExperimentNotes />
       </div>
     </div>
   );

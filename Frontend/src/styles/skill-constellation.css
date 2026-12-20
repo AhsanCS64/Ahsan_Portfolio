@@ -1,18 +1,3 @@
-.lab-page .skill-constellation {
-  margin-bottom: clamp(44px, 6vw, 90px);
-}
-
-.skill-constellation h2 {
-  margin: 0 0 24px;
-  font: 660 clamp(32px, 4vw, 54px)/1.1 var(--folio-sans);
-  letter-spacing: -.04em;
-}
-
-.skill-constellation h2 em {
-  font: inherit;
-  color: var(--folio-mint);
-}
-
 .skill-tree {
   display: grid;
   grid-template-columns: minmax(270px, 31%) 1fr;
@@ -67,7 +52,7 @@
   color: var(--folio-ink);
 }
 
-.skill-tree__branches h3 {
+.skill-tree__branches h2 {
   position: relative;
   display: flex;
   align-items: center;
@@ -78,7 +63,7 @@
   padding-bottom: 12px;
 }
 
-.skill-tree__branches h3::before {
+.skill-tree__branches h2::before {
   content: "";
   flex: none;
   width: 11px;
@@ -88,7 +73,7 @@
   box-shadow: 0 0 0 5px #35e7ae17;
 }
 
-.skill-tree__branches h3::after,
+.skill-tree__branches h2::after,
 .skill-tree details::before,
 .skill-tree summary::before {
   content: "";
@@ -97,7 +82,7 @@
   border-left: 1px solid #38635e;
 }
 
-.skill-tree__branches h3::after {
+.skill-tree__branches h2::after {
   top: calc(50% - 1px);
   bottom: 0;
 }

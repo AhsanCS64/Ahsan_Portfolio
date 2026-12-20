@@ -5,10 +5,10 @@ export function projectSlug(project) {
   return project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 }
 
-export default function ProjectTile({ project, variant = "standard" }) {
+export default function ProjectTile({ project, category, variant = "standard" }) {
   const slug = projectSlug(project);
   const preview = project.gallery.find((frame) => frame.preview) ?? project.gallery[0];
-  return <Link className={`folio-project folio-project--${variant} tile-${slug}`} to={`/work/${slug}`}>
+  return <Link className={`folio-project folio-project--${variant} tile-${slug}`} to={`/work/${slug}`} state={{ category }}>
     <div className="tile-art">
       <div className="tile-screen"><img src={preview.image} alt={preview.alt}
         loading={variant === "featured" ? "eager" : "lazy"} /></div>

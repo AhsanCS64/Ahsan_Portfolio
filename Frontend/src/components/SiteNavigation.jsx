@@ -12,8 +12,8 @@ const icons = {
   "/about": UserRound, "/cv": FileText, "/education": GraduationCap, "/learning": BookOpen,
   "/achievements": Award, "/eca": Activity, "/contact": Send,
 };
-const primaryPaths = ["/", "/about", "/home", "/work", "/learning", "/research"];
-const secondaryPaths = ["/education", "/achievements", "/eca", "/cv"];
+const primaryPaths = ["/", "/work", "/research", "/home", "/about"];
+const secondaryPaths = ["/cv", "/learning", "/education", "/achievements", "/eca"];
 const destinations = Object.fromEntries(navItems.map(item => [item.to, item]));
 
 function Destination({ to, onClick, className }) {
@@ -71,7 +71,9 @@ export default function SiteNavigation({ fullName }) {
           <div className="portfolio-shortcuts">
             {primaryPaths.map(to => <Destination key={to} to={to} onClick={close} />)}
           </div>
-          <div ref={menuControl}>
+          <div ref={menuControl} onBlur={event => {
+            if (!event.currentTarget.contains(event.relatedTarget)) close();
+          }}>
             <button
               type="button"
               className={`portfolio-menu-button${currentInMenu ? " is-current" : ""}`}

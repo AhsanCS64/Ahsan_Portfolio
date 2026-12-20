@@ -1,8 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, FileText, MapPin } from "lucide-react";
-import flagCoverUrl from "../../Photo/kushal2.jpg";
-import SkillCircuit from "../components/SkillCircuit.jsx";
-import CertificateShowcase from "../components/CertificateShowcase.jsx";
+import { FileText, MapPin } from "lucide-react";
 import ProjectShowcase from "../components/ProjectShowcase.jsx";
 import { contactMethods } from "../data/contact.js";
 import { ArrowIcon } from "../components/shared.jsx";
@@ -23,7 +20,7 @@ export default function OverviewPage() {
             <h1 id="folio-name">H. M. Ahsan <span>Habib Kushal</span></h1>
             <p className="landing-hero__role">AI &amp; Machine Learning Engineer</p>
             <p className="landing-hero__lead">
-              I build models that read Bangla text and interpret images. I study what drives their predictions.
+              I build models that read Bangla text and interpret images, and study what drives their predictions.
             </p>
             <div className="landing-hero__actions">
               <Link className="folio-button green" to="/#selected-work">View projects <ArrowIcon /></Link>
@@ -43,31 +40,6 @@ export default function OverviewPage() {
         </div>
       </section>
 
-      <section className="folio-wrap landing-section landing-about" aria-labelledby="about-heading">
-        <div>
-          <h2 id="about-heading">About <span>me</span></h2>
-          <p>I study Computer Science and Engineering at NITER in Bangladesh. I’ve built tools to detect clickbait in Bangla news, identify rice varieties and map farmland from space.</p>
-          <p>My current research explores how a model links a phrase in a radiology report to the part of a chest X-ray it describes.</p>
-          <div className="landing-about__links">
-            <Link className="text-action" to="/about">More about me <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            <Link className="text-action" to="/research">Research notes <ArrowUpRight size={17} aria-hidden="true" /></Link>
-          </div>
-        </div>
-        <figure className="memory-window">
-          <figcaption><span aria-hidden="true" />Savar, Bangladesh</figcaption>
-          <img src={flagCoverUrl} width="1156" height="867" loading="lazy"
-            alt="Ahsan draped in the Bangladesh flag, facing the National Martyrs’ Memorial." />
-        </figure>
-      </section>
-
-      <section className="folio-wrap landing-section" aria-labelledby="skills-heading">
-        <div className="landing-heading">
-          <h2 id="skills-heading">My <span>skills</span></h2>
-          <Link className="text-action" to="/home#skill-tree">Explore skill tree <ArrowIcon /></Link>
-        </div>
-        <SkillCircuit />
-      </section>
-
       <section className="folio-wrap landing-section" id="selected-work" aria-labelledby="selected-heading">
         <div className="landing-heading">
           <h2 id="selected-heading">Selected <span>projects</span></h2>
@@ -76,12 +48,14 @@ export default function OverviewPage() {
         <ProjectShowcase />
       </section>
 
-      <section className="folio-wrap landing-section" aria-labelledby="certificates-heading">
-        <div className="landing-heading">
-          <h2 id="certificates-heading">Certificates</h2>
-          <Link className="text-action" to="/learning">All training <ArrowIcon /></Link>
+      <section className="folio-wrap landing-section landing-study" aria-labelledby="study-heading">
+        <div>
+          <p className="folio-label">Current research</p>
+          <h2 id="study-heading">Learning from <span>chest X-rays</span></h2>
+          <p className="landing-hero__lead">I’ve tested seven vision–language methods. My latest experiment asks whether learning from radiology reports helps a model recognize findings in a different dataset.</p>
+          <Link className="text-action" to="/research">Explore my research <ArrowIcon /></Link>
         </div>
-        <CertificateShowcase />
+        <img src="/lungs.webp" alt="" width="1120" height="730" loading="lazy" />
       </section>
     </>
   );

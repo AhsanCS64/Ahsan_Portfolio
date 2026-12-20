@@ -49,9 +49,6 @@ import dhakaBoardLogo from "../../Photo/institutions/dhaka_board.png";
 import willesLogo from "../../Photo/institutions/willes-little-flower-school-logo-png_seeklogo-643756-removebg-preview.png";
 import bafskLogo from "../../Photo/institutions/BAFSK.webp";
 import niterLogo from "../../Photo/institutions/niter.png";
-import willesPhoto from "../../Photo/institutions/willes-little-flower-school-logo-png_seeklogo-643756-removebg-preview.png";
-import bafskPhoto from "../../Photo/institutions/BAFSK.webp";
-import niterPhoto from "../../Photo/institutions/niter.png";
 
 import detectiveRiceLogo from "../../Photo/Projects/Detective Rice/Golden rice detective icon.png";
 import detectiveRiceInferenceImage from "../../Photo/Projects/Detective Rice/Inference.png";
@@ -669,37 +666,32 @@ export const projects = [
 export const achievements = [
   {
     number: "01",
-    recognition: "CGPA: 3.76",
-    title: "2nd Highest CGPA",
-    context: "Department of Computer Science and Engineering · Faculty of Engineering and Technology · Dhaka University",
+    recognition: "2nd in department",
+    title: "Computer Science and Engineering",
+    context: "NITER · CGPA 3.76 out of 4.00 after six semesters",
     logo: dhakaUniversityLogo,
-    logoSize: "large",
-    markLabel: "NATIONAL INSTITUTE OF TEXTILE ENGINEERING AND RESEARCH",
   },
   {
     number: "02",
-    recognition: "4th Place",
+    recognition: "4th place",
     title: "National AI and Machine Learning Competition",
-    context: "Senior level · BUBT",
+    context: "Senior division · BUBT Data Science Club",
     logo: bubtLogo,
-    markLabel: "Data Science Club",
   },
   {
     number: "03",
-    recognition: "5th Position",
+    recognition: "5th place",
     title: "NITER Innovate Hackathon",
-    context: "Intra-University · NITER",
+    context: "Intra-university competition · NITER Computer Club",
     logo: nccLogo,
-    markLabel: "NITER Computer Club",
   },
 
   {
     number: "04",
     recognition: "GPA 5.00",
     title: "Higher Secondary Certificate (HSC)",
-    context: "Dhaka Board · Ministry Of Education, Bangladesh",
+    context: "Science · Dhaka Education Board",
     logo: dhakaBoardLogo,
-    markLabel: "Dhaka Education Board",
   },
 ];
 
@@ -747,100 +739,28 @@ export const extracurricularRoles = [
 
 export const educationHistory = [
   {
-    number: "01",
-    kind: "school",
-    level: "Primary Education",
-    institution: "Willes Little Flower School and College",
-    affiliation: "English Medium Section",
-    logo: willesLogo,
-    photo: willesPhoto,
-    period: "Nursery – Standard 6",
-    location: "Dhaka, Bangladesh",
-    notes: [
-      "Followed the English-medium curriculum from Nursery through Standard 6.",
-      "Early foundation in English language, science, and mathematics.",
-      "Built strong literacy and analytical skills in a structured English-medium environment.",
-    ],
-  },
-  {
-    number: "02",
-    kind: "school",
-    level: "Secondary Education (S.S.C)",
-    institution: "Willes Little Flower School and College",
-    affiliation: "English Version · Dhaka Board",
-    logo: willesLogo,
-    photo: willesPhoto,
-    result: "GPA 4.72",
-    period: "Class 7 - S.S.C (2019)",
-    location: "Dhaka, Bangladesh",
-    notes: [
-      "Transitioned from English Medium to the English Version stream of the same institution.",
-      "Completed the Secondary School Certificate (S.S.C) under the Dhaka Education Board.",
-      "Achieved GPA 4.72, building a strong foundation across science subjects.",
-    ],
-  },
-  {
-    number: "03",
-    kind: "college",
-    level: "Higher Secondary Education (H.S.C)",
-    institution: "BAF Shaheen College Kurmitola",
-    affiliation: "Dhaka Board · English Version · Science",
-    logo: bafskLogo,
-    photo: bafskPhoto,
-    result: "GPA 5.00",
-    period: "2019 – 2021",
-    location: "Kurmitola, Dhaka, Bangladesh",
-    notes: [
-      "Attended one of Bangladesh's premier cadet-affiliated colleges.",
-      "Completed the Higher Secondary Certificate (H.S.C) in the Science stream.",
-      "Achieved a perfect GPA of 5.00 out of 5.00.",
-    ],
-  },
-  {
-    number: "04",
-    kind: "university",
-    level: "B.Sc in Computer Science & Engineering",
+    level: "B.Sc. in Computer Science and Engineering",
     institution: "National Institute of Textile Engineering and Research (NITER)",
-    affiliation: "Constituent College · University of Dhaka · Technology Unit",
+    affiliation: "University of Dhaka · Second in the department after six semesters",
     logo: niterLogo,
-    photo: dhakaUniversityLogo,
-    photoSecondary: niterPhoto,
-    result: "CGPA 3.76",
+    result: "CGPA 3.76 / 4.00",
     period: "2022 – Present",
-    location: "Nayarhat, Savar, Dhaka, Bangladesh",
-    notes: [
-      "Admitted through the Technology Unit entrance examination of the University of Dhaka.",
-      "NITER is a constituent college of the University of Dhaka, which awards the degrees.",
-      "Maintaining a CGPA of 3.76 / 4.00 through six completed semesters, ranking second in the department.",
-      "Focus areas: machine learning, deep learning, NLP, full-stack development, and software engineering.",
-    ],
-  },
-];
-
-export const skillGroups = [
-  {
-    title: "Software engineering",
-    index: "01",
-    icon: "code",
-    skills: ["JavaScript", "React", "Node.js", "Express", "PHP", "REST APIs", "Git"],
   },
   {
-    title: "Machine learning",
-    index: "02",
-    icon: "model",
-    skills: ["Python", "scikit-learn", "XGBoost", "Feature engineering", "Model evaluation"],
+    level: "Higher Secondary Certificate",
+    institution: "BAF Shaheen College Kurmitola",
+    affiliation: "Science · English version · Dhaka Board",
+    logo: bafskLogo,
+    result: "GPA 5.00 / 5.00",
+    period: "2019 – 2021",
   },
   {
-    title: "Deep Learning, Image Processing & NLP",
-    index: "03",
-    icon: "neural",
-    skills: ["Image Processing", "Computer Vision", "Contrastive Learning", "PyTorch", "TensorFlow / Keras", "CNNs", "Transformers", "Bangla NLP"],
-  },
-  {
-    title: "Data & databases",
-    index: "04",
-    icon: "data",
-    skills: ["SQL", "MongoDB", "MySQL", "Pandas", "NumPy", "Power BI"],
+    level: "Secondary School Certificate",
+    institution: "Willes Little Flower School and College",
+    affiliation: "English medium through Standard 6, then English version · Dhaka Board",
+    logo: willesLogo,
+    result: "GPA 4.72 / 5.00",
+    period: "Completed in 2019",
   },
 ];
 

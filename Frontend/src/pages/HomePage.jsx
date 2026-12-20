@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { ResearchVisualization } from "../components/shared.jsx";
 import AtmosphericBackdrop from "../components/home/AtmosphericBackdrop.jsx";
@@ -26,7 +27,38 @@ function getBangladeshAtmosphere() {
   return { mood, time: `${parts.find((part) => part.type === "hour")?.value}:${minute}` };
 }
 
+const views = [
+  { hash: "#tools", label: "Technologies" },
+  { hash: "#skill-tree", label: "Skill tree" },
+  { hash: "#lab", label: "Field lab" },
+];
+
 export default function HomePage() {
+  const { hash } = useLocation();
+  const active = views.find(view => view.hash === hash) || views[0];
+
+  return (
+    <div className="lab-page">
+      <div className="folio-wrap lab-skills">
+        <header className="section-intro">
+          <h1>Skills &amp; <em>tools</em></h1>
+        </header>
+        <nav className="view-switch" aria-label="Skill views">
+          {views.map(view => (
+            <Link key={view.hash} to={view.hash} aria-current={active === view ? "page" : undefined}>
+              {view.label}
+            </Link>
+          ))}
+        </nav>
+        {active.hash === "#tools" && <SkillCircuit />}
+        {active.hash === "#skill-tree" && <SkillConstellation />}
+      </div>
+      {active.hash === "#lab" && <FieldLab />}
+    </div>
+  );
+}
+
+function FieldLab() {
   const reduceMotion = useReducedMotion();
   const [autoAtmosphere, setAutoAtmosphere] = useState(getBangladeshAtmosphere);
   const [manualMood, setManualMood] = useState(null);
@@ -50,22 +82,13 @@ export default function HomePage() {
   };
 
   return (
-    <div className="home-page lab-page">
+    <>
       <CursorNeuralTrail mood={mood} />
-      <section className="folio-wrap lab-skills">
-        <header className="section-intro">
-          <h1>Skills &amp; <em>tools</em></h1>
-          <p className="section-intro-copy">Select a technology to see how I used it in a project.</p>
-        </header>
-        <SkillCircuit />
-      </section>
-      <SkillConstellation />
       <section className="home-hero" data-mood={mood}>
         <AtmosphericBackdrop mood={mood} />
         <div className="home-hero__grain" aria-hidden="true" />
         <div className="home-hero__frame">
           <div className="lab-intro">
-            <p className="folio-label">Interactive field lab</p>
             <h2>How machines<br /> learn</h2>
             <p>Choose a topic to explore its visual model.</p>
           </div>
@@ -79,6 +102,6 @@ export default function HomePage() {
           />
         </div>
       </section>
-    </div>
+    </>
   );
 }

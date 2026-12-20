@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
 const fieldTopics = [
   { id: "science", label: "Science", title: "Ask. Observe. Test.", copy: "Good research begins with a better question." },
@@ -17,15 +17,6 @@ export function ArrowIcon({ diagonal = false }) {
       fill="none"
     >
       <path d="M4.25 10h11.5M10 4.25 15.75 10 10 15.75" />
-    </svg>
-  );
-}
-
-export function DocumentIcon() {
-  return (
-    <svg aria-hidden="true" className="document-icon" viewBox="0 0 32 40" fill="none">
-      <path d="M5 1.5h14l8 8V38.5H5z" />
-      <path d="M19 1.5v9h8M10 19h12M10 24h12M10 29h8" />
     </svg>
   );
 }
@@ -150,51 +141,5 @@ export function PageIntro({ eyebrow, title, copy }) {
       <h1>{title}</h1>
       {copy && <p className="section-intro-copy">{copy}</p>}
     </header>
-  );
-}
-
-export function Reveal({ children, className = "", delay = 0 }) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduceMotion ? false : { opacity: 0.65, y: 6 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.68, delay: reduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-export function SectionHeading({ eyebrow, title, copy }) {
-  return (
-    <div className="section-heading">
-      <p className="eyebrow section-heading__eyebrow">
-        {eyebrow}
-        <IntelligenceMark />
-      </p>
-      <div className="section-heading__row">
-        <h2>{title}</h2>
-        {copy && <p className="section-heading__copy">{copy}</p>}
-      </div>
-    </div>
-  );
-}
-
-function IntelligenceMark() {
-  return (
-    <svg className="intelligence-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M5 7.5 12 4l7 3.5v8L12 20l-7-4.5v-8Z" />
-      <path d="m5 7.5 7 4 7-4M12 11.5V20" />
-      <circle cx="5" cy="7.5" r="1" />
-      <circle cx="12" cy="4" r="1" />
-      <circle cx="19" cy="7.5" r="1" />
-      <circle cx="12" cy="11.5" r="1" />
-      <circle cx="5" cy="15.5" r="1" />
-      <circle cx="19" cy="15.5" r="1" />
-      <circle cx="12" cy="20" r="1" />
-    </svg>
   );
 }

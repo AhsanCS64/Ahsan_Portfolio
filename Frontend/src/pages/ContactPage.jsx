@@ -1,184 +1,64 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowIcon } from "../components/shared.jsx";
-
+import { ChevronDown, Copy, Check } from "lucide-react";
+import { ArrowIcon, PageIntro } from "../components/shared.jsx";
 import ContactIcon from "../components/ContactIcon.jsx";
 import { contactMethods } from "../data/contact.js";
 
-const conversationTopics = [
-  {
-    number: "01",
-    title: "Research & graduate study",
-    copy: "Research questions, supervision, and academic opportunities.",
-    value: "Research & graduate study",
-  },
-  {
-    number: "02",
-    title: "Software & product work",
-    copy: "Thoughtful web applications, engineering, and collaboration.",
-    value: "Software & product work",
-  },
-  {
-    number: "03",
-    title: "AI / machine learning",
-    copy: "Model experiments, intelligent systems, and Bangla NLP.",
-    value: "AI / machine learning",
-  },
-];
-
-const topicOptions = [
-  ...conversationTopics.map(({ value }) => value),
-  "Something else",
-];
+const email = contactMethods.find(method => method.icon === "email");
+const phone = contactMethods.find(method => method.icon === "phone");
+const profiles = contactMethods.filter(method => method.href.startsWith("https://"));
 
 export default function ContactPage() {
-  const reduceMotion = useReducedMotion();
-  const [selectedTopic, setSelectedTopic] = useState("");
-  const [formMessage, setFormMessage] = useState("");
+  const [message, setMessage] = useState("");
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const topic = formData.get("topic");
-    const message = formData.get("message");
-    const subject = `Portfolio inquiry: ${topic}`;
-    const body = [
-      `Hi Ahsan,`,
-      "",
-      message,
-      "",
-      `Name: ${name}`,
-      `Reply to: ${email}`,
-      `Topic: ${topic}`,
-    ].join("\n");
-
-    window.location.href = `mailto:kushalahsan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setFormMessage("Your email app should open with a draft. If it doesn't, email kushalahsan@gmail.com directly.");
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email.value);
+      setMessage("Email address copied");
+    } catch {
+      setMessage("Select the address above to copy it manually.");
+    }
   }
 
-  function chooseTopic(topic) {
-    setSelectedTopic(topic);
-    document.getElementById("contact-form")?.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "center",
-    });
+  function draftEmail(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(data.get("subject"));
+    const body = encodeURIComponent(data.get("message"));
+    window.location.href = `${email.href}?subject=${subject}&body=${body}`;
   }
 
   return (
-    <div className="contact-page">
-      <section className="contact-hub folio-wrap" id="contact-options">
-        <header className="case-head">
-          <h1>Get in touch</h1>
-          <p>Have a project or research question in mind? Email me at <a href="mailto:kushalahsan@gmail.com">kushalahsan@gmail.com</a> or choose a channel below.</p>
-          <a className="folio-button green contact-draft-link" href="#contact-form">Draft an email <ArrowIcon /></a>
-        </header>
-        <div className="contact-hub__grid">
-          <div className="contact-methods" aria-label="Direct contact methods">
-            {contactMethods.map((method, index) => (
-              <motion.a
-                className="contact-method"
-                href={method.href}
-                key={method.label}
-                target={method.href.startsWith("http") ? "_blank" : undefined}
-                rel={method.href.startsWith("http") ? "noreferrer" : undefined}
-                initial={reduceMotion ? false : { opacity: 0.65, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.45, delay: reduceMotion ? 0 : index * 0.06 }}
-              >
-                <span className={`contact-method__mark contact-method__mark--${method.icon}`} aria-hidden="true">
-                  <ContactIcon type={method.icon} />
-                </span>
-                <span className="contact-method__copy">
-                  <small>{method.label}</small>
-                  <strong>{method.value}</strong>
-                  <span>{method.detail}</span>
-                </span>
-                <ArrowIcon diagonal={method.href.startsWith("http")} />
-              </motion.a>
-            ))}
-            <div className="contact-methods__foot">
-              <span className="contact-methods__pulse" aria-hidden="true" />
-              <span>Based in Dhaka, Bangladesh</span>
-              <span>UTC +06:00</span>
-            </div>
+    <div className="inner-page">
+      <div className="page-wrap connect" id="contact-options">
+        <section>
+          <PageIntro title={<>Get in <em>touch</em></>}
+            copy="Email me about research, engineering roles or a project you’d like to build together." />
+          <div className="direct-email">
+            <a href={email.href}>{email.value}</a>
+            <button type="button" aria-label="Copy email address" title="Copy email address" onClick={copyEmail}>
+              {message === "Email address copied" ? <Check size={19} /> : <Copy size={19} />}
+            </button>
           </div>
-
-          <motion.form
-            className="contact-form"
-            id="contact-form"
-            onSubmit={handleSubmit}
-            initial={reduceMotion ? false : { opacity: 0.65, y: 6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.55 }}
-          >
-            <div className="contact-form__heading">
-              <div>
-                <p className="eyebrow">Email draft</p>
-                <h2>Tell me about it</h2>
-              </div>
-              <span className="contact-form__stamp" aria-hidden="true">AH<br />↗</span>
-            </div>
-            <p className="contact-form__note">This form creates an email draft on your device. It doesn’t store or send your information from this website.</p>
-            <div className="contact-form__row">
-              <label>
-                <span>Your name</span>
-                <input autoComplete="name" name="name" placeholder="How should I address you?" required />
-              </label>
-              <label>
-                <span>Your email</span>
-                <input autoComplete="email" name="email" placeholder="you@example.com" required type="email" />
-              </label>
-            </div>
-            <label>
-              <span>What’s on your mind?</span>
-              <select
-                name="topic"
-                onChange={(event) => setSelectedTopic(event.target.value)}
-                required
-                value={selectedTopic}
-              >
-                <option disabled value="">Choose a conversation</option>
-                {topicOptions.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
-              </select>
-            </label>
-            <label>
-              <span>A few details</span>
-              <textarea name="message" placeholder="Share a little context, a question, or what you have in mind..." required rows="4" />
-            </label>
-            <div className="contact-form__submit-row">
-              <button type="submit" className="folio-button green">Prepare email <ArrowIcon /></button>
-              <span>Opens your default email app</span>
-            </div>
-            <p className="contact-form__status" role="status" aria-live="polite">{formMessage}</p>
-          </motion.form>
-        </div>
-      </section>
-
-      <section className="contact-topics">
-        <div className="page-wrap">
-          <div className="contact-topics__heading">
-            <p className="eyebrow">A few possible threads</p>
-            <h2>There’s room for<br /><em>the unexpected, too.</em></h2>
-          </div>
-          <div className="contact-topics__grid">
-            {conversationTopics.map((topic) => (
-              <article className="contact-topic" key={topic.number}>
-                <span className="contact-topic__number">{topic.number} / TOPIC</span>
-                <h3>{topic.title}</h3>
-                <p>{topic.copy}</p>
-                <button type="button" onClick={() => chooseTopic(topic.value)}>
-                  Start here <ArrowIcon />
-                </button>
-              </article>
-            ))}
-          </div>
-          <p className="contact-topics__aside">Not sure where your idea fits? Choose “Something else” in the message builder.</p>
-        </div>
-      </section>
+          <p role="status">{message}</p>
+          <p className="direct-phone"><a href={phone.href}>{phone.value}</a> · Dhaka, Bangladesh (UTC+6)</p>
+          <details id="contact-form" className="draft">
+            <summary>Draft an email <ChevronDown size={18} aria-hidden="true" /></summary>
+            <form onSubmit={draftEmail}>
+              <label>Subject<input name="subject" required /></label>
+              <label>Message<textarea name="message" rows="5" required /></label>
+              <button className="folio-button green" type="submit">Open in email app <ArrowIcon diagonal /></button>
+            </form>
+          </details>
+        </section>
+        <nav className="profile-links" aria-label="Online profiles">
+          {profiles.map(({ label, href, icon }) => (
+            <a key={icon} href={href} target="_blank" rel="noreferrer">
+              <ContactIcon type={icon} /> {label} <ArrowIcon diagonal />
+            </a>
+          ))}
+        </nav>
+      </div>
     </div>
   );
 }

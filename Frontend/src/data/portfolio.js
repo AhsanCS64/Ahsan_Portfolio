@@ -715,12 +715,13 @@ export const projects = [
     category: "Reinforcement learning",
     teaser: "Simulate city dispatch in Dhaka and disaster response across Bangladesh.",
     summary:
-      "Crisis Room of Control (CRC) is an AI Lab project for exploring emergency response in simulated scenarios. The Streamlit app lets users dispatch units in Dhaka, coordinate disaster relief across Bangladesh, and compare manual decisions with rule-based and trained dispatch policies. Its Vision Lab explores satellite damage assessment and clothing-based search over synthetic people.",
+      "Crisis Room of Control (CRC) is an AI Lab project for exploring emergency response in simulated scenarios. The Streamlit app lets users dispatch units in Dhaka, coordinate disaster relief across Bangladesh, and compare manual decisions with rule-based and trained dispatch policies. Its Vision Lab explores satellite damage assessment and Contrastive Learning (CLIP) clothing-based search over synthetic people.",
     details: [
       "Adjust incidents and response fleets on interactive city and national maps, then replay and export the scenario timeline.",
       "Compare MaskablePPO with rule-based dispatch and inspect legal actions, model scores, and individual decisions.",
       "Track simulated response coverage and compare the share of affected people reached within 24 and 72 hours.",
       "Compare aligned before-and-after satellite images using a DINOv2 classifier and a MobileNetV3 segmentation model.",
+      "Search synthetic people by text-based clothing descriptions using Contrastive Learning (CLIP) embeddings.",
     ],
     gallery: [
       {
@@ -739,10 +740,10 @@ export const projects = [
         image: crcVisionLab,
         alt: "Vision Lab with before-and-after satellite images, a damage overlay, and synthetic search candidates",
         title: "Satellite damage assessment",
-        explanation: "Load the xBD example to see damage highlighted on the satellite image, or try a clothing query in the synthetic gallery.",
+        explanation: "Load the xBD example to see damage highlighted on the satellite image, or run a Contrastive Learning (CLIP) clothing query in the synthetic gallery.",
       },
     ],
-    stack: ["Python", "Streamlit", "MaskablePPO", "PyTorch", "DINOv2", "MobileNetV3"],
+    stack: ["Python", "Streamlit", "MaskablePPO", "PyTorch", "DINOv2", "MobileNetV3", "CLIP", "Contrastive Learning"],
     href: "https://crisis-room-of-control.streamlit.app/",
     linkLabel: "Live demo",
     repo: "https://github.com/AhsanCS64/Crisis-Room-of-Control",
